@@ -442,9 +442,10 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .nav-drop{position:relative;display:inline-flex;align-items:center}
 .nav-drop-btn::after{content:"▾";font-size:11px;margin-left:6px;color:var(--blue-bright)}
 .nav-drop-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;background:var(--black-2);border:1px solid var(--line-dark);border-radius:14px;padding:8px;min-width:200px;box-shadow:0 18px 34px rgba(0,0,0,.55);z-index:70}
-.nav-drop:hover .nav-drop-menu,.nav-drop:focus-within .nav-drop-menu{display:block}
+.nav-drop:hover .nav-drop-menu{display:block}
 .nav-drop-menu a{display:flex !important;width:100%;padding:10px 14px !important;border-radius:10px !important;text-align:left;min-height:44px}
 .nav-drop-menu a:hover{color:var(--white);background:var(--black-3)}
+.nav .btn-wa{white-space:nowrap;flex-shrink:0}
 
 /* --- hamburger earlier: 10 nav items need room, so the mobile menu starts at 1180px --- */
 @media (max-width:1180px){
@@ -880,6 +881,7 @@ navLinks.addEventListener('click', function (e) {
   if (e.target.tagName === 'A') {
     navLinks.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
+    if(document.activeElement){document.activeElement.blur();}
   }
 });
 
