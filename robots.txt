@@ -1,0 +1,5 @@
+# StreamersUK — robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://streamhubuk-vercel-deploy.vercel.app/sitemap.xml
