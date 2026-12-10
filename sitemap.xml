@@ -43,12 +43,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/devices.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://streamhubuk-vercel-deploy.vercel.app/setup.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -56,12 +50,6 @@
   </url>
   <url>
     <loc>https://streamhubuk-vercel-deploy.vercel.app/faq.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/contact.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -92,48 +80,6 @@
   </url>
   <url>
     <loc>https://streamhubuk-vercel-deploy.vercel.app/sports.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/iptv-guide.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/guide-iptv-smarters-pro.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/guide-tivimate.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/guide-dodgy-firestick.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/guide-sky-glass-firestick.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/guide-best-iptv-for-sports.html</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/guide-kodi-firestick.html</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
