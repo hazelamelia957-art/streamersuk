@@ -52,23 +52,23 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--navy-ink);background:var(--paper);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;color:#E8ECF5;background:var(--black-2);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3,h4,.btn,.eyebrow,.plan-name,.price,.stat-num{font-family:Archivo,sans-serif}
 h1{font-weight:900;text-transform:uppercase;font-size:clamp(40px,6.4vw,68px);line-height:1.02;letter-spacing:-.01em;margin:18px 0 20px;color:#fff}
 h2{font-weight:800;font-size:clamp(30px,4.2vw,44px);line-height:1.1;margin:14px 0 16px}
 h3{font-size:22px;font-weight:800;line-height:1.25;margin:0 0 10px}
 p{margin:0 0 16px}
-a{color:var(--blue)}
+a{color:var(--blue-bright)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
 section{padding:88px 0}
 @media(max-width:860px){section{padding:62px 0}}
 .eyebrow{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--blue-bright);background:var(--black-2);border:1px solid var(--line-dark);padding:8px 14px;border-radius:999px}
-.eyebrow.light{background:#fff;color:var(--blue-deep);border-color:#fff}
+.eyebrow.light{background:var(--black-3);color:var(--blue-bright);border-color:var(--line-dark)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:700;font-size:16px;min-height:52px;padding:14px 28px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:.2s;text-align:center}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-deep)}
 .btn-wa{background:var(--wa);color:var(--navy-ink)}.btn-wa:hover{background:var(--wa-deep);color:#fff}
 .btn-outline{background:transparent;color:#fff;border-color:#3a4f73}.btn-outline:hover{border-color:var(--blue-bright);color:#fff}
-.btn-outline-dark{background:transparent;color:var(--navy-ink);border-color:#c6d4ea}.btn-outline-dark:hover{border-color:var(--blue)}
+.btn-outline-dark{background:transparent;color:#E8ECF5;border-color:var(--line-dark)}.btn-outline-dark:hover{border-color:var(--blue)}
 /* header */
 header{position:sticky;top:0;z-index:50;background:rgba(5,10,20,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-dark)}
 .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
@@ -78,10 +78,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(5,10,20,.94);backdrop-fi
 .brand-name{font-family:Archivo;font-weight:800;font-size:21px;line-height:1;color:#fff}.brand-name span{color:var(--blue-bright)}
 .brand-sub{font-family:Archivo;font-size:9.5px;letter-spacing:.18em;color:var(--muted-dark);font-weight:700;margin-top:3px}
 nav.main-nav{display:flex;gap:4px}
-nav.main-nav a{color:#E6EDF7;text-decoration:none;font-weight:600;font-size:14px;padding:10px 9px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+nav.main-nav a{color:#E6EDF7;text-decoration:none;font-weight:600;font-size:13px;padding:10px 7px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .main-nav .nav-drop{position:relative;display:inline-flex;align-items:center}
 .main-nav .nav-drop-btn::after{content:"▾";font-size:11px;margin-left:6px;color:var(--blue-bright)}
-.main-nav .nav-drop-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;background:var(--black-2);border:1px solid var(--line-dark);border-radius:14px;padding:8px;min-width:200px;box-shadow:0 18px 34px rgba(0,0,0,.55);z-index:70}
+.main-nav .nav-drop-menu{display:none;position:absolute;top:100%;left:0;background:var(--black-2);border:1px solid var(--line-dark);border-radius:14px;padding:8px;min-width:200px;box-shadow:0 18px 34px rgba(0,0,0,.55);z-index:70}
 .main-nav .nav-drop:hover .nav-drop-menu{display:block}
 .main-nav .nav-drop-menu a{display:flex;width:100%;padding:10px 14px;border-radius:10px;text-align:left;min-height:44px}
 .main-nav .nav-drop-menu a:hover{color:var(--white);background:var(--black-3)}
@@ -112,37 +112,37 @@ nav.main-nav a:hover{color:#fff;background:var(--black-3)}
 /* generic */
 .dark-sec{background:var(--black-2);color:#EAF0F8}
 .dark-sec h2{color:#fff}.dark-sec p{color:var(--muted-dark)}
-.light-sec{background:var(--paper)}
-.white-sec{background:#fff}
+.light-sec{background:var(--black-2)}
+.white-sec{background:var(--black-2)}
 .lead{font-size:18.5px;line-height:1.65}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 @media(max-width:860px){.two-col{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid #DFE7F3;border-radius:16px;padding:26px}
+.card{background:var(--black-3);border:1px solid var(--line-dark);border-radius:16px;padding:26px}
 .card-dark{background:var(--black-3);border:1px solid var(--line-dark);border-radius:16px;padding:26px;color:#EAF0F8}
 .card-dark p{color:var(--muted-dark)}
 .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
 @media(max-width:960px){.steps-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.steps-grid{grid-template-columns:1fr}}
-.step-card{background:#fff;border:1px solid #DFE7F3;border-radius:14px;padding:22px}
+.step-card{background:var(--black-3);border:1px solid var(--line-dark);border-radius:14px;padding:22px}
 .step-num{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-family:Archivo;font-weight:800;display:grid;place-items:center;margin-bottom:14px;font-size:17px}
 /* tables */
-.table-wrap{margin:26px 0;border-radius:14px;overflow:hidden;border:1px solid #D7E2F2;background:#fff}
+.table-wrap{margin:26px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line-dark);background:var(--black-3)}
 table{width:100%;border-collapse:collapse;font-size:15.5px}
 thead th{background:var(--blue);color:#fff;font-family:Archivo;font-weight:700;text-align:left;padding:14px 16px;font-size:14.5px}
-tbody td{padding:13px 16px;border-top:1px solid #E6EDF7;vertical-align:top}
+tbody td{padding:13px 16px;border-top:1px solid var(--line-dark);vertical-align:top}
 tbody tr.hl td{background:var(--navy);color:#fff;font-weight:700}
 tbody tr.hl td a{color:#fff}
-.yes{color:#0E7A3D;font-weight:800}.no{color:#C0392B;font-weight:800}
+.yes{color:#2FD67A;font-weight:800}.no{color:#F0665E;font-weight:800}
 .hl .yes,.hl .no{color:#fff}
-.table-note{font-size:13.5px;color:var(--muted-light);margin-top:10px}
+.table-note{font-size:13.5px;color:var(--muted-dark);margin-top:10px}
 @media(max-width:760px){
 .table-wrap{border:none;background:transparent;overflow:visible}
 table,thead,tbody,tr,td{display:block;width:100%}
 thead{display:none}
-tbody tr{background:#fff;border:1px solid #D7E2F2;border-radius:12px;margin-bottom:12px;padding:8px 4px}
+tbody tr{background:var(--black-3);border:1px solid var(--line-dark);border-radius:12px;margin-bottom:12px;padding:8px 4px}
 tbody tr.hl{background:var(--navy)}
 tbody td{border:none;padding:8px 14px;display:flex;justify-content:space-between;gap:16px}
-tbody td:before{content:attr(data-label);font-family:Archivo;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-light);flex-shrink:0;padding-top:2px}
+tbody td:before{content:attr(data-label);font-family:Archivo;font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted-dark);flex-shrink:0;padding-top:2px}
 tbody tr.hl td:before{color:var(--muted-dark)}
 tbody td:first-child{font-weight:800}
 }
@@ -153,15 +153,15 @@ tbody td:first-child{font-weight:800}
 .gloss-item h4{margin:0 0 6px;font-size:16px;color:#fff}
 .gloss-item p{margin:0;font-size:15px;color:var(--muted-dark)}
 .check-list{list-style:none;padding:0;margin:0}
-.check-list li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid #E6EDF7}
+.check-list li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--line-dark)}
 .check-list li:last-child{border-bottom:none}
-.check-list li:before{content:"✓";position:absolute;left:0;top:11px;width:22px;height:22px;background:var(--blue-pale);color:var(--blue-deep);border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800}
+.check-list li:before{content:"✓";position:absolute;left:0;top:11px;width:22px;height:22px;background:rgba(46,140,255,.18);color:var(--blue-bright);border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800}
 .num-list{counter-reset:n;list-style:none;padding:0;margin:0}
-.num-list li{counter-increment:n;padding:14px 0 14px 52px;position:relative;border-bottom:1px solid #E6EDF7}
+.num-list li{counter-increment:n;padding:14px 0 14px 52px;position:relative;border-bottom:1px solid var(--line-dark)}
 .num-list li:last-child{border-bottom:none}
 .num-list li:before{content:counter(n);position:absolute;left:0;top:12px;width:34px;height:34px;background:var(--blue);color:#fff;border-radius:50%;display:grid;place-items:center;font-family:Archivo;font-weight:800;font-size:15px}
 .callout{border-radius:14px;padding:24px 26px;margin:26px 0}
-.callout-blue{background:var(--blue-pale);border:1px solid #C9DEFF}
+.callout-blue{background:rgba(46,140,255,.12);border:1px solid var(--blue-bright)}
 .callout-dark{background:var(--black-3);border:1px solid var(--line-dark);color:#EAF0F8}
 .callout-dark p{color:var(--muted-dark)}
 /* setup band */
@@ -252,8 +252,10 @@ footer ul a:hover{color:#fff}
           <a href="iptv-new-zealand.html">New Zealand</a>
         </div>
       </div>
+      <a href="movies.html">Movies</a>
+      <a href="series.html">TV Series</a>
       <a href="trending.html">Trending</a>
-      <a href="upcoming-sports.html">Sports</a>
+      <a href="sports.html">Sports</a>
       <a href="iptv-review.html" class="active">IPTV Guide</a>
       <a href="reviews.html">Reviews</a>
       <a href="faq.html">FAQ</a>
@@ -269,8 +271,10 @@ footer ul a:hover{color:#fff}
       <a href="iptv-uk.html">United Kingdom</a>
       <a href="iptv-ireland.html">Ireland</a>
       <a href="iptv-new-zealand.html">New Zealand</a>
+      <a href="movies.html">Movies</a>
+      <a href="series.html">TV Series</a>
       <a href="trending.html">Trending</a>
-      <a href="upcoming-sports.html">Sports</a>
+      <a href="sports.html">Sports</a>
       <a href="iptv-review.html" class="active">IPTV Guide</a>
       <a href="reviews.html">Reviews</a>
       <a href="faq.html">FAQ</a>
@@ -320,10 +324,10 @@ footer ul a:hover{color:#fff}
     <p class="lead"><strong>Short answer:</strong> IPTV — Internet Protocol Television — is television delivered over your broadband connection instead of through a satellite dish or cable. Channels arrive as data over the internet, a player app on your TV, stick or phone reassembles them into live pictures, and an electronic programme guide (EPG) tells you what is on, just like a normal TV guide.</p>
     <h3 style="margin-top:34px">How it works — in four steps</h3>
     <div class="steps-grid">
-      <div class="step-card"><div class="step-num">1</div><h3 style="font-size:18px">The provider prepares the stream</h3><p style="font-size:15.5px;color:var(--muted-light)">Live channels and on-demand films are encoded and held on servers, ready to send out.</p></div>
-      <div class="step-card"><div class="step-num">2</div><h3 style="font-size:18px">The stream is split into small pieces</h3><p style="font-size:15.5px;color:var(--muted-light)">Video is chopped into short segments (usually HLS or DASH) so it can travel over the internet.</p></div>
-      <div class="step-card"><div class="step-num">3</div><h3 style="font-size:18px">The pieces travel over your broadband</h3><p style="font-size:15.5px;color:var(--muted-light)">They arrive the same way a Netflix film does — no dish, no engineer, no cable.</p></div>
-      <div class="step-card"><div class="step-num">4</div><h3 style="font-size:18px">Your player puts them back together</h3><p style="font-size:15.5px;color:var(--muted-light)">An app such as TiviMate or IPTV Smarters Pro plays the segments in order, shows the channel list and the EPG, and lets you pause, rewind or catch up where the service supports it.</p></div>
+      <div class="step-card"><div class="step-num">1</div><h3 style="font-size:18px">The provider prepares the stream</h3><p style="font-size:15.5px;color:var(--muted-dark)">Live channels and on-demand films are encoded and held on servers, ready to send out.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3 style="font-size:18px">The stream is split into small pieces</h3><p style="font-size:15.5px;color:var(--muted-dark)">Video is chopped into short segments (usually HLS or DASH) so it can travel over the internet.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h3 style="font-size:18px">The pieces travel over your broadband</h3><p style="font-size:15.5px;color:var(--muted-dark)">They arrive the same way a Netflix film does — no dish, no engineer, no cable.</p></div>
+      <div class="step-card"><div class="step-num">4</div><h3 style="font-size:18px">Your player puts them back together</h3><p style="font-size:15.5px;color:var(--muted-dark)">An app such as TiviMate or IPTV Smarters Pro plays the segments in order, shows the channel list and the EPG, and lets you pause, rewind or catch up where the service supports it.</p></div>
     </div>
 
     <h3 style="margin-top:40px">IPTV vs the alternatives</h3>
@@ -340,11 +344,11 @@ footer ul a:hover{color:#fff}
 
     <h3 style="margin-top:36px">The words you will see — a plain-English glossary</h3>
     <div class="glossary" style="margin-top:16px">
-      <div class="gloss-item" style="background:var(--blue-pale);border-color:#C9DEFF"><h4 style="color:var(--navy-ink)">Xtream Codes</h4><p style="color:var(--muted-light)">A login method: a server address (portal URL) plus a username and password, sent to you after ordering. You type the three details into your player app.</p></div>
-      <div class="gloss-item" style="background:var(--blue-pale);border-color:#C9DEFF"><h4 style="color:var(--navy-ink)">M3U playlist</h4><p style="color:var(--muted-light)">A single link containing the whole channel list. Paste it into a player instead of typing a username and password.</p></div>
-      <div class="gloss-item" style="background:var(--blue-pale);border-color:#C9DEFF"><h4 style="color:var(--navy-ink)">EPG</h4><p style="color:var(--muted-light)">Electronic programme guide — the 7-day TV guide inside the player, showing what is on now and next.</p></div>
-      <div class="gloss-item" style="background:var(--blue-pale);border-color:#C9DEFF"><h4 style="color:var(--navy-ink)">Catch-up TV</h4><p style="color:var(--muted-light)">Watching a programme after it aired, from recordings the service keeps for a set number of days.</p></div>
-      <div class="gloss-item" style="background:var(--blue-pale);border-color:#C9DEFF"><h4 style="color:var(--navy-ink)">Anti-freeze</h4><p style="color:var(--muted-light)">Provider technology that switches you to a backup stream when one feed fails, instead of leaving you on a frozen picture. It helps; it does not make buffering impossible. There is no independent test or standard for "anti-freeze" claims — every provider defines it itself.</p></div>
+      <div class="gloss-item" style="background:rgba(46,140,255,.12);border-color:var(--blue-bright)"><h4 style="color:#E8ECF5">Xtream Codes</h4><p style="color:var(--muted-dark)">A login method: a server address (portal URL) plus a username and password, sent to you after ordering. You type the three details into your player app.</p></div>
+      <div class="gloss-item" style="background:rgba(46,140,255,.12);border-color:var(--blue-bright)"><h4 style="color:#E8ECF5">M3U playlist</h4><p style="color:var(--muted-dark)">A single link containing the whole channel list. Paste it into a player instead of typing a username and password.</p></div>
+      <div class="gloss-item" style="background:rgba(46,140,255,.12);border-color:var(--blue-bright)"><h4 style="color:#E8ECF5">EPG</h4><p style="color:var(--muted-dark)">Electronic programme guide — the 7-day TV guide inside the player, showing what is on now and next.</p></div>
+      <div class="gloss-item" style="background:rgba(46,140,255,.12);border-color:var(--blue-bright)"><h4 style="color:#E8ECF5">Catch-up TV</h4><p style="color:var(--muted-dark)">Watching a programme after it aired, from recordings the service keeps for a set number of days.</p></div>
+      <div class="gloss-item" style="background:rgba(46,140,255,.12);border-color:var(--blue-bright)"><h4 style="color:#E8ECF5">Anti-freeze</h4><p style="color:var(--muted-dark)">Provider technology that switches you to a backup stream when one feed fails, instead of leaving you on a frozen picture. It helps; it does not make buffering impossible. There is no independent test or standard for "anti-freeze" claims — every provider defines it itself.</p></div>
     </div>
   </div>
 </section>
@@ -786,10 +790,10 @@ footer ul a:hover{color:#fff}
   <div class="wrap reveal">
     <span class="eyebrow">Sources &amp; Checks — December 2026</span>
     <h2 style="font-size:28px">Where the facts on this page came from</h2>
-    <div style="max-width:920px;font-size:15.5px;color:var(--muted-light)">
-      <p><strong style="color:var(--navy-ink)">Prices checked 9 December 2026.</strong> Sky figures are corroborated by five dated reads of sky.com (28 September – 17 November 2026); sky.com could not be opened directly, so check it live before you rely on a figure. Virgin Media figures are from Virgin's own site text and affiliate checks; BT/EE TV figures are from September–October 2026 reads of bt.com after the 15 October 2026 rebrand. NOW figures are from NOW's own help pages (last updated 16 November 2026). TV Licence: legislation.gov.uk, The Communications (Television Licensing) (Amendment) Regulations 2026.</p>
-      <p><strong style="color:var(--navy-ink)">Laws:</strong> legislation.gov.uk (CDPA 1988 ss.297, 297A, 107; Fraud Act 2006 s.11). <strong style="color:var(--navy-ink)">Enforcement cases:</strong> FACT (fact-uk.org.uk), City of London Police, CPS and Premier League statements. <strong style="color:var(--navy-ink)">Devices:</strong> Amazon's Fire TV software updates page and developer docs; TiviMate (tivimate.com); IPTV Smarters Pro (getiptvsmarters.com); Roku developer docs; Sky Glass Gen 2 Reviewers Guide (Sky-published PDF). <strong style="color:var(--navy-ink)">Speeds:</strong> Netflix Help Center (as quoted by multiple sources — the page itself could not be opened), BBC iPlayer figures (as quoted by Which?, Three, ISPreview), Ofcom (ofcom.org.uk, August 2026), YouTube/Google. <strong style="color:var(--navy-ink)">Market context:</strong> Ofcom Media Nations 2025 via House of Lords Library; YouGov June 2026 and November 2023. <strong style="color:var(--navy-ink)">Competitor review pages read in full:</strong> bestmedia.uk, indiehackers.com (×2), guru99.com, geekvibesnation.com, linkedin.com, skillmd.com, softwaretestinghelp.com, iptvsetupguide.com.</p>
-      <p style="margin-bottom:0"><strong style="color:var(--navy-ink)">What we could not verify</strong> is stated on the page where it matters — including StreamersUK's own licensing status, which has not been checked. There is no official UK IPTV market size; estimates range from about €1.7 billion to about $4 billion, so this page quotes no single figure as fact.</p>
+    <div style="max-width:920px;font-size:15.5px;color:var(--muted-dark)">
+      <p><strong style="color:#E8ECF5">Prices checked 9 December 2026.</strong> Sky figures are corroborated by five dated reads of sky.com (28 September – 17 November 2026); sky.com could not be opened directly, so check it live before you rely on a figure. Virgin Media figures are from Virgin's own site text and affiliate checks; BT/EE TV figures are from September–October 2026 reads of bt.com after the 15 October 2026 rebrand. NOW figures are from NOW's own help pages (last updated 16 November 2026). TV Licence: legislation.gov.uk, The Communications (Television Licensing) (Amendment) Regulations 2026.</p>
+      <p><strong style="color:#E8ECF5">Laws:</strong> legislation.gov.uk (CDPA 1988 ss.297, 297A, 107; Fraud Act 2006 s.11). <strong style="color:#E8ECF5">Enforcement cases:</strong> FACT (fact-uk.org.uk), City of London Police, CPS and Premier League statements. <strong style="color:#E8ECF5">Devices:</strong> Amazon's Fire TV software updates page and developer docs; TiviMate (tivimate.com); IPTV Smarters Pro (getiptvsmarters.com); Roku developer docs; Sky Glass Gen 2 Reviewers Guide (Sky-published PDF). <strong style="color:#E8ECF5">Speeds:</strong> Netflix Help Center (as quoted by multiple sources — the page itself could not be opened), BBC iPlayer figures (as quoted by Which?, Three, ISPreview), Ofcom (ofcom.org.uk, August 2026), YouTube/Google. <strong style="color:#E8ECF5">Market context:</strong> Ofcom Media Nations 2025 via House of Lords Library; YouGov June 2026 and November 2023. <strong style="color:#E8ECF5">Competitor review pages read in full:</strong> bestmedia.uk, indiehackers.com (×2), guru99.com, geekvibesnation.com, linkedin.com, skillmd.com, softwaretestinghelp.com, iptvsetupguide.com.</p>
+      <p style="margin-bottom:0"><strong style="color:#E8ECF5">What we could not verify</strong> is stated on the page where it matters — including StreamersUK's own licensing status, which has not been checked. There is no official UK IPTV market size; estimates range from about €1.7 billion to about $4 billion, so this page quotes no single figure as fact.</p>
     </div>
   </div>
 </section>
@@ -817,8 +821,12 @@ footer ul a:hover{color:#fff}
       </ul></div>
       <div><h4>Discover</h4><ul>
         <li><a href="trending.html">Trending Movies &amp; Shows</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="series.html">TV Series</a></li>
+        <li><a href="sports.html">Sports</a></li>
         <li><a href="upcoming-sports.html">Upcoming Sports</a></li>
-        <li><a href="iptv-review.html">IPTV Guide</a></li>
+        <li><a href="iptv-guide.html">IPTV Guide</a></li>
+          <li><a href="iptv-review.html">IPTV Review</a></li>
         <li><a href="reviews.html">Reviews</a></li>
       </ul>
       <h4 style="margin-top:22px">Contact</h4>

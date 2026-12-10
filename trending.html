@@ -108,7 +108,7 @@ header.site{position:sticky;top:0;z-index:50;background:rgba(5,10,20,.94);backdr
 .brand-name em{font-style:normal;color:var(--blue-bright)}
 .brand small{display:block;font-family:"Manrope",sans-serif;font-weight:700;font-size:10px;color:var(--muted-dark);letter-spacing:.18em;text-transform:uppercase;margin-top:3px}
 .nav-links{display:flex;gap:2px;margin-left:auto}
-.nav-links a{text-decoration:none;color:var(--muted-dark);font-weight:700;font-size:14px;padding:10px 9px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px}
+.nav-links a{text-decoration:none;color:var(--muted-dark);font-weight:700;font-size:13px;padding:10px 7px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px}
 .nav-links a:hover{color:var(--white);background:var(--black-3)}
 .menu-btn{display:none;margin-left:auto;background:var(--black-3);border:1px solid var(--line-dark);border-radius:10px;width:48px;height:48px;align-items:center;justify-content:center;cursor:pointer}
 .menu-btn svg{width:22px;height:22px;stroke:var(--white)}
@@ -409,7 +409,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 /* --- Countries dropdown (desktop) --- */
 .nav-drop{position:relative;display:inline-flex;align-items:center}
 .nav-drop-btn::after{content:"▾";font-size:11px;margin-left:6px;color:var(--blue-bright)}
-.nav-drop-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;background:var(--black-2);border:1px solid var(--line-dark);border-radius:14px;padding:8px;min-width:200px;box-shadow:0 18px 34px rgba(0,0,0,.55);z-index:70}
+.nav-drop-menu{display:none;position:absolute;top:100%;left:0;background:var(--black-2);border:1px solid var(--line-dark);border-radius:14px;padding:8px;min-width:200px;box-shadow:0 18px 34px rgba(0,0,0,.55);z-index:70}
 .nav-drop:hover .nav-drop-menu{display:block}
 .nav-drop-menu a{display:flex !important;width:100%;padding:10px 14px !important;border-radius:10px !important;text-align:left;min-height:44px}
 .nav-drop-menu a:hover{color:var(--white);background:var(--black-3)}
@@ -442,38 +442,38 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .page-hero-img img{display:block;width:100%;height:auto}
 
 /* --- light section for layout variety (white/paper bg, dark text) --- */
-.light-sec{background:var(--paper);color:var(--ink)}
-.light-sec h2,.light-sec h3{color:var(--ink)}
-.light-sec p{color:var(--muted-light)}
-.light-sec .label{background:var(--blue-pale);color:var(--blue-deep)}
-.light-sec .sec-head p{color:var(--muted-light)}
+.light-sec{background:var(--black-2);color:#E8ECF5}
+.light-sec h2,.light-sec h3{color:#FFFFFF}
+.light-sec p{color:var(--muted-dark)}
+.light-sec .label{background:var(--black-3);color:var(--blue-bright)}
+.light-sec .sec-head p{color:var(--muted-dark)}
 
 /* --- city chips --- */
 .chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .chip{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line-dark);background:var(--black-3);color:var(--white);font-weight:700;font-size:15px}
-.light-sec .chip{background:var(--white);border-color:var(--blue-line);color:var(--ink)}
+.light-sec .chip{background:var(--black-3);border-color:var(--line-dark);color:#E8ECF5}
 
 /* --- honest-note callout --- */
 .note-box{border:1.5px solid var(--blue-bright);background:rgba(46,140,255,.08);border-radius:14px;padding:18px 20px;margin-top:24px;font-size:15.5px;line-height:1.6}
 .note-box b{color:var(--blue-bright)}
-.light-sec .note-box{background:var(--blue-pale);border-color:var(--blue-bright)}
-.light-sec .note-box b{color:var(--blue-deep)}
+.light-sec .note-box{background:var(--black-3);border-color:var(--blue-bright)}
+.light-sec .note-box b{color:var(--blue-bright)}
 
 /* --- updated-date line --- */
 .upd{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-bright);margin-bottom:14px}
-.light-sec .upd{color:var(--blue-deep)}
+.light-sec .upd{color:var(--blue-bright)}
 
 /* --- data tables (fixtures / charts) --- */
 .table-wrap{overflow-x:auto;border:1px solid var(--line-dark);border-radius:14px;background:var(--black-3);margin-top:20px}
-.light-sec .table-wrap{background:var(--white);border-color:var(--blue-line)}
+.light-sec .table-wrap{background:var(--black-3);border-color:var(--line-dark)}
 .data-table{width:100%;border-collapse:collapse;min-width:560px;font-size:15.5px}
 .data-table th{text-align:left;font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-bright);padding:14px 18px;border-bottom:1px solid var(--line-dark)}
 .data-table td{padding:13px 18px;border-bottom:1px solid var(--line-dark);vertical-align:top}
 .data-table tr:last-child td{border-bottom:none}
 .data-table td.rank{font-family:"Archivo",sans-serif;font-weight:900;color:var(--blue-bright);width:52px}
-.light-sec .data-table th{color:var(--blue-deep)}
-.light-sec .data-table td{border-bottom-color:var(--blue-line)}
-.light-sec .data-table td.rank{color:var(--blue-deep)}
+.light-sec .data-table th{color:var(--blue-bright)}
+.light-sec .data-table td{border-bottom-color:var(--line-dark)}
+.light-sec .data-table td.rank{color:var(--blue-bright)}
 
 /* --- two-column text layout --- */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px 44px;margin-top:8px}
@@ -483,7 +483,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .sib-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-weight:700}
 .sib-links a{color:var(--blue-bright);text-decoration:none}
 .sib-links a:hover{text-decoration:underline}
-.light-sec .sib-links a{color:var(--blue-deep)}
+.light-sec .sib-links a{color:var(--blue-bright)}
 
 /* --- rank list (trending top 10) --- */
 .rank-list{list-style:none;margin-top:8px}
@@ -492,9 +492,9 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .rank-list .n{font-family:"Archivo",sans-serif;font-weight:900;font-size:20px;color:var(--blue-bright);min-width:34px}
 .rank-list .t{font-weight:700;font-size:17px}
 .rank-list .w{margin-left:auto;font-size:13.5px;color:var(--muted-dark);white-space:nowrap}
-.light-sec .rank-list li{border-bottom-color:var(--blue-line)}
-.light-sec .rank-list .n{color:var(--blue-deep)}
-.light-sec .rank-list .w{color:var(--muted-light)}
+.light-sec .rank-list li{border-bottom-color:var(--line-dark)}
+.light-sec .rank-list .n{color:var(--blue-bright)}
+.light-sec .rank-list .w{color:var(--muted-dark)}
 
 /* --- contact rows --- */
 .contact-card{background:var(--black-3);border:1.5px solid var(--line-dark);border-radius:var(--radius);padding:30px 28px}
@@ -511,13 +511,13 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .trend-card h3{font-size:19px}
 .trend-card .big{font-family:"Archivo",sans-serif;font-size:15px;font-weight:800;color:var(--blue-bright);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 .trend-card p{color:var(--muted-dark);font-size:15.5px;margin-top:8px}
-.light-sec .trend-card{background:var(--white);border-color:var(--blue-line)}
-.light-sec .trend-card p{color:var(--muted-light)}
-.light-sec .trend-card .big{color:var(--blue-deep)}
+.light-sec .trend-card{background:var(--black-3);border-color:var(--line-dark)}
+.light-sec .trend-card p{color:var(--muted-dark)}
+.light-sec .trend-card .big{color:var(--blue-bright)}
 .plain-list{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px}
 .plain-list li{font-weight:700;font-size:16px;padding-bottom:9px;border-bottom:1px solid var(--line-dark)}
 .plain-list li:last-child{border-bottom:none;padding-bottom:0}
-.light-sec .plain-list li{border-bottom-color:var(--blue-line)}
+.light-sec .plain-list li{border-bottom-color:var(--line-dark)}
 .new-box{border:1.5px solid var(--blue-bright);border-radius:var(--radius);padding:28px;background:var(--black-2)}
 .new-box h3{margin-bottom:6px}
 .new-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:20px}
@@ -530,12 +530,131 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .sport-card h3{font-size:19px}
 .sport-card p{color:var(--muted-dark);font-size:15.5px;margin-top:8px}
 .sport-card .when{font-family:"Archivo",sans-serif;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-bright)}
-.light-sec .sport-card{background:var(--white);border-color:var(--blue-line)}
-.light-sec .sport-card p{color:var(--muted-light)}
-.light-sec .sport-card .when{color:var(--blue-deep)}
+.light-sec .sport-card{background:var(--black-3);border-color:var(--line-dark)}
+.light-sec .sport-card p{color:var(--muted-dark)}
+.light-sec .sport-card .when{color:var(--blue-bright)}
 .day-head{font-family:"Archivo",sans-serif;font-size:17px;font-weight:800;margin:26px 0 4px}
 @media (max-width:860px){.trend-cards,.sport-cards{grid-template-columns:1fr}.new-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.new-grid{grid-template-columns:1fr}}
+
+</style>
+<style>
+
+/* ===== AtlasStream-structure additions (StreamersUK content, dark navy) ===== */
+/* --- split hero --- */
+.split-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:76px 0 64px}
+.split-hero h1{font-size:clamp(38px,5vw,62px);font-weight:900;text-transform:uppercase;line-height:1.03;letter-spacing:-.01em;margin:18px 0 0}
+.split-hero h1 .blue{color:var(--blue-bright)}
+.split-hero h1 .outline{color:transparent;-webkit-text-stroke:2px var(--white)}
+.split-hero .lede{margin:20px 0 0;color:var(--muted-dark);font-size:18.5px;line-height:1.6;max-width:56ch}
+.split-hero .lede strong{color:var(--white)}
+.split-hero .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.split-hero .hero-proof{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:24px}
+.stat-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stat-chip{background:var(--black-3);border:1px solid var(--line-dark);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;color:var(--white)}
+.stat-chip b{color:var(--blue-bright)}
+.hero-media{position:relative}
+.hero-media img{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line-dark);display:block}
+.live-chip{position:absolute;top:16px;left:16px;background:rgba(5,10,20,.92);border:1px solid var(--line-dark);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px;color:var(--white)}
+.live-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--blue-bright);flex:none;box-shadow:0 0 0 4px rgba(46,140,255,.25)}
+@media (max-width:900px){.split-hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}}
+/* --- poster carousels --- */
+.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,182px);gap:16px;overflow-x:auto;padding:30px 16px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.poster-row::-webkit-scrollbar{height:8px}
+.poster-row::-webkit-scrollbar-thumb{background:var(--line-dark);border-radius:8px}
+.poster-card{position:relative;scroll-snap-align:start}
+.poster-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;border:1px solid var(--line-dark);display:block;transition:transform .25s,box-shadow .25s}
+.poster-card:hover img{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 32px rgba(0,0,0,.55)}
+.poster-card .p-title{display:block;margin-top:10px;font-weight:700;font-size:15px;line-height:1.3;color:var(--white)}
+.poster-card .p-meta{display:block;margin-top:3px;font-size:13px;color:var(--muted-dark)}
+.rank-badge{position:absolute;top:10px;left:10px;z-index:2;background:rgba(5,10,20,.88);border:1px solid var(--line-dark);color:var(--white);font-family:"Archivo",sans-serif;font-weight:900;font-size:13px;padding:4px 9px;border-radius:999px}
+.top10-num{position:absolute;left:-10px;top:-24px;z-index:0;font-family:"Archivo",sans-serif;font-weight:900;font-size:116px;line-height:.8;color:rgba(46,140,255,.20);pointer-events:none}
+.poster-card.top10 img{position:relative;z-index:1}
+.poster-text{position:relative;width:100%;aspect-ratio:2/3;border-radius:12px;border:1px solid var(--line-dark);background:var(--black-3);display:flex;flex-direction:column;justify-content:flex-end;padding:16px;transition:transform .25s,box-shadow .25s;z-index:1}
+.poster-card:hover .poster-text{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 32px rgba(0,0,0,.55)}
+.poster-text .big-rank{font-family:"Archivo",sans-serif;font-weight:900;font-size:64px;line-height:1;color:var(--blue-bright)}
+.poster-text .t{font-weight:800;font-size:16px;line-height:1.35;margin-top:8px;color:var(--white)}
+.poster-text .w{font-size:13px;color:var(--muted-dark);margin-top:4px}
+.row-note{margin-top:14px;font-size:14px;color:var(--muted-dark)}
+.row-note a{color:var(--blue-bright);font-weight:700;text-decoration:none}
+.row-note a:hover{text-decoration:underline}
+/* --- sport chips --- */
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip-row .chip{text-decoration:none}
+.chip-row .chip:hover{border-color:var(--blue-bright);color:var(--blue-bright)}
+/* --- fixture card + countdown --- */
+.fixture-card{display:grid;grid-template-columns:1.4fr 1fr;border:1px solid var(--line-dark);border-radius:var(--radius);overflow:hidden;background:var(--black-3);margin-top:22px}
+.fixture-card .f-body{padding:28px}
+.fixture-card .f-photo{position:relative;min-height:220px}
+.fixture-card .f-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fixture-card .f-league{font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-bright)}
+.fixture-card h3{font-size:clamp(24px,3vw,32px);margin:10px 0 6px}
+.fixture-card .f-when{color:var(--muted-dark);font-weight:600}
+.countdown{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.countdown .cd{background:var(--black-2);border:1px solid var(--line-dark);border-radius:12px;padding:10px 12px;text-align:center;min-width:64px}
+.countdown .cd b{display:block;font-family:"Archivo",sans-serif;font-size:24px;font-weight:900;color:var(--white)}
+.countdown .cd span{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-dark)}
+.fixture-card .f-ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:760px){.fixture-card{grid-template-columns:1fr}.fixture-card .f-photo{min-height:180px}}
+/* --- country cards --- */
+.country-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.country-card{border:1px solid var(--line-dark);border-radius:var(--radius);background:var(--black-3);padding:26px;display:flex;flex-direction:column}
+.country-card h3{font-size:22px;margin-bottom:6px}
+.country-card p{color:var(--muted-dark);font-size:15.5px;flex:1}
+.country-card .c-link{margin-top:16px;font-weight:800;color:var(--blue-bright);text-decoration:none}
+.country-card .c-link:hover{text-decoration:underline}
+@media (max-width:860px){.country-grid{grid-template-columns:1fr}}
+/* --- trailers --- */
+.trailer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+.trailer-card{position:relative;border:1px solid var(--line-dark);border-radius:var(--radius);overflow:hidden;background:var(--black-3);cursor:pointer}
+.trailer-card .thumb{position:relative;aspect-ratio:16/9;background:var(--black)}
+.trailer-card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.trailer-card .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(5,10,20,.05),rgba(5,10,20,.45))}
+.trailer-card .play span{width:64px;height:64px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.5);transition:transform .2s}
+.trailer-card:hover .play span,.trailer-card:focus-visible .play span{transform:scale(1.08)}
+.trailer-card .play svg{width:26px;height:26px;fill:#fff;margin-left:3px}
+.trailer-card .t-body{padding:16px 18px 18px}
+.trailer-card .t-body b{display:block;font-size:16.5px;color:var(--white)}
+.trailer-card .t-body span{font-size:13.5px;color:var(--muted-dark)}
+.trailer-card iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+@media (max-width:760px){.trailer-grid{grid-template-columns:1fr}}
+/* --- genre pills + search --- */
+.genre-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.genre-pill{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line-dark);background:var(--black-3);color:var(--white);font-weight:700;font-size:15px;text-decoration:none}
+.genre-pill:hover{border-color:var(--blue-bright);color:var(--blue-bright)}
+.search-box{margin-top:18px;max-width:520px}
+.search-box input{width:100%;font-family:Manrope,sans-serif;font-size:16.5px;color:#E8ECF5;background:var(--black-3);border:1.5px solid var(--line-dark);border-radius:12px;padding:13px 15px;min-height:52px}
+.search-box input:focus{outline:3px solid rgba(0,102,255,.28);border-color:var(--blue-bright)}
+.search-box input::placeholder{color:var(--muted-dark)}
+.no-match{display:none;margin-top:18px;color:var(--muted-dark);font-weight:700}
+/* --- sport cards --- */
+.sport-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.sport-card{border:1px solid var(--line-dark);border-radius:var(--radius);overflow:hidden;background:var(--black-3);text-decoration:none;color:var(--white);display:block;transition:transform .25s,box-shadow .25s}
+.sport-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(0,0,0,.5)}
+.sport-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.sport-card .s-body{padding:16px 18px 18px}
+.sport-card .s-body b{display:block;font-size:16.5px}
+.sport-card .s-body span{font-size:13.5px;color:var(--muted-dark);display:block;margin-top:4px;line-height:1.45}
+@media (max-width:1000px){.sport-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.sport-grid{grid-template-columns:1fr}}
+/* --- fixture lists (date-first) --- */
+.fixture-day{margin-top:26px}
+.fixture-day .f-date{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-bright)}
+.fixture-day h3{font-size:19px;margin:6px 0 4px}
+.fixture-rows{list-style:none;margin-top:12px}
+.fixture-rows li{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;padding:12px 4px;border-bottom:1px solid var(--line-dark)}
+.fixture-rows li:last-child{border-bottom:none}
+.fixture-rows .f-time{font-family:"Archivo",sans-serif;font-weight:800;color:var(--blue-bright);min-width:64px}
+.fixture-rows .f-match{font-weight:700;font-size:16px;color:var(--white)}
+.fixture-rows .f-tv{margin-left:auto;font-size:13.5px;color:var(--muted-dark)}
+/* --- blog teaser --- */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.blog-card{border:1px solid var(--line-dark);border-radius:var(--radius);background:var(--black-3);padding:24px;text-decoration:none;color:var(--white);display:block}
+.blog-card:hover{border-color:var(--blue-bright)}
+.blog-card .b-tag{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-bright)}
+.blog-card h3{font-size:18.5px;margin:10px 0 6px}
+.blog-card p{color:var(--muted-dark);font-size:15px}
+@media (max-width:860px){.blog-grid{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -558,9 +677,11 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
           <a href="iptv-new-zealand.html">New Zealand</a>
         </div>
       </div>
+      <a href="movies.html">Movies</a>
+      <a href="series.html">TV Series</a>
       <a href="trending.html" class="active">Trending</a>
-      <a href="upcoming-sports.html">Sports</a>
-      <a href="iptv-review.html">IPTV Guide</a>
+      <a href="sports.html">Sports</a>
+      <a href="iptv-guide.html">IPTV Guide</a>
       <a href="reviews.html">Reviews</a>
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
@@ -596,33 +717,33 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
     <div class="two-col">
       <div>
         <h3>Top 10 TV series</h3>
-        <ol class="rank-list">
-          <li><span class="n">1</span><span class="t">Trinity: Season 1</span><span class="w">1 week in Top 10</span></li>
-          <li><span class="n">2</span><span class="t">Pride and Prejudice: Limited Series</span><span class="w">1 week in Top 10</span></li>
-          <li><span class="n">3</span><span class="t">The Hunting Wives: Season 1</span><span class="w">2 weeks in Top 10</span></li>
-          <li><span class="n">4</span><span class="t">The Trials of Karen Read: Season 1</span><span class="w">2 weeks in Top 10</span></li>
-          <li><span class="n">5</span><span class="t">Salish&rsquo;s 12 Games of Christmas: Season 1</span><span class="w">2 weeks in Top 10</span></li>
-          <li><span class="n">6</span><span class="t">The Hunting Wives: Season 2</span><span class="w">1 week in Top 10</span></li>
-          <li><span class="n">7</span><span class="t">From: Season 1</span><span class="w">2 weeks in Top 10</span></li>
-          <li><span class="n">8</span><span class="t">Black Doves: Season 2</span><span class="w">5 weeks in Top 10</span></li>
-          <li><span class="n">9</span><span class="t">Danny Go!: Season 3</span><span class="w">2 weeks in Top 10</span></li>
-          <li><span class="n">10</span><span class="t">From: Season 2</span><span class="w">1 week in Top 10</span></li>
-        </ol>
+        <div class="poster-row">
+<article class="poster-card top10" data-search="Trinity"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-trinity.jpg" alt="Poster for Trinity" loading="lazy"><span class="p-title">Trinity</span><span class="p-meta">Season 1 · Netflix · 1 week in Top 10</span></article>
+<article class="poster-card top10" data-search="Pride and Prejudice"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-pride-and-prejudice.jpg" alt="Poster for Pride and Prejudice" loading="lazy"><span class="p-title">Pride and Prejudice</span><span class="p-meta">Limited Series · Netflix · 1 week in Top 10</span></article>
+<article class="poster-card top10" data-search="The Hunting Wives"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-the-hunting-wives.jpg" alt="Poster for The Hunting Wives" loading="lazy"><span class="p-title">The Hunting Wives</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="The Trials of Karen Read"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><div class="poster-text"><span class="big-rank">4</span><span class="t">The Trials of Karen Read</span><span class="w">Poster not available yet</span></div><span class="p-title">The Trials of Karen Read</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="Salish's 12 Games of Christmas"><span class="top10-num" aria-hidden="true">5</span><span class="rank-badge">#5</span><img src="posters/poster-salish-12-games-of-christmas.jpg" alt="Poster for Salish's 12 Games of Christmas" loading="lazy"><span class="p-title">Salish's 12 Games of Christmas</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="The Hunting Wives"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-the-hunting-wives.jpg" alt="Poster for The Hunting Wives" loading="lazy"><span class="p-title">The Hunting Wives</span><span class="p-meta">Season 2 · Netflix · 1 week in Top 10</span></article>
+<article class="poster-card top10" data-search="From"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="p-title">From</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="Black Doves"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="posters/poster-black-doves.jpg" alt="Poster for Black Doves" loading="lazy"><span class="p-title">Black Doves</span><span class="p-meta">Season 2 · Netflix · 5 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="Danny Go!"><span class="top10-num" aria-hidden="true">9</span><span class="rank-badge">#9</span><img src="posters/poster-danny-go.jpg" alt="Poster for Danny Go!" loading="lazy"><span class="p-title">Danny Go!</span><span class="p-meta">Season 3 · Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="From"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="p-title">From</span><span class="p-meta">Season 2 · Netflix · 1 week in Top 10</span></article>
+</div>
       </div>
       <div>
         <h3>Top 10 films</h3>
-        <ol class="rank-list">
-          <li><span class="n">1</span><span class="t">In a Holidaze</span><span class="w">1 week in Top 10</span></li>
-          <li><span class="n">2</span><span class="t">Dr. Seuss&rsquo; The Grinch</span><span class="w">28 weeks in Top 10</span></li>
-          <li><span class="n">3</span><span class="t">Tyson Fury</span><span class="w">2 weeks in Top 10</span></li>
-          <li><span class="n">4</span><span class="t">The Mosquito Bowl</span><span class="w">2 weeks in Top 10</span></li>
-          <li><span class="n">5</span><span class="t">How the Grinch Stole Christmas</span><span class="w">25 weeks in Top 10</span></li>
-          <li><span class="n">6</span><span class="t">Guarding Stars</span><span class="w">3 weeks in Top 10</span></li>
-          <li><span class="n">7</span><span class="t">That Christmas</span><span class="w">15 weeks in Top 10</span></li>
-          <li><span class="n">8</span><span class="t">The Christmas Chronicles</span><span class="w">21 weeks in Top 10</span></li>
-          <li><span class="n">9</span><span class="t">Nativity!</span><span class="w">20 weeks in Top 10</span></li>
-          <li><span class="n">10</span><span class="t">The Holiday</span><span class="w">12 weeks in Top 10</span></li>
-        </ol>
+        <div class="poster-row">
+<article class="poster-card top10" data-search="In a Holidaze"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-in-a-holidaze.jpg" alt="Poster for In a Holidaze" loading="lazy"><span class="p-title">In a Holidaze</span><span class="p-meta">Netflix · 1 week in Top 10</span></article>
+<article class="poster-card top10" data-search="Dr. Seuss' The Grinch"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Netflix · 28 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="Tyson Fury"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-tyson-fury.jpg" alt="Poster for Tyson Fury" loading="lazy"><span class="p-title">Tyson Fury</span><span class="p-meta">Netflix documentary · 2 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="The Mosquito Bowl"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-the-mosquito-bowl.jpg" alt="Poster for The Mosquito Bowl" loading="lazy"><span class="p-title">The Mosquito Bowl</span><span class="p-meta">Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="How the Grinch Stole Christmas"><span class="top10-num" aria-hidden="true">5</span><span class="rank-badge">#5</span><img src="posters/poster-how-the-grinch-stole-christmas.jpg" alt="Poster for How the Grinch Stole Christmas" loading="lazy"><span class="p-title">How the Grinch Stole Christmas</span><span class="p-meta">Netflix · 25 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="Guarding Stars"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-guarding-stars.jpg" alt="Poster for Guarding Stars" loading="lazy"><span class="p-title">Guarding Stars</span><span class="p-meta">Netflix · 3 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="That Christmas"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="posters/poster-that-christmas.jpg" alt="Poster for That Christmas" loading="lazy"><span class="p-title">That Christmas</span><span class="p-meta">Netflix · 15 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="The Christmas Chronicles"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="posters/poster-the-christmas-chronicles.jpg" alt="Poster for The Christmas Chronicles" loading="lazy"><span class="p-title">The Christmas Chronicles</span><span class="p-meta">Netflix · 21 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="Nativity!"><span class="top10-num" aria-hidden="true">9</span><span class="rank-badge">#9</span><img src="posters/poster-nativity.jpg" alt="Poster for Nativity!" loading="lazy"><span class="p-title">Nativity!</span><span class="p-meta">Netflix · 20 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="The Holiday"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-the-holiday.jpg" alt="Poster for The Holiday" loading="lazy"><span class="p-title">The Holiday</span><span class="p-meta">Netflix · 12 weeks in Top 10</span></article>
+</div>
       </div>
     </div>
     <div class="note-box"><b>Christmas is doing the heavy lifting:</b> 8 of the 10 films are Christmas titles. Expect this list to change sharply in January, when the festive titles fall away.</div>
@@ -636,18 +757,12 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
       <h2>Prime Video UK: what&rsquo;s leading</h2>
       <p>Prime Video&rsquo;s chart below is a different measurement from Netflix&rsquo;s — daily charts (FlixPatrol, 1 Dec 2026) and daily online popularity (Television Stats, 7–8 Dec 2026). Only the two No. 1s are ranked here; the rest are listed without a rank number, so nothing is mixed across sources.</p>
     </div>
-    <div class="trend-cards">
-      <div class="trend-card">
-        <p class="big">#1 film — as of 9 Dec 2026</p>
-        <h3>Shelter</h3>
-        <p>Jason Statham action thriller. It arrived on 7 Dec and reached No. 1 on Prime Video in two days — the No. 1 title overall on the platform that day.</p>
-      </div>
-      <div class="trend-card">
-        <p class="big">#1 show — 7–8 Dec 2026</p>
-        <h3>Blade Runner 2099</h3>
-        <p>No. 1 for two days running on Television Stats&rsquo; daily popularity chart, ahead of The Lord of the Rings: The Rings of Power.</p>
-      </div>
-    </div>
+    <h3 style="margin-top:8px">The two No. 1s</h3>
+<div class="poster-row">
+<article class="poster-card" data-search="Shelter"><span class="rank-badge">#1</span><img src="posters/poster-shelter.jpg" alt="Poster for Shelter" loading="lazy"><span class="p-title">Shelter</span><span class="p-meta">Prime Video · No. 1 film · Arrived 7 Dec, No. 1 in two days</span></article>
+<article class="poster-card" data-search="Blade Runner 2099"><span class="rank-badge">#1</span><img src="posters/poster-blade-runner-2099.jpg" alt="Poster for Blade Runner 2099" loading="lazy"><span class="p-title">Blade Runner 2099</span><span class="p-meta">Prime Video · No. 1 show · No. 1 on 7–8 Dec 2026</span></article>
+</div>
+<p style="margin-top:14px;color:var(--muted-dark);font-size:15.5px">Shelter is a Jason Statham action thriller. It arrived on 7 Dec and reached No. 1 on Prime Video in two days — the No. 1 title overall on the platform that day. Blade Runner 2099 was No. 1 for two days running on Television Stats&rsquo; daily popularity chart, ahead of The Lord of the Rings: The Rings of Power.</p>
     <h3 style="margin-top:34px">Also in the Prime Video UK top 10 (1 Dec 2026, FlixPatrol)</h3>
     <ul class="plain-list">
       <li>The Lord of the Rings: The Rings of Power</li>
@@ -672,31 +787,23 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
       <h2>Disney+ UK: festive favourites on top</h2>
       <p>Source: Disney+ UK Top 10, chart dated 7 Dec 2026 (watch2night), with daily charts from FlixPatrol, 1–2 Dec 2026. Christmas titles dominate here too.</p>
     </div>
-    <div class="trend-cards">
-      <div class="trend-card">
-        <p class="big">Top films</p>
-        <h3>Home Alone leads the list</h3>
-        <ul class="plain-list">
-          <li>1 — Home Alone (1990)</li>
-          <li>2 — Home Alone 2: Lost in New York</li>
-          <li>3 — The Muppet Christmas Carol</li>
-          <li>4 — The Grinch</li>
-          <li>6 — The Dog Stars (2026)</li>
-        </ul>
-        <p>Rank 5 was not listed in the chart source we read, so we have not filled it in. The Dog Stars also reached No. 1 on Disney+ globally in early December.</p>
-      </div>
-      <div class="trend-card">
-        <p class="big">Top shows</p>
-        <h3>Rivals at No. 1</h3>
-        <ul class="plain-list">
-          <li>1 — Rivals</li>
-          <li>2 — Percy Jackson and the Olympians</li>
-          <li>3 — The Kardashians</li>
-          <li>4 — Scrubs (2026 revival)</li>
-        </ul>
-        <p>Note: Television Stats had VisionQuest as the No. 1 Disney+ show online on 7 Dec — daily online popularity and the platform&rsquo;s own Top 10 measure different things, so we do not mix the two rankings.</p>
-      </div>
-    </div>
+    <h3 style="margin-top:8px">Top films</h3>
+<div class="poster-row">
+<article class="poster-card top10" data-search="Home Alone"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-home-alone.jpg" alt="Poster for Home Alone" loading="lazy"><span class="p-title">Home Alone</span><span class="p-meta">Disney+ · No. 1 film</span></article>
+<article class="poster-card top10" data-search="Home Alone 2: Lost in New York"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-home-alone-2.jpg" alt="Poster for Home Alone 2: Lost in New York" loading="lazy"><span class="p-title">Home Alone 2: Lost in New York</span><span class="p-meta">Disney+ · No. 2 film</span></article>
+<article class="poster-card top10" data-search="The Muppet Christmas Carol"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-the-muppet-christmas-carol.jpg" alt="Poster for The Muppet Christmas Carol" loading="lazy"><span class="p-title">The Muppet Christmas Carol</span><span class="p-meta">Disney+ · No. 3 film</span></article>
+<article class="poster-card top10" data-search="Dr. Seuss' The Grinch"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Disney+ · No. 4 film</span></article>
+<article class="poster-card top10" data-search="The Dog Stars"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-the-dog-stars.jpg" alt="Poster for The Dog Stars" loading="lazy"><span class="p-title">The Dog Stars</span><span class="p-meta">Disney+ · No. 6 film</span></article>
+</div>
+<p style="margin-top:14px;color:var(--muted-dark);font-size:15.5px">Rank 5 was not listed in the chart source we read, so we have not filled it in. The Dog Stars also reached No. 1 on Disney+ globally in early December.</p>
+<h3 style="margin-top:30px">Top shows</h3>
+<div class="poster-row">
+<article class="poster-card top10" data-search="Rivals"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-rivals.jpg" alt="Poster for Rivals" loading="lazy"><span class="p-title">Rivals</span><span class="p-meta">Disney+ · No. 1 show</span></article>
+<article class="poster-card top10" data-search="Percy Jackson and the Olympians"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-percy-jackson-and-the-olympians.jpg" alt="Poster for Percy Jackson and the Olympians" loading="lazy"><span class="p-title">Percy Jackson and the Olympians</span><span class="p-meta">Disney+ · No. 2 show</span></article>
+<article class="poster-card top10" data-search="The Kardashians"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-the-kardashians.jpg" alt="Poster for The Kardashians" loading="lazy"><span class="p-title">The Kardashians</span><span class="p-meta">Disney+ · No. 3 show</span></article>
+<article class="poster-card top10" data-search="Scrubs"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-scrubs.jpg" alt="Poster for Scrubs" loading="lazy"><span class="p-title">Scrubs</span><span class="p-meta">2026 revival · Disney+ · No. 4 show</span></article>
+</div>
+<p style="margin-top:14px;color:var(--muted-dark);font-size:15.5px">Note: Television Stats had VisionQuest as the No. 1 Disney+ show online on 7 Dec — daily online popularity and the platform&rsquo;s own Top 10 measure different things, so we do not mix the two rankings.</p>
     <div class="note-box"><b>UK charts, shared viewing:</b> these are UK charts. Viewers in Ireland and New Zealand watch the same titles on the same platforms — the lists above are the ones to go by until country-specific charts are published.</div>
   </div>
 </section>
@@ -766,8 +873,12 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
         <h4 style="margin-top:22px">Discover</h4>
         <ul>
           <li><a href="trending.html">Trending Movies &amp; Shows</a></li>
+          <li><a href="movies.html">Movies</a></li>
+          <li><a href="series.html">TV Series</a></li>
+          <li><a href="sports.html">Sports</a></li>
           <li><a href="upcoming-sports.html">Upcoming Sports</a></li>
-          <li><a href="iptv-review.html">IPTV Guide</a></li>
+          <li><a href="iptv-guide.html">IPTV Guide</a></li>
+          <li><a href="iptv-review.html">IPTV Review</a></li>
           <li><a href="reviews.html">Reviews</a></li>
         </ul>
       </div>

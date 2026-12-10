@@ -26,22 +26,22 @@
 <style>
 :root{
 --black:#050A14;--black-2:#0A1220;--black-3:#101B30;--blue:#0066FF;--blue-deep:#0047B3;--navy:#0A2A6B;--navy-deep:#061C49;--navy-ink:#0A1F44;--wa:#25D366;--wa-deep:#1DA851;--blue-bright:#2E8CFF;--blue-pale:#EAF2FF;--white:#FFFFFF;--paper:#F5F7FB;--muted-dark:#B9C6DA;--muted-light:#4A5A74;--line-dark:#1E2E4A;--setup-blue:#1B4FA6;
---star:#F5A623;--star-empty:#C9D4E8;--error:#C0392B;
+--star:#F5A623;--star-empty:#33415C;--error:#F0665E;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--navy-ink);background:var(--paper);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;color:#E8ECF5;background:var(--black-2);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3,h4,.btn,.eyebrow{font-family:Archivo,sans-serif}
 h1{font-weight:900;text-transform:uppercase;font-size:clamp(40px,6.4vw,68px);line-height:1.02;letter-spacing:-.01em;margin:18px 0 20px;color:#fff}
 h2{font-weight:800;font-size:clamp(30px,4.2vw,44px);line-height:1.1;margin:14px 0 16px}
 h3{font-size:22px;font-weight:800;line-height:1.25;margin:0 0 10px}
 p{margin:0 0 16px}
-a{color:var(--blue)}
+a{color:var(--blue-bright)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
 section{padding:88px 0}
 @media(max-width:860px){section{padding:62px 0}}
 .eyebrow{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--blue-bright);background:var(--black-2);border:1px solid var(--line-dark);padding:8px 14px;border-radius:999px}
-.eyebrow.light{background:#fff;color:var(--blue-deep);border-color:#fff}
+.eyebrow.light{background:var(--black-3);color:var(--blue-bright);border-color:var(--line-dark)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:700;font-size:16px;min-height:52px;padding:14px 28px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:.2s;text-align:center}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-deep)}
 .btn-wa{background:var(--wa);color:var(--navy-ink)}.btn-wa:hover{background:var(--wa-deep);color:#fff}
@@ -55,10 +55,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(5,10,20,.94);backdrop-fi
 .brand-name{font-family:Archivo;font-weight:800;font-size:21px;line-height:1;color:#fff}.brand-name span{color:var(--blue-bright)}
 .brand-sub{font-family:Archivo;font-size:9.5px;letter-spacing:.18em;color:var(--muted-dark);font-weight:700;margin-top:3px}
 nav.main-nav{display:flex;gap:4px}
-nav.main-nav a{color:#E6EDF7;text-decoration:none;font-weight:600;font-size:14px;padding:10px 9px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+nav.main-nav a{color:#E6EDF7;text-decoration:none;font-weight:600;font-size:13px;padding:10px 7px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
 .main-nav .nav-drop{position:relative;display:inline-flex;align-items:center}
 .main-nav .nav-drop-btn::after{content:"▾";font-size:11px;margin-left:6px;color:var(--blue-bright)}
-.main-nav .nav-drop-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;background:var(--black-2);border:1px solid var(--line-dark);border-radius:14px;padding:8px;min-width:200px;box-shadow:0 18px 34px rgba(0,0,0,.55);z-index:70}
+.main-nav .nav-drop-menu{display:none;position:absolute;top:100%;left:0;background:var(--black-2);border:1px solid var(--line-dark);border-radius:14px;padding:8px;min-width:200px;box-shadow:0 18px 34px rgba(0,0,0,.55);z-index:70}
 .main-nav .nav-drop:hover .nav-drop-menu{display:block}
 .main-nav .nav-drop-menu a{display:flex;width:100%;padding:10px 14px;border-radius:10px;text-align:left;min-height:44px}
 .main-nav .nav-drop-menu a:hover{color:var(--white);background:var(--black-3)}
@@ -77,32 +77,32 @@ nav.main-nav a:hover{color:#fff;background:var(--black-3)}
 .hero .lede{font-size:19px;line-height:1.65;color:var(--muted-dark);max-width:760px;margin:0 auto 28px}
 .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 /* sections */
-.white-sec{background:#fff}
-.light-sec{background:var(--paper)}
+.white-sec{background:var(--black-2)}
+.light-sec{background:var(--black-2)}
 .lead{font-size:18.5px;line-height:1.65}
 .section-head{max-width:760px}
 .section-head.center{margin:0 auto;text-align:center}
 /* empty state */
-.empty-state{border:2px dashed #C9D8F2;border-radius:18px;background:var(--blue-pale);padding:48px 28px;text-align:center;margin-top:28px}
-.empty-state .big-star{font-size:44px;line-height:1;color:var(--blue);display:block;margin-bottom:14px}
-.empty-state p{font-size:19px;font-weight:600;color:var(--navy-ink);margin:0 auto 8px;max-width:520px}
-.empty-state p.small{font-size:15.5px;font-weight:500;color:var(--muted-light)}
+.empty-state{border:2px dashed var(--line-dark);border-radius:18px;background:rgba(46,140,255,.12);padding:48px 28px;text-align:center;margin-top:28px}
+.empty-state .big-star{font-size:44px;line-height:1;color:var(--blue-bright);display:block;margin-bottom:14px}
+.empty-state p{font-size:19px;font-weight:600;color:#E8ECF5;margin:0 auto 8px;max-width:520px}
+.empty-state p.small{font-size:15.5px;font-weight:500;color:var(--muted-dark)}
 /* steps */
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
 @media(max-width:860px){.steps-grid{grid-template-columns:1fr}}
-.step-card{background:#fff;border:1px solid #DFE7F3;border-radius:14px;padding:24px}
+.step-card{background:var(--black-3);border:1px solid var(--line-dark);border-radius:14px;padding:24px}
 .step-num{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-family:Archivo;font-weight:800;display:grid;place-items:center;margin-bottom:14px;font-size:17px}
-.step-card p{font-size:15.5px;color:var(--muted-light);margin:0}
-.genuine-note{margin-top:24px;background:var(--blue-pale);border:1px solid #C9DEFF;border-radius:14px;padding:20px 24px}
+.step-card p{font-size:15.5px;color:var(--muted-dark);margin:0}
+.genuine-note{margin-top:24px;background:rgba(46,140,255,.12);border:1px solid var(--blue-bright);border-radius:14px;padding:20px 24px}
 .genuine-note p{margin:0;font-size:16px}
 /* form */
-.form-card{background:#fff;border:1px solid #DFE7F3;border-radius:18px;padding:34px;max-width:760px;margin:30px auto 0;box-shadow:0 12px 34px rgba(10,31,68,.07)}
+.form-card{background:var(--black-3);border:1px solid var(--line-dark);border-radius:18px;padding:34px;max-width:760px;margin:30px auto 0;box-shadow:0 12px 34px rgba(0,0,0,.35)}
 @media(max-width:560px){.form-card{padding:24px 18px}}
 .field{margin-bottom:24px}
-.field label,.field .field-label{display:block;font-family:Archivo;font-weight:700;font-size:15.5px;color:var(--navy-ink);margin-bottom:8px}
-.field input[type="text"],.field select,.field textarea{width:100%;font-family:Manrope,sans-serif;font-size:16.5px;color:var(--navy-ink);background:#fff;border:1.5px solid #C6D4EA;border-radius:12px;padding:13px 15px;min-height:52px}
+.field label,.field .field-label{display:block;font-family:Archivo;font-weight:700;font-size:15.5px;color:#E8ECF5;margin-bottom:8px}
+.field input[type="text"],.field select,.field textarea{width:100%;font-family:Manrope,sans-serif;font-size:16.5px;color:#E8ECF5;background:var(--black-3);border:1.5px solid var(--line-dark);border-radius:12px;padding:13px 15px;min-height:52px}
 .field textarea{min-height:150px;resize:vertical;line-height:1.55}
-.field input[type="text"]:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(0,102,255,.28);border-color:var(--blue)}
+.field input[type="text"]:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(0,102,255,.28);border-color:var(--blue-bright)}
 .field.invalid input[type="text"],.field.invalid select,.field.invalid textarea{border-color:var(--error)}
 .field-error{display:none;color:var(--error);font-size:14.5px;font-weight:600;margin-top:7px}
 .field.invalid .field-error{display:block}
@@ -112,11 +112,11 @@ nav.main-nav a:hover{color:#fff;background:var(--black-3)}
 .star-btn svg{width:38px;height:38px;fill:var(--star-empty);transition:fill .15s,transform .15s}
 .star-btn.filled svg{fill:var(--star)}
 .star-btn:hover svg{transform:scale(1.08)}
-.rating-text{font-size:15px;color:var(--muted-light);font-weight:600;margin-top:4px;min-height:24px}
+.rating-text{font-size:15px;color:var(--muted-dark);font-weight:600;margin-top:4px;min-height:24px}
 .form-submit{width:100%;font-size:17px}
-.success-box{display:none;margin-top:22px;background:#E9F9EF;border:1.5px solid var(--wa-deep);border-radius:14px;padding:20px 22px;color:#0B5130;font-weight:600;font-size:16.5px}
+.success-box{display:none;margin-top:22px;background:rgba(37,211,102,.12);border:1.5px solid var(--wa-deep);border-radius:14px;padding:20px 22px;color:#7DE8A8;font-weight:600;font-size:16.5px}
 .success-box.show{display:block}
-.form-note{font-size:14px;color:var(--muted-light);margin-top:14px;text-align:center}
+.form-note{font-size:14px;color:var(--muted-dark);margin-top:14px;text-align:center}
 /* footer */
 footer{background:#000;color:var(--muted-dark);padding:64px 0 0}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-bottom:44px}
@@ -156,9 +156,11 @@ footer ul a:hover{color:#fff}
           <a href="iptv-new-zealand.html">New Zealand</a>
         </div>
       </div>
+      <a href="movies.html">Movies</a>
+      <a href="series.html">TV Series</a>
       <a href="trending.html">Trending</a>
-      <a href="upcoming-sports.html">Sports</a>
-      <a href="iptv-review.html">IPTV Guide</a>
+      <a href="sports.html">Sports</a>
+      <a href="iptv-guide.html">IPTV Guide</a>
       <a href="reviews.html" class="active">Reviews</a>
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
@@ -173,9 +175,11 @@ footer ul a:hover{color:#fff}
       <a href="iptv-uk.html">United Kingdom</a>
       <a href="iptv-ireland.html">Ireland</a>
       <a href="iptv-new-zealand.html">New Zealand</a>
+      <a href="movies.html">Movies</a>
+      <a href="series.html">TV Series</a>
       <a href="trending.html">Trending</a>
-      <a href="upcoming-sports.html">Sports</a>
-      <a href="iptv-review.html">IPTV Guide</a>
+      <a href="sports.html">Sports</a>
+      <a href="iptv-guide.html">IPTV Guide</a>
       <a href="reviews.html" class="active">Reviews</a>
       <a href="faq.html">FAQ</a>
       <a href="contact.html">Contact</a>
@@ -204,7 +208,7 @@ footer ul a:hover{color:#fff}
     <div class="section-head">
       <span class="eyebrow light">What Customers Say</span>
       <h2>Reviews from our customers</h2>
-      <p class="lead" style="color:var(--muted-light)">Approved customer reviews will be published here, exactly as they were written.</p>
+      <p class="lead" style="color:var(--muted-dark)">Approved customer reviews will be published here, exactly as they were written.</p>
     </div>
     <div class="empty-state" role="status">
       <span class="big-star" aria-hidden="true">★</span>
@@ -238,7 +242,7 @@ footer ul a:hover{color:#fff}
     <div class="section-head center">
       <span class="eyebrow light">Share Your Experience</span>
       <h2>Write a review</h2>
-      <p class="lead" style="color:var(--muted-light)">Tell us how you have found StreamersUK. Your review is sent to us on WhatsApp for approval — it will not appear on this page straight away.</p>
+      <p class="lead" style="color:var(--muted-dark)">Tell us how you have found StreamersUK. Your review is sent to us on WhatsApp for approval — it will not appear on this page straight away.</p>
     </div>
 
     <form class="form-card" id="reviewForm" novalidate>
@@ -315,8 +319,12 @@ footer ul a:hover{color:#fff}
       </ul></div>
       <div><h4>Discover</h4><ul>
         <li><a href="trending.html">Trending Movies &amp; Shows</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="series.html">TV Series</a></li>
+        <li><a href="sports.html">Sports</a></li>
         <li><a href="upcoming-sports.html">Upcoming Sports</a></li>
-        <li><a href="iptv-review.html">IPTV Guide</a></li>
+        <li><a href="iptv-guide.html">IPTV Guide</a></li>
+          <li><a href="iptv-review.html">IPTV Review</a></li>
         <li><a href="reviews.html">Reviews</a></li>
       </ul>
       <h4 style="margin-top:22px">Contact</h4>
