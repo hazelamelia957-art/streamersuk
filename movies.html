@@ -1024,6 +1024,22 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .blog-card p{color:var(--muted-dark);font-size:15px}
 @media (max-width:860px){.blog-grid{grid-template-columns:1fr}}
 
+
+/* Poster trailers: click a poster to play its official trailer in a modal */
+.poster-card.has-trailer{cursor:pointer}
+.poster-card.has-trailer:focus-visible{outline:2px solid var(--blue-bright,#2f7bff);outline-offset:3px;border-radius:12px}
+.poster-card .play-overlay{position:absolute;top:0;left:0;width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;z-index:2;pointer-events:none}
+.poster-card .play-icon{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:rgba(5,10,20,.72);color:#fff;font-size:20px;line-height:1;border:1px solid rgba(255,255,255,.4);box-shadow:0 8px 24px rgba(0,0,0,.55);transition:transform .2s,background .2s}
+.poster-card.has-trailer:hover .play-icon{transform:scale(1.08);background:var(--blue-bright,#2f7bff)}
+.trailer-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.trailer-modal[hidden]{display:none}
+.trailer-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.85)}
+.trailer-modal-box{position:relative;width:min(880px,100%);background:#050a14;border:1px solid var(--line-dark,#1c2b45);border-radius:14px;padding:14px}
+.trailer-modal-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.trailer-modal-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.trailer-modal-close{position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-dark,#1c2b45);background:#0a1f44;color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:1}
+.trailer-modal-title{margin:12px 2px 0;font-weight:700;color:var(--white,#fff)}
+.trailer-modal-credit{margin:4px 2px 0;font-size:13px;color:#9AA3B2}
 </style>
 </head>
 <body>
@@ -1095,15 +1111,15 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <div id="top"></div>
 <div class="poster-row">
 <article class="poster-card top10" data-search="In a Holidaze"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-in-a-holidaze.jpg" alt="Poster for In a Holidaze" loading="lazy"><span class="p-title">In a Holidaze</span><span class="p-meta">Netflix · 1 week in Top 10</span></article>
-<article class="poster-card top10" data-search="Dr. Seuss' The Grinch"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Netflix · 28 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="Dr. Seuss' The Grinch" data-yt="vjnqABgxfO0" data-credit="Official trailer · Illumination" data-trailer-title="Official trailer: The Grinch" tabindex="0" role="button" aria-label="Play the official trailer for The Grinch"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Netflix · 28 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="Tyson Fury"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-tyson-fury.jpg" alt="Poster for Tyson Fury" loading="lazy"><span class="p-title">Tyson Fury</span><span class="p-meta">Netflix documentary · 2 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="The Mosquito Bowl"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-the-mosquito-bowl.jpg" alt="Poster for The Mosquito Bowl" loading="lazy"><span class="p-title">The Mosquito Bowl</span><span class="p-meta">Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="The Mosquito Bowl" data-yt="CPFkLjHfKoc" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: The Mosquito Bowl" tabindex="0" role="button" aria-label="Play the official trailer for The Mosquito Bowl"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-the-mosquito-bowl.jpg" alt="Poster for The Mosquito Bowl" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Mosquito Bowl</span><span class="p-meta">Netflix · 2 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="How the Grinch Stole Christmas"><span class="top10-num" aria-hidden="true">5</span><span class="rank-badge">#5</span><img src="posters/poster-how-the-grinch-stole-christmas.jpg" alt="Poster for How the Grinch Stole Christmas" loading="lazy"><span class="p-title">How the Grinch Stole Christmas</span><span class="p-meta">Netflix · 25 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="Guarding Stars"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-guarding-stars.jpg" alt="Poster for Guarding Stars" loading="lazy"><span class="p-title">Guarding Stars</span><span class="p-meta">Netflix · 3 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="That Christmas"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="posters/poster-that-christmas.jpg" alt="Poster for That Christmas" loading="lazy"><span class="p-title">That Christmas</span><span class="p-meta">Netflix · 15 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="The Christmas Chronicles"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="posters/poster-the-christmas-chronicles.jpg" alt="Poster for The Christmas Chronicles" loading="lazy"><span class="p-title">The Christmas Chronicles</span><span class="p-meta">Netflix · 21 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="That Christmas" data-yt="SiCTXSwqzkw" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: That Christmas" tabindex="0" role="button" aria-label="Play the official trailer for That Christmas"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="posters/poster-that-christmas.jpg" alt="Poster for That Christmas" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">That Christmas</span><span class="p-meta">Netflix · 15 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="The Christmas Chronicles" data-yt="YaeDa_Uempk" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: The Christmas Chronicles" tabindex="0" role="button" aria-label="Play the official trailer for The Christmas Chronicles"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="posters/poster-the-christmas-chronicles.jpg" alt="Poster for The Christmas Chronicles" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Christmas Chronicles</span><span class="p-meta">Netflix · 21 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="Nativity!"><span class="top10-num" aria-hidden="true">9</span><span class="rank-badge">#9</span><img src="posters/poster-nativity.jpg" alt="Poster for Nativity!" loading="lazy"><span class="p-title">Nativity!</span><span class="p-meta">Netflix · 20 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="The Holiday"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-the-holiday.jpg" alt="Poster for The Holiday" loading="lazy"><span class="p-title">The Holiday</span><span class="p-meta">Netflix · 12 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="The Holiday" data-yt="wk9caHO3pW0" data-credit="Official trailer · Sony Pictures Entertainment" data-trailer-title="Official trailer: The Holiday" tabindex="0" role="button" aria-label="Play the official trailer for The Holiday"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-the-holiday.jpg" alt="Poster for The Holiday" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Holiday</span><span class="p-meta">Netflix · 12 weeks in Top 10</span></article>
 </div>
     </div>
   </section>
@@ -1120,12 +1136,12 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <article class="poster-card" data-search="Home Alone"><img src="posters/poster-home-alone.jpg" alt="Poster for Home Alone" loading="lazy"><span class="p-title">Home Alone</span><span class="p-meta">Disney+ · Family favourite</span></article>
 <article class="poster-card" data-search="Home Alone 2: Lost in New York"><img src="posters/poster-home-alone-2.jpg" alt="Poster for Home Alone 2: Lost in New York" loading="lazy"><span class="p-title">Home Alone 2: Lost in New York</span><span class="p-meta">Disney+ · Family favourite</span></article>
 <article class="poster-card" data-search="The Muppet Christmas Carol"><img src="posters/poster-the-muppet-christmas-carol.jpg" alt="Poster for The Muppet Christmas Carol" loading="lazy"><span class="p-title">The Muppet Christmas Carol</span><span class="p-meta">Disney+ · Family favourite</span></article>
-<article class="poster-card" data-search="Dr. Seuss' The Grinch"><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Netflix · Family favourite</span></article>
+<article class="poster-card has-trailer" data-search="Dr. Seuss' The Grinch" data-yt="vjnqABgxfO0" data-credit="Official trailer · Illumination" data-trailer-title="Official trailer: The Grinch" tabindex="0" role="button" aria-label="Play the official trailer for The Grinch"><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Netflix · Family favourite</span></article>
 <article class="poster-card" data-search="How the Grinch Stole Christmas"><img src="posters/poster-how-the-grinch-stole-christmas.jpg" alt="Poster for How the Grinch Stole Christmas" loading="lazy"><span class="p-title">How the Grinch Stole Christmas</span><span class="p-meta">Netflix · Family favourite</span></article>
 <article class="poster-card" data-search="Nativity!"><img src="posters/poster-nativity.jpg" alt="Poster for Nativity!" loading="lazy"><span class="p-title">Nativity!</span><span class="p-meta">Netflix · Family favourite</span></article>
-<article class="poster-card" data-search="The Holiday"><img src="posters/poster-the-holiday.jpg" alt="Poster for The Holiday" loading="lazy"><span class="p-title">The Holiday</span><span class="p-meta">Netflix · Family favourite</span></article>
-<article class="poster-card" data-search="That Christmas"><img src="posters/poster-that-christmas.jpg" alt="Poster for That Christmas" loading="lazy"><span class="p-title">That Christmas</span><span class="p-meta">Netflix · Family favourite</span></article>
-<article class="poster-card" data-search="The Christmas Chronicles"><img src="posters/poster-the-christmas-chronicles.jpg" alt="Poster for The Christmas Chronicles" loading="lazy"><span class="p-title">The Christmas Chronicles</span><span class="p-meta">Netflix · Family favourite</span></article>
+<article class="poster-card has-trailer" data-search="The Holiday" data-yt="wk9caHO3pW0" data-credit="Official trailer · Sony Pictures Entertainment" data-trailer-title="Official trailer: The Holiday" tabindex="0" role="button" aria-label="Play the official trailer for The Holiday"><img src="posters/poster-the-holiday.jpg" alt="Poster for The Holiday" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Holiday</span><span class="p-meta">Netflix · Family favourite</span></article>
+<article class="poster-card has-trailer" data-search="That Christmas" data-yt="SiCTXSwqzkw" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: That Christmas" tabindex="0" role="button" aria-label="Play the official trailer for That Christmas"><img src="posters/poster-that-christmas.jpg" alt="Poster for That Christmas" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">That Christmas</span><span class="p-meta">Netflix · Family favourite</span></article>
+<article class="poster-card has-trailer" data-search="The Christmas Chronicles" data-yt="YaeDa_Uempk" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: The Christmas Chronicles" tabindex="0" role="button" aria-label="Play the official trailer for The Christmas Chronicles"><img src="posters/poster-the-christmas-chronicles.jpg" alt="Poster for The Christmas Chronicles" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Christmas Chronicles</span><span class="p-meta">Netflix · Family favourite</span></article>
 <article class="poster-card" data-search="In a Holidaze"><img src="posters/poster-in-a-holidaze.jpg" alt="Poster for In a Holidaze" loading="lazy"><span class="p-title">In a Holidaze</span><span class="p-meta">Netflix · Family favourite</span></article>
 </div>
     </div>
@@ -1141,8 +1157,8 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <div id="action-drama"></div>
 <div class="poster-row">
 <article class="poster-card" data-search="Shelter"><img src="posters/poster-shelter.jpg" alt="Poster for Shelter" loading="lazy"><span class="p-title">Shelter</span><span class="p-meta">Prime Video · No. 1 film · Action thriller</span></article>
-<article class="poster-card" data-search="The Dog Stars"><img src="posters/poster-the-dog-stars.jpg" alt="Poster for The Dog Stars" loading="lazy"><span class="p-title">The Dog Stars</span><span class="p-meta">Disney+ · Drama</span></article>
-<article class="poster-card" data-search="The Mosquito Bowl"><img src="posters/poster-the-mosquito-bowl.jpg" alt="Poster for The Mosquito Bowl" loading="lazy"><span class="p-title">The Mosquito Bowl</span><span class="p-meta">Netflix · Drama</span></article>
+<article class="poster-card has-trailer" data-search="The Dog Stars" data-yt="-xSxaE1ClEE" data-credit="Official trailer · 20th Century Studios" data-trailer-title="Official trailer: The Dog Stars" tabindex="0" role="button" aria-label="Play the official trailer for The Dog Stars"><img src="posters/poster-the-dog-stars.jpg" alt="Poster for The Dog Stars" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Dog Stars</span><span class="p-meta">Disney+ · Drama</span></article>
+<article class="poster-card has-trailer" data-search="The Mosquito Bowl" data-yt="CPFkLjHfKoc" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: The Mosquito Bowl" tabindex="0" role="button" aria-label="Play the official trailer for The Mosquito Bowl"><img src="posters/poster-the-mosquito-bowl.jpg" alt="Poster for The Mosquito Bowl" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Mosquito Bowl</span><span class="p-meta">Netflix · Drama</span></article>
 </div>
     </div>
   </section>
@@ -1158,7 +1174,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
       </div>
       <div class="trailer-grid">
 <article class="trailer-card" data-yt="vjnqABgxfO0" data-title="Official trailer: The Grinch" tabindex="0" role="button" aria-label="Play the official trailer for The Grinch"><div class="thumb"><img src="https://i.ytimg.com/vi/vjnqABgxfO0/hqdefault.jpg" alt="Official trailer thumbnail for The Grinch" loading="lazy"><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span></div></div><div class="t-body"><b>The Grinch</b><span>Official trailer · Illumination</span></div></article>
-<article class="trailer-card" data-yt="wk9caHO3pW0" data-title="Official trailer: The Holiday" tabindex="0" role="button" aria-label="Play the official trailer for The Holiday"><div class="thumb"><img src="https://i.ytimg.com/vi/wk9caHO3pW0/hqdefault.jpg" alt="Official trailer thumbnail for The Holiday" loading="lazy"><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span></div></div><div class="t-body"><b>The Holiday</b><span>Official trailer · Sony Pictures</span></div></article>
+<article class="trailer-card" data-yt="wk9caHO3pW0" data-title="Official trailer: The Holiday" tabindex="0" role="button" aria-label="Play the official trailer for The Holiday"><div class="thumb"><img src="https://i.ytimg.com/vi/wk9caHO3pW0/hqdefault.jpg" alt="Official trailer thumbnail for The Holiday" loading="lazy"><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span></div></div><div class="t-body"><b>The Holiday</b><span>Official trailer · Sony Pictures Entertainment</span></div></article>
 <article class="trailer-card" data-yt="YaeDa_Uempk" data-title="Official trailer: The Christmas Chronicles" tabindex="0" role="button" aria-label="Play the official trailer for The Christmas Chronicles"><div class="thumb"><img src="https://i.ytimg.com/vi/YaeDa_Uempk/hqdefault.jpg" alt="Official trailer thumbnail for The Christmas Chronicles" loading="lazy"><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span></div></div><div class="t-body"><b>The Christmas Chronicles</b><span>Official trailer · Netflix</span></div></article>
 <article class="trailer-card" data-yt="CPFkLjHfKoc" data-title="Official trailer: The Mosquito Bowl" tabindex="0" role="button" aria-label="Play the official trailer for The Mosquito Bowl"><div class="thumb"><img src="https://i.ytimg.com/vi/CPFkLjHfKoc/hqdefault.jpg" alt="Official trailer thumbnail for The Mosquito Bowl" loading="lazy"><div class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span></div></div><div class="t-body"><b>The Mosquito Bowl</b><span>Official trailer · Netflix</span></div></article>
       </div>
@@ -1316,6 +1332,52 @@ f.allowFullscreen=true;f.title=card.getAttribute('data-title')||'Official traile
 var thumb=card.querySelector('.thumb');if(thumb){thumb.replaceWith(f);}}
 card.addEventListener('click',load);
 card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();load();}});});
+</script>
+
+<!-- Trailer modal: opened when a poster with a verified trailer is clicked -->
+<div class="trailer-modal" id="trailer-modal" role="dialog" aria-modal="true" aria-label="Official trailer" hidden>
+  <div class="trailer-modal-backdrop" data-close></div>
+  <div class="trailer-modal-box">
+    <button class="trailer-modal-close" type="button" data-close aria-label="Close trailer">&times;</button>
+    <div class="trailer-modal-frame" id="trailer-modal-frame"></div>
+    <p class="trailer-modal-title" id="trailer-modal-title"></p>
+    <p class="trailer-modal-credit" id="trailer-modal-credit"></p>
+  </div>
+</div>
+
+<script>
+// Poster trailers: click a poster with data-yt to play its official trailer in a modal (youtube-nocookie)
+(function(){
+var modal=document.getElementById('trailer-modal');if(!modal)return;
+var frame=document.getElementById('trailer-modal-frame');
+var titleEl=document.getElementById('trailer-modal-title');
+var creditEl=document.getElementById('trailer-modal-credit');
+var lastFocus=null;
+function openTrailer(id,title,credit,trigger){
+frame.innerHTML='';
+var f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+f.allowFullscreen=true;f.title=title||'Official trailer';
+frame.appendChild(f);
+titleEl.textContent=title||'';
+creditEl.textContent=credit||'';
+lastFocus=trigger||document.activeElement;
+modal.hidden=false;document.body.style.overflow='hidden';
+var c=modal.querySelector('.trailer-modal-close');if(c)c.focus();
+}
+function closeTrailer(){
+frame.innerHTML='';modal.hidden=true;document.body.style.overflow='';
+if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+document.querySelectorAll('.poster-card.has-trailer').forEach(function(card){
+function open(){openTrailer(card.getAttribute('data-yt'),card.getAttribute('data-trailer-title'),card.getAttribute('data-credit'),card);}
+card.addEventListener('click',open);
+card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+});
+modal.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',closeTrailer);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeTrailer();});
+})();
 </script>
 </body>
 </html>

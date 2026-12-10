@@ -656,6 +656,22 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .blog-card p{color:var(--muted-dark);font-size:15px}
 @media (max-width:860px){.blog-grid{grid-template-columns:1fr}}
 
+
+/* Poster trailers: click a poster to play its official trailer in a modal */
+.poster-card.has-trailer{cursor:pointer}
+.poster-card.has-trailer:focus-visible{outline:2px solid var(--blue-bright,#2f7bff);outline-offset:3px;border-radius:12px}
+.poster-card .play-overlay{position:absolute;top:0;left:0;width:100%;aspect-ratio:2/3;display:flex;align-items:center;justify-content:center;z-index:2;pointer-events:none}
+.poster-card .play-icon{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:rgba(5,10,20,.72);color:#fff;font-size:20px;line-height:1;border:1px solid rgba(255,255,255,.4);box-shadow:0 8px 24px rgba(0,0,0,.55);transition:transform .2s,background .2s}
+.poster-card.has-trailer:hover .play-icon{transform:scale(1.08);background:var(--blue-bright,#2f7bff)}
+.trailer-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.trailer-modal[hidden]{display:none}
+.trailer-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.85)}
+.trailer-modal-box{position:relative;width:min(880px,100%);background:#050a14;border:1px solid var(--line-dark,#1c2b45);border-radius:14px;padding:14px}
+.trailer-modal-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.trailer-modal-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.trailer-modal-close{position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-dark,#1c2b45);background:#0a1f44;color:#fff;font-size:22px;line-height:1;cursor:pointer;z-index:1}
+.trailer-modal-title{margin:12px 2px 0;font-weight:700;color:var(--white,#fff)}
+.trailer-modal-credit{margin:4px 2px 0;font-size:13px;color:#9AA3B2}
 </style>
 </head>
 <body>
@@ -720,29 +736,29 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
         <div class="poster-row">
 <article class="poster-card top10" data-search="Trinity"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-trinity.jpg" alt="Poster for Trinity" loading="lazy"><span class="p-title">Trinity</span><span class="p-meta">Season 1 · Netflix · 1 week in Top 10</span></article>
 <article class="poster-card top10" data-search="Pride and Prejudice"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-pride-and-prejudice.jpg" alt="Poster for Pride and Prejudice" loading="lazy"><span class="p-title">Pride and Prejudice</span><span class="p-meta">Limited Series · Netflix · 1 week in Top 10</span></article>
-<article class="poster-card top10" data-search="The Hunting Wives"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-the-hunting-wives.jpg" alt="Poster for The Hunting Wives" loading="lazy"><span class="p-title">The Hunting Wives</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="The Hunting Wives" data-yt="Vhwp06fwk6k" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: The Hunting Wives (Season 2)" tabindex="0" role="button" aria-label="Play the official trailer for The Hunting Wives (Season 2)"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-the-hunting-wives.jpg" alt="Poster for The Hunting Wives" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Hunting Wives</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="The Trials of Karen Read"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><div class="poster-text"><span class="big-rank">4</span><span class="t">The Trials of Karen Read</span><span class="w">Poster not available yet</span></div><span class="p-title">The Trials of Karen Read</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="Salish's 12 Games of Christmas"><span class="top10-num" aria-hidden="true">5</span><span class="rank-badge">#5</span><img src="posters/poster-salish-12-games-of-christmas.jpg" alt="Poster for Salish's 12 Games of Christmas" loading="lazy"><span class="p-title">Salish's 12 Games of Christmas</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="The Hunting Wives"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-the-hunting-wives.jpg" alt="Poster for The Hunting Wives" loading="lazy"><span class="p-title">The Hunting Wives</span><span class="p-meta">Season 2 · Netflix · 1 week in Top 10</span></article>
-<article class="poster-card top10" data-search="From"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="p-title">From</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="Black Doves"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="posters/poster-black-doves.jpg" alt="Poster for Black Doves" loading="lazy"><span class="p-title">Black Doves</span><span class="p-meta">Season 2 · Netflix · 5 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="The Hunting Wives" data-yt="Vhwp06fwk6k" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: The Hunting Wives (Season 2)" tabindex="0" role="button" aria-label="Play the official trailer for The Hunting Wives (Season 2)"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-the-hunting-wives.jpg" alt="Poster for The Hunting Wives" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Hunting Wives</span><span class="p-meta">Season 2 · Netflix · 1 week in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="From" data-yt="LTss4risHbE" data-credit="Official trailer · MGM+" data-trailer-title="Official trailer: From (Season 4)" tabindex="0" role="button" aria-label="Play the official trailer for From (Season 4)"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">From</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="Black Doves" data-yt="1R0d2jW7a-I" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: Black Doves" tabindex="0" role="button" aria-label="Play the official trailer for Black Doves"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="posters/poster-black-doves.jpg" alt="Poster for Black Doves" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">Black Doves</span><span class="p-meta">Season 2 · Netflix · 5 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="Danny Go!"><span class="top10-num" aria-hidden="true">9</span><span class="rank-badge">#9</span><img src="posters/poster-danny-go.jpg" alt="Poster for Danny Go!" loading="lazy"><span class="p-title">Danny Go!</span><span class="p-meta">Season 3 · Netflix · 2 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="From"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="p-title">From</span><span class="p-meta">Season 2 · Netflix · 1 week in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="From" data-yt="LTss4risHbE" data-credit="Official trailer · MGM+" data-trailer-title="Official trailer: From (Season 4)" tabindex="0" role="button" aria-label="Play the official trailer for From (Season 4)"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">From</span><span class="p-meta">Season 2 · Netflix · 1 week in Top 10</span></article>
 </div>
       </div>
       <div>
         <h3>Top 10 films</h3>
         <div class="poster-row">
 <article class="poster-card top10" data-search="In a Holidaze"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-in-a-holidaze.jpg" alt="Poster for In a Holidaze" loading="lazy"><span class="p-title">In a Holidaze</span><span class="p-meta">Netflix · 1 week in Top 10</span></article>
-<article class="poster-card top10" data-search="Dr. Seuss' The Grinch"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Netflix · 28 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="Dr. Seuss' The Grinch" data-yt="vjnqABgxfO0" data-credit="Official trailer · Illumination" data-trailer-title="Official trailer: The Grinch" tabindex="0" role="button" aria-label="Play the official trailer for The Grinch"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Netflix · 28 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="Tyson Fury"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-tyson-fury.jpg" alt="Poster for Tyson Fury" loading="lazy"><span class="p-title">Tyson Fury</span><span class="p-meta">Netflix documentary · 2 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="The Mosquito Bowl"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-the-mosquito-bowl.jpg" alt="Poster for The Mosquito Bowl" loading="lazy"><span class="p-title">The Mosquito Bowl</span><span class="p-meta">Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="The Mosquito Bowl" data-yt="CPFkLjHfKoc" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: The Mosquito Bowl" tabindex="0" role="button" aria-label="Play the official trailer for The Mosquito Bowl"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-the-mosquito-bowl.jpg" alt="Poster for The Mosquito Bowl" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Mosquito Bowl</span><span class="p-meta">Netflix · 2 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="How the Grinch Stole Christmas"><span class="top10-num" aria-hidden="true">5</span><span class="rank-badge">#5</span><img src="posters/poster-how-the-grinch-stole-christmas.jpg" alt="Poster for How the Grinch Stole Christmas" loading="lazy"><span class="p-title">How the Grinch Stole Christmas</span><span class="p-meta">Netflix · 25 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="Guarding Stars"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-guarding-stars.jpg" alt="Poster for Guarding Stars" loading="lazy"><span class="p-title">Guarding Stars</span><span class="p-meta">Netflix · 3 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="That Christmas"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="posters/poster-that-christmas.jpg" alt="Poster for That Christmas" loading="lazy"><span class="p-title">That Christmas</span><span class="p-meta">Netflix · 15 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="The Christmas Chronicles"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="posters/poster-the-christmas-chronicles.jpg" alt="Poster for The Christmas Chronicles" loading="lazy"><span class="p-title">The Christmas Chronicles</span><span class="p-meta">Netflix · 21 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="That Christmas" data-yt="SiCTXSwqzkw" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: That Christmas" tabindex="0" role="button" aria-label="Play the official trailer for That Christmas"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="posters/poster-that-christmas.jpg" alt="Poster for That Christmas" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">That Christmas</span><span class="p-meta">Netflix · 15 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="The Christmas Chronicles" data-yt="YaeDa_Uempk" data-credit="Official trailer · Netflix" data-trailer-title="Official trailer: The Christmas Chronicles" tabindex="0" role="button" aria-label="Play the official trailer for The Christmas Chronicles"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="posters/poster-the-christmas-chronicles.jpg" alt="Poster for The Christmas Chronicles" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Christmas Chronicles</span><span class="p-meta">Netflix · 21 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="Nativity!"><span class="top10-num" aria-hidden="true">9</span><span class="rank-badge">#9</span><img src="posters/poster-nativity.jpg" alt="Poster for Nativity!" loading="lazy"><span class="p-title">Nativity!</span><span class="p-meta">Netflix · 20 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="The Holiday"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-the-holiday.jpg" alt="Poster for The Holiday" loading="lazy"><span class="p-title">The Holiday</span><span class="p-meta">Netflix · 12 weeks in Top 10</span></article>
+<article class="poster-card top10 has-trailer" data-search="The Holiday" data-yt="wk9caHO3pW0" data-credit="Official trailer · Sony Pictures Entertainment" data-trailer-title="Official trailer: The Holiday" tabindex="0" role="button" aria-label="Play the official trailer for The Holiday"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-the-holiday.jpg" alt="Poster for The Holiday" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Holiday</span><span class="p-meta">Netflix · 12 weeks in Top 10</span></article>
 </div>
       </div>
     </div>
@@ -760,7 +776,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
     <h3 style="margin-top:8px">The two No. 1s</h3>
 <div class="poster-row">
 <article class="poster-card" data-search="Shelter"><span class="rank-badge">#1</span><img src="posters/poster-shelter.jpg" alt="Poster for Shelter" loading="lazy"><span class="p-title">Shelter</span><span class="p-meta">Prime Video · No. 1 film · Arrived 7 Dec, No. 1 in two days</span></article>
-<article class="poster-card" data-search="Blade Runner 2099"><span class="rank-badge">#1</span><img src="posters/poster-blade-runner-2099.jpg" alt="Poster for Blade Runner 2099" loading="lazy"><span class="p-title">Blade Runner 2099</span><span class="p-meta">Prime Video · No. 1 show · No. 1 on 7–8 Dec 2026</span></article>
+<article class="poster-card has-trailer" data-search="Blade Runner 2099" data-yt="AwK5KxoJsvk" data-credit="Official trailer · Prime Video" data-trailer-title="Official trailer: Blade Runner 2099" tabindex="0" role="button" aria-label="Play the official trailer for Blade Runner 2099"><span class="rank-badge">#1</span><img src="posters/poster-blade-runner-2099.jpg" alt="Poster for Blade Runner 2099" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">Blade Runner 2099</span><span class="p-meta">Prime Video · No. 1 show · No. 1 on 7–8 Dec 2026</span></article>
 </div>
 <p style="margin-top:14px;color:var(--muted-dark);font-size:15.5px">Shelter is a Jason Statham action thriller. It arrived on 7 Dec and reached No. 1 on Prime Video in two days — the No. 1 title overall on the platform that day. Blade Runner 2099 was No. 1 for two days running on Television Stats&rsquo; daily popularity chart, ahead of The Lord of the Rings: The Rings of Power.</p>
     <h3 style="margin-top:34px">Also in the Prime Video UK top 10 (1 Dec 2026, FlixPatrol)</h3>
@@ -792,14 +808,14 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <article class="poster-card top10" data-search="Home Alone"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-home-alone.jpg" alt="Poster for Home Alone" loading="lazy"><span class="p-title">Home Alone</span><span class="p-meta">Disney+ · No. 1 film</span></article>
 <article class="poster-card top10" data-search="Home Alone 2: Lost in New York"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-home-alone-2.jpg" alt="Poster for Home Alone 2: Lost in New York" loading="lazy"><span class="p-title">Home Alone 2: Lost in New York</span><span class="p-meta">Disney+ · No. 2 film</span></article>
 <article class="poster-card top10" data-search="The Muppet Christmas Carol"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-the-muppet-christmas-carol.jpg" alt="Poster for The Muppet Christmas Carol" loading="lazy"><span class="p-title">The Muppet Christmas Carol</span><span class="p-meta">Disney+ · No. 3 film</span></article>
-<article class="poster-card top10" data-search="Dr. Seuss' The Grinch"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Disney+ · No. 4 film</span></article>
-<article class="poster-card top10" data-search="The Dog Stars"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-the-dog-stars.jpg" alt="Poster for The Dog Stars" loading="lazy"><span class="p-title">The Dog Stars</span><span class="p-meta">Disney+ · No. 6 film</span></article>
+<article class="poster-card top10 has-trailer" data-search="Dr. Seuss' The Grinch" data-yt="vjnqABgxfO0" data-credit="Official trailer · Illumination" data-trailer-title="Official trailer: The Grinch" tabindex="0" role="button" aria-label="Play the official trailer for The Grinch"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Disney+ · No. 4 film</span></article>
+<article class="poster-card top10 has-trailer" data-search="The Dog Stars" data-yt="-xSxaE1ClEE" data-credit="Official trailer · 20th Century Studios" data-trailer-title="Official trailer: The Dog Stars" tabindex="0" role="button" aria-label="Play the official trailer for The Dog Stars"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-the-dog-stars.jpg" alt="Poster for The Dog Stars" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">The Dog Stars</span><span class="p-meta">Disney+ · No. 6 film</span></article>
 </div>
 <p style="margin-top:14px;color:var(--muted-dark);font-size:15.5px">Rank 5 was not listed in the chart source we read, so we have not filled it in. The Dog Stars also reached No. 1 on Disney+ globally in early December.</p>
 <h3 style="margin-top:30px">Top shows</h3>
 <div class="poster-row">
 <article class="poster-card top10" data-search="Rivals"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-rivals.jpg" alt="Poster for Rivals" loading="lazy"><span class="p-title">Rivals</span><span class="p-meta">Disney+ · No. 1 show</span></article>
-<article class="poster-card top10" data-search="Percy Jackson and the Olympians"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-percy-jackson-and-the-olympians.jpg" alt="Poster for Percy Jackson and the Olympians" loading="lazy"><span class="p-title">Percy Jackson and the Olympians</span><span class="p-meta">Disney+ · No. 2 show</span></article>
+<article class="poster-card top10 has-trailer" data-search="Percy Jackson and the Olympians" data-yt="uHb7au6Gmls" data-credit="Official trailer · Disney+" data-trailer-title="Official trailer: Percy Jackson and the Olympians" tabindex="0" role="button" aria-label="Play the official trailer for Percy Jackson and the Olympians"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-percy-jackson-and-the-olympians.jpg" alt="Poster for Percy Jackson and the Olympians" loading="lazy"><span class="play-overlay" aria-hidden="true"><span class="play-icon">▶</span></span><span class="p-title">Percy Jackson and the Olympians</span><span class="p-meta">Disney+ · No. 2 show</span></article>
 <article class="poster-card top10" data-search="The Kardashians"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-the-kardashians.jpg" alt="Poster for The Kardashians" loading="lazy"><span class="p-title">The Kardashians</span><span class="p-meta">Disney+ · No. 3 show</span></article>
 <article class="poster-card top10" data-search="Scrubs"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-scrubs.jpg" alt="Poster for Scrubs" loading="lazy"><span class="p-title">Scrubs</span><span class="p-meta">2026 revival · Disney+ · No. 4 show</span></article>
 </div>
@@ -959,6 +975,52 @@ if ('IntersectionObserver' in window) {
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
 
+</script>
+
+<!-- Trailer modal: opened when a poster with a verified trailer is clicked -->
+<div class="trailer-modal" id="trailer-modal" role="dialog" aria-modal="true" aria-label="Official trailer" hidden>
+  <div class="trailer-modal-backdrop" data-close></div>
+  <div class="trailer-modal-box">
+    <button class="trailer-modal-close" type="button" data-close aria-label="Close trailer">&times;</button>
+    <div class="trailer-modal-frame" id="trailer-modal-frame"></div>
+    <p class="trailer-modal-title" id="trailer-modal-title"></p>
+    <p class="trailer-modal-credit" id="trailer-modal-credit"></p>
+  </div>
+</div>
+
+<script>
+// Poster trailers: click a poster with data-yt to play its official trailer in a modal (youtube-nocookie)
+(function(){
+var modal=document.getElementById('trailer-modal');if(!modal)return;
+var frame=document.getElementById('trailer-modal-frame');
+var titleEl=document.getElementById('trailer-modal-title');
+var creditEl=document.getElementById('trailer-modal-credit');
+var lastFocus=null;
+function openTrailer(id,title,credit,trigger){
+frame.innerHTML='';
+var f=document.createElement('iframe');
+f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+f.allowFullscreen=true;f.title=title||'Official trailer';
+frame.appendChild(f);
+titleEl.textContent=title||'';
+creditEl.textContent=credit||'';
+lastFocus=trigger||document.activeElement;
+modal.hidden=false;document.body.style.overflow='hidden';
+var c=modal.querySelector('.trailer-modal-close');if(c)c.focus();
+}
+function closeTrailer(){
+frame.innerHTML='';modal.hidden=true;document.body.style.overflow='';
+if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+document.querySelectorAll('.poster-card.has-trailer').forEach(function(card){
+function open(){openTrailer(card.getAttribute('data-yt'),card.getAttribute('data-trailer-title'),card.getAttribute('data-credit'),card);}
+card.addEventListener('click',open);
+card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+});
+modal.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',closeTrailer);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeTrailer();});
+})();
 </script>
 </body>
 </html>
