@@ -225,8 +225,9 @@ footer.site ul a .wa-icon{width:20px;height:20px;fill:currentColor}
 header.site{position:sticky;top:0;z-index:50;background:rgba(5,10,20,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-dark)}
 .nav{display:flex;align-items:center;gap:26px;min-height:70px;position:relative}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;line-height:1}
-@keyframes brandPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,140,255,.45)}50%{transform:scale(1.06);box-shadow:0 0 0 6px rgba(46,140,255,0)}}.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;animation:brandPulse 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.brand-mark{animation:none}}
-.brand-mark svg{width:18px;height:18px;fill:var(--white);margin-left:2px}
+@keyframes brandPulse{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,140,255,.55)}50%{transform:scale(1.12);box-shadow:0 0 0 12px rgba(46,140,255,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,140,255,0)}}
+@keyframes brandPlay{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;animation:brandPulse 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.brand-mark,.brand-mark svg{animation:none}}
+.brand-mark svg{width:18px;height:18px;fill:var(--white);margin-left:2px;animation:brandPlay 2.4s ease-in-out infinite}
 .brand-name{font-family:"Archivo",sans-serif;font-weight:900;font-size:21px;letter-spacing:-.02em;color:var(--white)}
 .brand-name em{font-style:normal;color:var(--blue-bright)}
 .brand small{display:block;font-family:"Manrope",sans-serif;font-weight:700;font-size:10px;color:var(--muted-dark);letter-spacing:.18em;text-transform:uppercase;margin-top:3px}
@@ -427,7 +428,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .foot-legal{margin-top:42px;padding-top:22px;border-top:1px solid var(--line-dark);color:#7286A3;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px}
 
 /* ---------- whatsapp float ---------- */
-.wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60;display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:var(--navy-ink);font-family:"Archivo",sans-serif;font-weight:700;font-size:15.5px;padding:0 22px 0 15px;min-height:58px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px rgba(10,90,40,.5);border:2px solid var(--white);transition:background .15s ease}
+.wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60;display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:var(--navy-ink);font-family:"Archivo",sans-serif;font-weight:700;font-size:15.5px;padding:0 22px 0 15px;min-height:58px;border-radius:16px;text-decoration:none;box-shadow:0 12px 30px rgba(10,90,40,.5);border:2px solid var(--white);transition:background .15s ease}
 .wa-float:hover{background:var(--wa-deep)}
 
 /* ---------- reveal ---------- */
@@ -724,8 +725,9 @@ footer.site ul a .wa-icon{width:20px;height:20px;fill:currentColor}
 header.site{position:sticky;top:0;z-index:50;background:rgba(5,10,20,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-dark)}
 .nav{display:flex;align-items:center;gap:26px;min-height:70px;position:relative}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;line-height:1}
-@keyframes brandPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,140,255,.45)}50%{transform:scale(1.06);box-shadow:0 0 0 6px rgba(46,140,255,0)}}.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;animation:brandPulse 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.brand-mark{animation:none}}
-.brand-mark svg{width:18px;height:18px;fill:var(--white);margin-left:2px}
+@keyframes brandPulse{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,140,255,.55)}50%{transform:scale(1.12);box-shadow:0 0 0 12px rgba(46,140,255,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,140,255,0)}}
+@keyframes brandPlay{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;animation:brandPulse 2.4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.brand-mark,.brand-mark svg{animation:none}}
+.brand-mark svg{width:18px;height:18px;fill:var(--white);margin-left:2px;animation:brandPlay 2.4s ease-in-out infinite}
 .brand-name{font-family:"Archivo",sans-serif;font-weight:900;font-size:21px;letter-spacing:-.02em;color:var(--white)}
 .brand-name em{font-style:normal;color:var(--blue-bright)}
 .brand small{display:block;font-family:"Manrope",sans-serif;font-weight:700;font-size:10px;color:var(--muted-dark);letter-spacing:.18em;text-transform:uppercase;margin-top:3px}
@@ -926,7 +928,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .foot-legal{margin-top:42px;padding-top:22px;border-top:1px solid var(--line-dark);color:#7286A3;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px}
 
 /* ---------- whatsapp float ---------- */
-.wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60;display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:var(--navy-ink);font-family:"Archivo",sans-serif;font-weight:700;font-size:15.5px;padding:0 22px 0 15px;min-height:58px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px rgba(10,90,40,.5);border:2px solid var(--white);transition:background .15s ease}
+.wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60;display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:var(--navy-ink);font-family:"Archivo",sans-serif;font-weight:700;font-size:15.5px;padding:0 22px 0 15px;min-height:58px;border-radius:16px;text-decoration:none;box-shadow:0 12px 30px rgba(10,90,40,.5);border:2px solid var(--white);transition:background .15s ease}
 .wa-float:hover{background:var(--wa-deep)}
 
 /* ---------- reveal ---------- */
@@ -1162,8 +1164,25 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .trailer-modal-title{margin:12px 2px 0;font-weight:700;color:var(--white,#fff)}
 .trailer-modal-credit{margin:4px 2px 0;font-size:13px;color:#9AA3B2}
 
-.float-ctas{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60;display:flex;align-items:center;gap:12px}
+.float-ctas{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .float-ctas .wa-float{position:static}
+.float-row{display:flex;align-items:center;gap:12px}
+.help-float{width:58px;height:58px;flex:none;border-radius:16px;border:2px solid var(--white);background:var(--blue);color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,60,180,.45);transition:background .15s ease}
+.help-float:hover{background:var(--blue-bright)}
+.help-float svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.help-panel{position:fixed;right:18px;bottom:calc(158px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:70;width:min(360px,calc(100vw - 36px));background:#0a1f44;border:1px solid var(--line-dark);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.55);color:var(--white);overflow:hidden}
+.help-panel[hidden]{display:none}
+.help-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 16px 12px;border-bottom:1px solid var(--line-dark)}
+.help-head b{display:block;font-family:"Archivo",sans-serif;font-size:17px}
+.help-head span{display:block;margin-top:2px;font-size:13px;color:var(--muted-dark)}
+.help-close{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-dark);background:transparent;color:var(--white);font-size:20px;line-height:1;cursor:pointer}
+.help-qs{display:flex;flex-direction:column;gap:8px;padding:14px 16px 6px}
+.help-q{text-align:left;background:rgba(46,140,255,.12);border:1px solid var(--line-dark);color:var(--white);border-radius:10px;padding:11px 13px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.help-q:hover,.help-q.active{background:var(--blue);border-color:var(--blue)}
+.help-a{padding:10px 16px 14px;font-size:14.5px;line-height:1.55;color:#dbe4f0}
+.help-a a{color:var(--blue-bright);font-weight:700}
+.help-wa{display:block;margin:0 16px 16px;padding:12px;border-radius:10px;background:var(--wa);color:var(--navy-ink);font-weight:700;text-align:center;text-decoration:none;font-size:14.5px}
+@media (max-width:760px){.help-panel{right:12px;bottom:calc(146px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}}
 .buy-float{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-family:"Archivo",sans-serif;font-weight:700;font-size:15.5px;padding:0 22px;min-height:58px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px rgba(0,60,180,.45);border:2px solid var(--white);transition:background .15s ease}
 .buy-float:hover{background:var(--blue-bright)}
 .poster-row.fill{grid-auto-columns:182px}
@@ -1323,8 +1342,14 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
       <div class="poster-row">
 <article class="poster-card" data-search="Avengers: Doomsday"><img src="https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg" alt="Poster for Avengers: Doomsday" loading="lazy"><span class="p-title">Avengers: Doomsday</span><span class="p-meta">In cinemas 18 December 2026 · Marvel Studios</span><span class="coming" data-release="2026-12-18">Coming in 8 days</span></article>
 <article class="poster-card" data-search="Dune: Part Three"><img src="https://upload.wikimedia.org/wikipedia/en/7/7b/Dune_Part_Three_poster.jpg" alt="Poster for Dune: Part Three" loading="lazy"><span class="p-title">Dune: Part Three</span><span class="p-meta">In cinemas 18 December 2026 · Warner Bros.</span><span class="coming" data-release="2026-12-18">Coming in 8 days</span></article>
+<article class="poster-card" data-search="Werwulf"><img src="https://upload.wikimedia.org/wikipedia/en/7/73/Werwulf_poster.jpg" alt="Poster for Werwulf" loading="lazy"><span class="p-title">Werwulf</span><span class="p-meta">In cinemas 1 January 2027 · Focus Features</span><span class="coming" data-release="2027-01-01">Coming in 21 days</span></article>
+<article class="poster-card" data-search="The Beekeeper 2"><img src="https://upload.wikimedia.org/wikipedia/en/1/1c/The_Beekeeper_2_poster.jpeg" alt="Poster for The Beekeeper 2" loading="lazy"><span class="p-title">The Beekeeper 2</span><span class="p-meta">In cinemas 15 January 2027 · Amazon MGM Studios</span><span class="coming" data-release="2027-01-15">Coming in 35 days</span></article>
+<article class="poster-card" data-search="Children of Blood and Bone"><img src="https://upload.wikimedia.org/wikipedia/en/8/8a/Children_of_Blood_and_Bone_%28film%29_poster.jpg" alt="Poster for Children of Blood and Bone" loading="lazy"><span class="p-title">Children of Blood and Bone</span><span class="p-meta">In cinemas 15 January 2027 · Paramount Pictures</span><span class="coming" data-release="2027-01-15">Coming in 35 days</span></article>
 <article class="poster-card" data-search="Ice Age: Boiling Point"><img src="https://upload.wikimedia.org/wikipedia/en/7/7c/Ice_Age_Boiling_Point_film_poster.png" alt="Poster for Ice Age: Boiling Point" loading="lazy"><span class="p-title">Ice Age: Boiling Point</span><span class="p-meta">In cinemas 5 February 2027 · 20th Century Studios</span><span class="coming" data-release="2027-02-05">Coming in 57 days</span></article>
+<article class="poster-card" data-search="Star Wars: Starfighter"><img src="https://upload.wikimedia.org/wikipedia/en/1/1e/Star_Wars%2C_Starfighter_poster.jpg" alt="Poster for Star Wars: Starfighter" loading="lazy"><span class="p-title">Star Wars: Starfighter</span><span class="p-meta">In cinemas 28 May 2027 · Lucasfilm</span><span class="coming" data-release="2027-05-28">Coming in 168 days</span></article>
+<article class="poster-card" data-search="How to Train Your Dragon 2"><img src="https://upload.wikimedia.org/wikipedia/en/e/e6/How_to_Train_Your_Dragon_2_%282027%29_poster.jpeg" alt="Poster for How to Train Your Dragon 2" loading="lazy"><span class="p-title">How to Train Your Dragon 2</span><span class="p-meta">In cinemas 11 June 2027 · Universal Pictures</span><span class="coming" data-release="2027-06-11">Coming in 182 days</span></article>
 <article class="poster-card" data-search="Spider-Man: Beyond the Spider-Verse"><img src="https://upload.wikimedia.org/wikipedia/en/0/0f/Spider-Man_Beyond_the_Spider-Verse_poster.jpg" alt="Poster for Spider-Man: Beyond the Spider-Verse" loading="lazy"><span class="p-title">Spider-Man: Beyond the Spider-Verse</span><span class="p-meta">In cinemas 18 June 2027 · Sony Pictures</span><span class="coming" data-release="2027-06-18">Coming in 190 days</span></article>
+<article class="poster-card" data-search="The Simpsons vs. The Future: The Movie"><img src="https://upload.wikimedia.org/wikipedia/en/7/78/The_New_Simpsons_Movie_Poster.jpg" alt="Poster for The Simpsons vs. The Future: The Movie" loading="lazy"><span class="p-title">The Simpsons vs. The Future: The Movie</span><span class="p-meta">In cinemas 3 September 2027 · 20th Century Studios</span><span class="coming" data-release="2027-09-03">Coming in 266 days</span></article>
 </div>
       <h3 class="row-sub">TV series</h3>
 <div class="poster-row">
@@ -1788,11 +1813,27 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 </footer>
 
 <div class="float-ctas">
+<button type="button" class="help-float" id="helpBtn" aria-label="Quick help" aria-expanded="false" aria-controls="helpPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
+<div class="float-row">
 <a class="buy-float" href="pricing.html">Buy Subscription</a>
 <a class="wa-float" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%20have%20a%20question" target="_blank" rel="noopener" aria-label="Chat with StreamersUK on WhatsApp">
   <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
   <span>Chat on WhatsApp</span>
 </a>
+</div>
+</div>
+<div class="help-panel" id="helpPanel" role="dialog" aria-label="Quick help" hidden>
+  <div class="help-head"><div><b>Quick help</b><span>Tap a question — instant answer</span></div><button type="button" class="help-close" id="helpClose" aria-label="Close help">&times;</button></div>
+  <div class="help-qs">
+    <button type="button" class="help-q" data-q="0">How much does it cost?</button>
+    <button type="button" class="help-q" data-q="1">How do I set it up?</button>
+    <button type="button" class="help-q" data-q="2">What channels and films do I get?</button>
+    <button type="button" class="help-q" data-q="3">Which devices work?</button>
+    <button type="button" class="help-q" data-q="4">How do I order and pay?</button>
+    <button type="button" class="help-q" data-q="5">What if it doesn&rsquo;t work?</button>
+  </div>
+  <div class="help-a" id="helpAnswer"><p>Tap a question above and the answer appears here.</p></div>
+  <a class="help-wa" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%20have%20a%20question" target="_blank" rel="noopener">Still stuck? Chat on WhatsApp &rarr;</a>
 </div>
 
 <script>
@@ -1988,6 +2029,33 @@ m.addEventListener('mouseleave',function(){paused=false;});
 m.addEventListener('touchstart',function(){paused=true;},{passive:true});
 m.addEventListener('touchend',function(){paused=false;},{passive:true});
 }
+})();
+</script>
+<script>
+// Quick-help mini chatbot: pre-set questions, instant answers on the page
+(function(){
+var btn=document.getElementById('helpBtn'),panel=document.getElementById('helpPanel'),close=document.getElementById('helpClose'),ans=document.getElementById('helpAnswer');
+if(!btn||!panel||!ans)return;
+var ANSWERS=[
+"Basic &pound;19 for 1 month (2 devices), Standard &pound;49 for 6 months (3 devices), Premium &pound;69 for 12 months (5 devices), Ultimate &pound;89 for 12 months (unlimited devices). Every plan includes the full catalogue. No contract &mdash; nothing rolls on without you. <a href=\"pricing.html\">See all plans &rarr;</a>",
+"Message us on WhatsApp and we send your login. On Firestick: Settings &rarr; My Fire TV &rarr; switch on \u201cApps from Unknown Sources\u201d, then install a player app with the free Downloader app. Sign in and press play &mdash; most people are watching within minutes, and we stay in the chat until you are. <a href=\"setup.html\">Full setup guide &rarr;</a>",
+"Every plan includes the full catalogue: 28,000+ live channels from the UK and around the world, plus 150,000+ movies and complete series on demand, in HD and 4K where available.",
+"Firestick and Fire TV, Samsung and LG Smart TVs, Apple TV, Android TV, Android and iPhone, Windows and Mac. Two honest exceptions: new Vega OS Firesticks can\u2019t sideload player apps, and Sky Glass, Sky Stream and Roku have no app &mdash; for those, plug a Firestick into the HDMI port. Unsure about your model? Message us on WhatsApp before you order.",
+"Everything happens on WhatsApp: tap any order button, tell us which plan you want, and we send the payment details and your login. It takes a couple of minutes from first message to first channel. There is no website checkout and no phone line.",
+"If the service does not work on your device and our support team cannot get it working, you can claim a refund within 7 days of purchase. Message us on WhatsApp and we will sort it out."
+];
+function open(){panel.hidden=false;btn.setAttribute('aria-expanded','true');}
+function shut(){panel.hidden=true;btn.setAttribute('aria-expanded','false');}
+btn.addEventListener('click',function(){if(panel.hidden){open();}else{shut();}});
+if(close){close.addEventListener('click',shut);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)shut();});
+panel.querySelectorAll('.help-q').forEach(function(q){
+q.addEventListener('click',function(){
+panel.querySelectorAll('.help-q').forEach(function(x){x.classList.remove('active');});
+q.classList.add('active');
+ans.innerHTML='<p>'+ANSWERS[Number(q.getAttribute('data-q'))]+'</p>';
+});
+});
 })();
 </script>
 </body>
