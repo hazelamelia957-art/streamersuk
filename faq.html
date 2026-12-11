@@ -637,16 +637,15 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .help-float svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .help-panel{position:fixed;right:18px;bottom:calc(158px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:70;width:min(360px,calc(100vw - 36px));background:#0a1f44;border:1px solid var(--line-dark);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.55);color:var(--white);overflow:hidden}
 .help-panel[hidden]{display:none}
-.help-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 16px 12px;border-bottom:1px solid var(--line-dark)}
-.help-head b{display:block;font-family:"Archivo",sans-serif;font-size:17px}
-.help-head span{display:block;margin-top:2px;font-size:13px;color:var(--muted-dark)}
-.help-close{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-dark);background:transparent;color:var(--white);font-size:20px;line-height:1;cursor:pointer}
-.help-qs{display:flex;flex-direction:column;gap:8px;padding:14px 16px 6px}
-.help-q{text-align:left;background:rgba(46,140,255,.12);border:1px solid var(--line-dark);color:var(--white);border-radius:10px;padding:11px 13px;font-size:14.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.help-greet{margin:16px 54px 0 16px;padding:12px 14px;background:rgba(46,140,255,.16);border:1px solid var(--line-dark);border-radius:14px 14px 14px 4px;font-size:14.5px;line-height:1.5}
+.help-note{margin:10px 16px 0;font-size:12.5px;line-height:1.5;color:var(--muted-dark)}
+.help-close{position:absolute;top:10px;right:10px;z-index:1;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-dark);background:transparent;color:var(--white);font-size:20px;line-height:1;cursor:pointer}
+.help-qs{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;padding:14px 16px 6px}
+.help-q{flex:none;background:rgba(46,140,255,.12);border:1px solid var(--line-dark);color:var(--white);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
 .help-q:hover,.help-q.active{background:var(--blue);border-color:var(--blue)}
 .help-a{padding:10px 16px 14px;font-size:14.5px;line-height:1.55;color:#dbe4f0}
 .help-a a{color:var(--blue-bright);font-weight:700}
-.help-wa{display:block;margin:0 16px 16px;padding:12px;border-radius:10px;background:var(--wa);color:var(--navy-ink);font-weight:700;text-align:center;text-decoration:none;font-size:14.5px}
+.help-wa{display:block;margin:0 16px 16px;padding:13px;border-radius:10px;background:var(--wa);color:#fff;font-weight:800;text-align:center;text-decoration:none;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
 @media (max-width:760px){.help-panel{right:12px;bottom:calc(146px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}}
 .buy-float{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-family:"Archivo",sans-serif;font-weight:700;font-size:15.5px;padding:0 22px;min-height:58px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px rgba(0,60,180,.45);border:2px solid var(--white);transition:background .15s ease}
 .buy-float:hover{background:var(--blue-bright)}
@@ -822,17 +821,19 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 </div>
 </div>
 <div class="help-panel" id="helpPanel" role="dialog" aria-label="Quick help" hidden>
-  <div class="help-head"><div><b>Quick help</b><span>Tap a question — instant answer</span></div><button type="button" class="help-close" id="helpClose" aria-label="Close help">&times;</button></div>
+  <button type="button" class="help-close" id="helpClose" aria-label="Close help">&times;</button>
+  <div class="help-greet">Hi, I am the <b>StreamersUK</b> quick helper. Tap a question below for a quick answer.</div>
+  <p class="help-note">I am not a live agent. For a real person, use the WhatsApp button below.</p>
   <div class="help-qs">
-    <button type="button" class="help-q" data-q="0">How much does it cost?</button>
-    <button type="button" class="help-q" data-q="1">How do I set it up?</button>
-    <button type="button" class="help-q" data-q="2">What channels and films do I get?</button>
-    <button type="button" class="help-q" data-q="3">Which devices work?</button>
-    <button type="button" class="help-q" data-q="4">How do I order and pay?</button>
-    <button type="button" class="help-q" data-q="5">What if it doesn&rsquo;t work?</button>
+    <button type="button" class="help-q" data-q="0">Pricing</button>
+    <button type="button" class="help-q" data-q="1">How to set up</button>
+    <button type="button" class="help-q" data-q="2">Channels &amp; films</button>
+    <button type="button" class="help-q" data-q="3">Which devices</button>
+    <button type="button" class="help-q" data-q="4">Order &amp; pay</button>
+    <button type="button" class="help-q" data-q="5">Not working?</button>
   </div>
   <div class="help-a" id="helpAnswer"><p>Tap a question above and the answer appears here.</p></div>
-  <a class="help-wa" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%20have%20a%20question" target="_blank" rel="noopener">Still stuck? Chat on WhatsApp &rarr;</a>
+  <a class="help-wa" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%20have%20a%20question" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div>
 <script>
 
