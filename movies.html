@@ -6,7 +6,7 @@
 <meta name="google-site-verification" content="i9YKM5JJR3dhrankiqmpFuJ21sacz72Tg6rRlGaowZc" />
 
 <!-- ===== Primary SEO ===== -->
-<title>IPTV Movies UK | StreamersUK — Films in HD &amp; 4K</title>
+<title>IPTV Movies UK | StreamersUK – 150,000+ Films in HD &amp; 4K</title>
 <meta name="description" content="IPTV movies UK on StreamersUK: festive favourites, the week’s No. 1 films and the titles everyone is talking about — in HD and 4K, on one subscription.">
 <meta name="keywords" content="best Fire Stick Subscription UK, Fire Stick Subscription UK, Fire Stick subscription UK, Fire Stick subscription UK">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="StreamersUK">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://streamhubuk-vercel-deploy.vercel.app/movies">
-<meta property="og:title" content="IPTV Movies UK | StreamersUK — Films in HD &amp; 4K">
+<meta property="og:title" content="IPTV Movies UK | StreamersUK – 150,000+ Films in HD &amp; 4K">
 <meta property="og:description" content="Movies on StreamersUK: festive favourites, the week’s No. 1 films and the titles everyone is talking about — in HD and 4K, on one subscription.">
 <meta property="og:image" content="https://streamhubuk-vercel-deploy.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IPTV Movies UK | StreamersUK — Films in HD &amp; 4K">
+<meta name="twitter:title" content="IPTV Movies UK | StreamersUK – 150,000+ Films in HD &amp; 4K">
 <meta name="twitter:description" content="Movies on StreamersUK: festive favourites, the week’s No. 1 films and the titles everyone is talking about — in HD and 4K, on one subscription.">
 <meta name="twitter:image" content="https://streamhubuk-vercel-deploy.vercel.app/og-image.jpg">
 <meta name="twitter:image:alt" content="StreamersUK – best UK subscription with 28,000+ channels in 4K">
@@ -932,6 +932,8 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 @media (max-width:900px){.split-hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}}
 /* --- poster carousels --- */
 .poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.poster-row.marquee{scrollbar-width:none}
+.poster-row.marquee::-webkit-scrollbar{display:none;height:0}
 .poster-row::-webkit-scrollbar{height:8px}
 .poster-row::-webkit-scrollbar-thumb{background:var(--line-dark);border-radius:8px}
 
@@ -1409,12 +1411,25 @@ row.parentNode.insertBefore(shell,row);shell.appendChild(row);
 [['prev','\u2039',-1],['next','\u203a',1]].forEach(function(cfg){
 var b=document.createElement('button');b.type='button';b.className='row-arrow '+cfg[0];
 b.setAttribute('aria-label',cfg[0]==='prev'?'Scroll row left':'Scroll row right');b.textContent=cfg[1];
-b.addEventListener('click',function(){row.scrollBy({left:cfg[2]*Math.round(row.clientWidth*0.8),behavior:'smooth'});});
+b.addEventListener('click',function(){
+row._glideHoldUntil=performance.now()+700;
+var cs=row.querySelectorAll('.poster-card');
+var isChart=cs.length>0&&row.querySelectorAll('.poster-card.top10').length===cs.length;
+var amt;
+if(isChart){amt=Math.round(row.clientWidth*0.8);}
+else{var c0=row.querySelector('.poster-card');var g=parseFloat(getComputedStyle(row).columnGap)||6;amt=Math.round((c0?c0.offsetWidth:200)+g);}
+row.scrollBy({left:cfg[2]*amt,behavior:'smooth'});
+});
 shell.appendChild(b);});});
-// Auto-rotate poster rows: one card at a time, forward then back (ping-pong), forever. Pauses on hover, focus or touch.
+// Marquee poster rows: continuous one-direction glide, seamless loop.
+// Chart rows (every card ranked) keep the old step rotate below; every other
+// row glides like a marquee — constant gentle speed, alternating direction
+// down the page. Pauses on hover, focus, touch, or when off-screen.
+// Row arrows nudge one poster (see arrow script); drag scrolls by hand.
 (function(){
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-document.querySelectorAll('.poster-row').forEach(function(row){
+var marquees=[];
+function startChartRow(row){
 var card=row.querySelector('.poster-card');
 if(!card)return;
 var step=Math.round(card.getBoundingClientRect().width+6);
@@ -1437,7 +1452,107 @@ row.addEventListener('focusin',function(){paused=true;});
 row.addEventListener('focusout',function(){paused=false;});
 row.addEventListener('touchstart',function(){paused=true;},{passive:true});
 row.addEventListener('touchend',function(){paused=false;},{passive:true});
+}
+document.querySelectorAll('.poster-row').forEach(function(row){
+var cards=row.querySelectorAll('.poster-card');
+if(!cards.length)return;
+var ranked=row.querySelectorAll('.poster-card.top10').length;
+if(ranked===cards.length){startChartRow(row);return;}
+if(row.scrollWidth<=row.clientWidth+4)return; // too short to scroll: leave static
+// Clone the track once for a seamless loop (clones are aria-hidden, unfocusable, id-free).
+var frag=document.createDocumentFragment();
+cards.forEach(function(c){
+var cl=c.cloneNode(true);
+cl.removeAttribute('id');
+cl.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});
+cl.setAttribute('aria-hidden','true');
+cl.querySelectorAll('a,button,[tabindex]').forEach(function(n){n.setAttribute('tabindex','-1');});
+frag.appendChild(cl);
 });
+row.appendChild(frag);
+var gap=parseFloat(getComputedStyle(row).columnGap)||0;
+var period=cards.length*(cards[0].offsetWidth+gap);
+if(!period||period<=0)return;
+row.classList.add('marquee');
+row.style.scrollSnapType='none';
+row.style.scrollbarWidth='none';
+row.style.touchAction='pan-y';
+var n=marquees.length;
+var dir=(n%2===0)?-1:1; // alternate down the page: right, left, right...
+var speed=(dir<0)?30:45; // px/s: gliding right 30, gliding left 45
+var st={row:row,dir:dir,speed:speed,period:period,hover:false,focus:false,touch:false,drag:false,visible:true,vel:0};
+marquees.push(st);
+var shell=row.closest('.row-shell')||row;
+shell.addEventListener('mouseenter',function(){st.hover=true;});
+shell.addEventListener('mouseleave',function(){st.hover=false;});
+row.addEventListener('focusin',function(){st.focus=true;});
+row.addEventListener('focusout',function(){st.focus=false;});
+row.addEventListener('touchstart',function(){st.touch=true;},{passive:true});
+row.addEventListener('touchend',function(){st.touch=false;},{passive:true});
+// Drag-to-scroll (pointer events; a real drag suppresses the click that follows).
+var startX=0,startL=0,moved=0,lastX=0,lastT=0,suppressUntil=0;
+row.addEventListener('pointerdown',function(e){
+if(e.pointerType==='mouse'&&e.button!==0)return;
+st.drag=true;st.vel=0;moved=0;suppressUntil=0;
+startX=e.clientX;lastX=e.clientX;lastT=performance.now();startL=row.scrollLeft;
+try{row.setPointerCapture(e.pointerId);}catch(err){}
+});
+row.addEventListener('pointermove',function(e){
+if(!st.drag)return;
+var now=performance.now();
+var dt=Math.max(1,now-lastT);
+var dx=e.clientX-lastX;
+st.vel=-dx/dt*1000; // scroll velocity, px/s
+if(st.vel>1200)st.vel=1200;
+if(st.vel<-1200)st.vel=-1200;
+lastX=e.clientX;lastT=now;
+var d=Math.abs(e.clientX-startX);if(d>moved)moved=d;
+row.scrollLeft=startL-(e.clientX-startX);
+});
+function endDrag(){
+if(!st.drag)return;
+st.drag=false;
+if(moved>6)suppressUntil=performance.now()+400;
+if(Math.abs(st.vel)<=60)st.vel=0;
+}
+row.addEventListener('pointerup',endDrag);
+row.addEventListener('pointercancel',function(){st.drag=false;st.vel=0;});
+row.addEventListener('click',function(e){
+if(performance.now()<suppressUntil){e.preventDefault();e.stopPropagation();}
+},true);
+});
+if(!marquees.length)return;
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(entries){
+entries.forEach(function(en){
+for(var i=0;i<marquees.length;i++){if(marquees[i].row===en.target){marquees[i].visible=en.isIntersecting;break;}}
+});
+},{rootMargin:'80px'});
+marquees.forEach(function(st){io.observe(st.row);});
+}
+// One shared rAF loop drives every marquee row.
+var last=performance.now();
+function frame(now){
+var dt=Math.min(0.05,(now-last)/1000);last=now;
+marquees.forEach(function(st){
+var row=st.row;
+if(st.drag)return;
+var hold=row._glideHoldUntil||0;
+if(now<hold){st.vel=0;return;}
+var paused=!st.visible||st.hover||st.focus||st.touch;
+var adv=0;
+if(Math.abs(st.vel)>2){adv+=st.vel*dt;st.vel*=0.92;if(Math.abs(st.vel)<2)st.vel=0;}
+else{st.vel=0;}
+if(!paused)adv+=st.dir*st.speed*dt;
+if(!adv)return;
+var nl=row.scrollLeft+adv;
+var p=st.period;
+nl=((nl%p)+p)%p;
+row.scrollLeft=nl;
+});
+requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 })();
 </script>
 
