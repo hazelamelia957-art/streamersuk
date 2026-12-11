@@ -180,7 +180,7 @@ tbody td:first-child{font-weight:800}
 @media(max-width:560px){.pricing-grid{grid-template-columns:1fr}}
 .plan{position:relative;display:flex;flex-direction:column}
 .plan-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;font-family:Archivo;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap;z-index:2}
-.plan-card{background:var(--black-3);border:1.5px solid var(--line-dark);border-radius:16px;padding:30px 24px 26px;color:#fff;display:flex;flex-direction:column;height:100%;transition:.25s;margin-top:8px}
+.plan-card{background:var(--black-3);border:1.5px solid var(--line-dark);border-radius:16px;padding:30px 24px 26px;color:#fff;display:flex;flex-direction:column;height:100%;transition:.25s;margin-top:8px}.plan.pop .plan-card{border-color:#2e8cff;box-shadow:0 0 0 1px rgba(46,140,255,.35),0 0 28px rgba(46,140,255,.45),0 0 64px rgba(46,140,255,.18);animation:planGlow 2.4s ease-in-out infinite}@keyframes planGlow{0%,100%{box-shadow:0 0 0 1px rgba(46,140,255,.35),0 0 22px rgba(46,140,255,.38),0 0 54px rgba(46,140,255,.14)}50%{box-shadow:0 0 0 1px rgba(46,140,255,.55),0 0 36px rgba(46,140,255,.6),0 0 80px rgba(46,140,255,.26)}}@media (prefers-reduced-motion:reduce){.plan.pop{animation:none}}
 .plan-card:hover{background:var(--navy);border-color:var(--blue-bright);transform:translateY(-10px)}
 .plan-name{font-size:18px;text-transform:uppercase;font-weight:800;letter-spacing:.04em}
 .plan-term{color:var(--muted-dark);font-size:14.5px;margin:4px 0 14px}
@@ -557,7 +557,7 @@ footer ul a:hover{color:#fff}
         <a class="btn btn-blue" href="https://wa.me/12244529501?text=Hi%2C%20I%27d%20like%20the%20StreamersUK%20Basic%20plan%20(%C2%A319%2C%201%20month)" target="_blank" rel="noopener">Buy on WhatsApp</a>
         <div class="plan-note"></div>
       </div></div>
-      <div class="plan"><span class="plan-tag">Most Popular</span><div class="plan-card">
+      <div class="plan pop"><span class="plan-tag">Most Popular</span><div class="plan-card">
         <div class="plan-name">Standard</div><div class="plan-term">6 months · 3 devices</div>
         <div class="price">£49</div><div class="per-month">≈ £8.17/month</div>
         <ul><li>4K + 8K</li><li>28,000+ channels</li><li>150,000+ films &amp; series</li><li>Firestick + Sky Glass (via Firestick/HDMI)</li><li>Mobile downloads</li></ul>
