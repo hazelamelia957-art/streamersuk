@@ -481,6 +481,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 
 /* --- two-column text layout --- */
 .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 44px;margin-top:8px}
+.top10-stack{display:flex;flex-direction:column;gap:30px;margin-top:8px}
 @media (max-width:860px){.two-col{grid-template-columns:1fr}}
 
 /* --- also-serving link row --- */
@@ -563,7 +564,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .live-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--blue-bright);flex:none;box-shadow:0 0 0 4px rgba(46,140,255,.25)}
 @media (max-width:900px){.split-hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}}
 /* --- poster carousels --- */
-.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:182px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .row-shell{position:relative}
 .row-arrow{position:absolute;top:38%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);background:rgba(5,10,20,.85);color:var(--white);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
 .row-arrow:hover{background:var(--blue);border-color:var(--blue)}
@@ -702,7 +703,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 @media (max-width:760px){.help-panel{right:12px;bottom:calc(146px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}}
 .buy-float{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-family:"Archivo",sans-serif;font-weight:700;font-size:15.5px;padding:0 22px;min-height:58px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px rgba(0,60,180,.45);border:2px solid var(--white);transition:background .15s ease}
 .buy-float:hover{background:var(--blue-bright)}
-.poster-row.fill{grid-auto-columns:minmax(240px,1fr)}
+.poster-row.fill{grid-auto-columns:200px}
 @media (max-width:760px){.float-ctas{right:12px;gap:8px}.buy-float{font-size:14px;padding:0 16px;min-height:52px}}
 </style>
 </head>
@@ -760,22 +761,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
       <h2>Netflix UK: the week&rsquo;s Top 10</h2>
       <p>Source: Netflix Top 10 (Tudum), official UK chart for the week of 30 Nov – 6 Dec 2026, published Tuesday 9 Dec 2026. Ranked by views — total hours viewed divided by runtime. The next weekly chart is due Tuesday 15 Dec 2026.</p>
     </div>
-    <div class="two-col">
-      <div>
-        <h3>Top 10 TV series</h3>
-        <div class="poster-row">
-<article class="poster-card top10" data-search="Trinity"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-trinity.jpg" alt="Poster for Trinity" loading="lazy"><span class="p-title">Trinity</span><span class="p-meta">Season 1 · Netflix · 1 week in Top 10</span></article>
-<article class="poster-card top10" data-search="Pride and Prejudice"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-pride-and-prejudice.jpg" alt="Poster for Pride and Prejudice" loading="lazy"><span class="p-title">Pride and Prejudice</span><span class="p-meta">Limited Series · Netflix · 1 week in Top 10</span></article>
-<article class="poster-card top10" data-search="The Hunting Wives"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-the-hunting-wives.jpg" alt="Poster for The Hunting Wives" loading="lazy"><span class="p-title">The Hunting Wives</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="The Body"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="https://upload.wikimedia.org/wikipedia/en/0/00/The_Body_Final_Poster.png" alt="Poster for The Body" loading="lazy"><span class="p-title">The Body</span><span class="p-meta">Season 1 · Netflix · 4 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="Salish's 12 Games of Christmas"><span class="top10-num" aria-hidden="true">5</span><span class="rank-badge">#5</span><img src="posters/poster-salish-12-games-of-christmas.jpg" alt="Poster for Salish's 12 Games of Christmas" loading="lazy"><span class="p-title">Salish's 12 Games of Christmas</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="The Hunting Wives"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-the-hunting-wives.jpg" alt="Poster for The Hunting Wives" loading="lazy"><span class="p-title">The Hunting Wives</span><span class="p-meta">Season 2 · Netflix · 1 week in Top 10</span></article>
-<article class="poster-card top10" data-search="From"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="p-title">From</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="Black Doves"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="posters/poster-black-doves.jpg" alt="Poster for Black Doves" loading="lazy"><span class="p-title">Black Doves</span><span class="p-meta">Season 2 · Netflix · 5 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="Danny Go!"><span class="top10-num" aria-hidden="true">9</span><span class="rank-badge">#9</span><img src="posters/poster-danny-go.jpg" alt="Poster for Danny Go!" loading="lazy"><span class="p-title">Danny Go!</span><span class="p-meta">Season 3 · Netflix · 2 weeks in Top 10</span></article>
-<article class="poster-card top10" data-search="From"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="p-title">From</span><span class="p-meta">Season 2 · Netflix · 1 week in Top 10</span></article>
-</div>
-      </div>
+    <div class="top10-stack">
       <div>
         <h3>Top 10 films</h3>
         <div class="poster-row">
@@ -789,6 +775,21 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <article class="poster-card top10" data-search="The Christmas Chronicles"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="posters/poster-the-christmas-chronicles.jpg" alt="Poster for The Christmas Chronicles" loading="lazy"><span class="p-title">The Christmas Chronicles</span><span class="p-meta">Netflix · 21 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="Nativity!"><span class="top10-num" aria-hidden="true">9</span><span class="rank-badge">#9</span><img src="posters/poster-nativity.jpg" alt="Poster for Nativity!" loading="lazy"><span class="p-title">Nativity!</span><span class="p-meta">Netflix · 20 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="The Holiday"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-the-holiday.jpg" alt="Poster for The Holiday" loading="lazy"><span class="p-title">The Holiday</span><span class="p-meta">Netflix · 12 weeks in Top 10</span></article>
+</div>
+      </div>
+      <div>
+        <h3>Top 10 TV series</h3>
+        <div class="poster-row">
+<article class="poster-card top10" data-search="Trinity"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-trinity.jpg" alt="Poster for Trinity" loading="lazy"><span class="p-title">Trinity</span><span class="p-meta">Season 1 · Netflix · 1 week in Top 10</span></article>
+<article class="poster-card top10" data-search="Pride and Prejudice"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-pride-and-prejudice.jpg" alt="Poster for Pride and Prejudice" loading="lazy"><span class="p-title">Pride and Prejudice</span><span class="p-meta">Limited Series · Netflix · 1 week in Top 10</span></article>
+<article class="poster-card top10" data-search="The Hunting Wives"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-the-hunting-wives.jpg" alt="Poster for The Hunting Wives" loading="lazy"><span class="p-title">The Hunting Wives</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="The Body"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="https://upload.wikimedia.org/wikipedia/en/0/00/The_Body_Final_Poster.png" alt="Poster for The Body" loading="lazy"><span class="p-title">The Body</span><span class="p-meta">Season 1 · Netflix · 4 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="Salish's 12 Games of Christmas"><span class="top10-num" aria-hidden="true">5</span><span class="rank-badge">#5</span><img src="posters/poster-salish-12-games-of-christmas.jpg" alt="Poster for Salish's 12 Games of Christmas" loading="lazy"><span class="p-title">Salish's 12 Games of Christmas</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="The Hunting Wives"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-the-hunting-wives.jpg" alt="Poster for The Hunting Wives" loading="lazy"><span class="p-title">The Hunting Wives</span><span class="p-meta">Season 2 · Netflix · 1 week in Top 10</span></article>
+<article class="poster-card top10" data-search="From"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="p-title">From</span><span class="p-meta">Season 1 · Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="Black Doves"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="posters/poster-black-doves.jpg" alt="Poster for Black Doves" loading="lazy"><span class="p-title">Black Doves</span><span class="p-meta">Season 2 · Netflix · 5 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="Danny Go!"><span class="top10-num" aria-hidden="true">9</span><span class="rank-badge">#9</span><img src="posters/poster-danny-go.jpg" alt="Poster for Danny Go!" loading="lazy"><span class="p-title">Danny Go!</span><span class="p-meta">Season 3 · Netflix · 2 weeks in Top 10</span></article>
+<article class="poster-card top10" data-search="From"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="p-title">From</span><span class="p-meta">Season 2 · Netflix · 1 week in Top 10</span></article>
 </div>
       </div>
     </div>
