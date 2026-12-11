@@ -559,15 +559,14 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .live-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--blue-bright);flex:none;box-shadow:0 0 0 4px rgba(46,140,255,.25)}
 @media (max-width:900px){.split-hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}}
 /* --- poster carousels --- */
-.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:182px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:182px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .row-shell{position:relative}
 .row-arrow{position:absolute;top:38%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);background:rgba(5,10,20,.85);color:var(--white);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
 .row-arrow:hover{background:var(--blue);border-color:var(--blue)}
 .row-arrow.prev{left:6px}
 .row-arrow.next{right:6px}
 @media (max-width:560px){.row-arrow{display:none}}
-.poster-row::-webkit-scrollbar{height:8px}
-.poster-row::-webkit-scrollbar-thumb{background:var(--line-dark);border-radius:8px}
+.poster-row::-webkit-scrollbar{display:none;height:0}
 .poster-card{position:relative;scroll-snap-align:start}
 .poster-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;border:1px solid var(--line-dark);display:block;transition:transform .25s,box-shadow .25s}
 .poster-card:hover img{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 32px rgba(0,0,0,.55)}

@@ -1039,9 +1039,8 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .live-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--blue-bright);flex:none;box-shadow:0 0 0 4px rgba(46,140,255,.25)}
 @media (max-width:900px){.split-hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}}
 /* --- poster carousels --- */
-.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:182px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.poster-row::-webkit-scrollbar{height:8px}
-.poster-row::-webkit-scrollbar-thumb{background:var(--line-dark);border-radius:8px}
+.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:182px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.poster-row::-webkit-scrollbar{display:none;height:0}
 
 /* --- row arrows: side-scroll buttons, like the video's < > arrows --- */
 .row-shell{position:relative}
@@ -1060,6 +1059,8 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .poster-card .p-meta{display:block;margin-top:3px;font-size:13px;color:var(--muted-dark)}
 .coming{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--blue-bright)}
 .hero-slide .hero-buy{display:flex;justify-content:center;margin-top:12px}
+.hero-next{display:block;width:100%;margin:12px 0 0;padding:10px 14px;border-radius:10px;border:1px solid var(--line-dark);background:rgba(5,10,20,.85);color:var(--white);font-size:14px;font-weight:700;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}
+.hero-next:hover{background:var(--blue);border-color:var(--blue)}
 .rank-badge{position:absolute;top:10px;left:10px;z-index:2;background:rgba(5,10,20,.88);border:1px solid var(--line-dark);color:var(--white);font-family:"Archivo",sans-serif;font-weight:900;font-size:13px;padding:4px 9px;border-radius:999px}
 .top10-num{position:absolute;left:-10px;top:-24px;z-index:0;font-family:"Archivo",sans-serif;font-weight:900;font-size:116px;line-height:.8;color:rgba(46,140,255,.20);pointer-events:none}
 .poster-card.top10 img{position:relative;z-index:1}
@@ -1235,6 +1236,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <article class="poster-card hero-poster" data-search="Dune: Part Three"><img src="https://upload.wikimedia.org/wikipedia/en/7/7b/Dune_Part_Three_poster.jpg" alt="Poster for Dune: Part Three" loading="lazy"><span class="p-title">Dune: Part Three</span><span class="p-meta">In cinemas 18 December 2026 · Warner Bros.</span><span class="coming" data-release="2026-12-18">Coming in 8 days</span><a class="btn btn-wa hero-buy" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%27d%20like%20to%20order%20a%20subscription" target="_blank" rel="noopener">Buy Subscription</a></article>
 <article class="poster-card hero-poster" data-search="Ice Age: Boiling Point"><img src="https://upload.wikimedia.org/wikipedia/en/7/7c/Ice_Age_Boiling_Point_film_poster.png" alt="Poster for Ice Age: Boiling Point" loading="lazy"><span class="p-title">Ice Age: Boiling Point</span><span class="p-meta">In cinemas 5 February 2027 · 20th Century Studios</span><span class="coming" data-release="2027-02-05">Coming in 57 days</span><a class="btn btn-wa hero-buy" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%27d%20like%20to%20order%20a%20subscription" target="_blank" rel="noopener">Buy Subscription</a></article>
 <article class="poster-card hero-poster" data-search="Spider-Man: Beyond the Spider-Verse"><img src="https://upload.wikimedia.org/wikipedia/en/0/0f/Spider-Man_Beyond_the_Spider-Verse_poster.jpg" alt="Poster for Spider-Man: Beyond the Spider-Verse" loading="lazy"><span class="p-title">Spider-Man: Beyond the Spider-Verse</span><span class="p-meta">In cinemas 18 June 2027 · Sony Pictures</span><span class="coming" data-release="2027-06-18">Coming in 190 days</span><a class="btn btn-wa hero-buy" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%27d%20like%20to%20order%20a%20subscription" target="_blank" rel="noopener">Buy Subscription</a></article>
+            <button type="button" class="hero-next" id="heroNext">Next &rsaquo;</button>
             </div>
           </div>
         </div>
@@ -1286,7 +1288,6 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <article class="poster-card top10" data-search="Danny Go!"><span class="top10-num" aria-hidden="true">9</span><span class="rank-badge">#9</span><img src="posters/poster-danny-go.jpg" alt="Poster for Danny Go!" loading="lazy"><span class="p-title">Danny Go!</span><span class="p-meta">Season 3 · Netflix · 2 weeks in Top 10</span></article>
 <article class="poster-card top10" data-search="From"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="p-title">From</span><span class="p-meta">Season 2 · Netflix · 1 week in Top 10</span></article>
 </div>
-      <p class="row-note">Full chart with weeks in the Top 10 on the <a href="trending.html">Trending Movies, Series &amp; Shows</a> page.</p>
     </div>
   </section>
 
@@ -1968,14 +1969,19 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidd
 </script>
 
 <script>
-// Hero slideshow: one poster at a time, 3 seconds each
+// Hero slideshow: one poster at a time, 3 seconds each, with a Next button
 (function(){
-if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var s=document.getElementById('heroSlide');if(!s)return;
 var cards=s.querySelectorAll('.poster-card');if(cards.length<2)return;
-var i=0,paused=false;
+var auto=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var i=0,paused=false,timer=null;
 function show(n){cards.forEach(function(c,j){c.classList.toggle('active',j===n);});}
-setInterval(function(){if(paused)return;i=(i+1)%cards.length;show(i);},3000);
+function next(){i=(i+1)%cards.length;show(i);}
+function start(){if(timer)clearInterval(timer);timer=setInterval(function(){if(paused)return;next();},3000);}
+var b=document.getElementById('heroNext');
+if(b){b.addEventListener('click',function(){next();if(auto)start();});}
+if(!auto)return;
+start();
 var m=s.closest('.hero-media');if(m){
 m.addEventListener('mouseenter',function(){paused=true;});
 m.addEventListener('mouseleave',function(){paused=false;});
