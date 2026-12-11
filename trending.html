@@ -559,7 +559,13 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .live-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--blue-bright);flex:none;box-shadow:0 0 0 4px rgba(46,140,255,.25)}
 @media (max-width:900px){.split-hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}}
 /* --- poster carousels --- */
-.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,182px);gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:182px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.row-shell{position:relative}
+.row-arrow{position:absolute;top:38%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);background:rgba(5,10,20,.85);color:var(--white);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
+.row-arrow:hover{background:var(--blue);border-color:var(--blue)}
+.row-arrow.prev{left:6px}
+.row-arrow.next{right:6px}
+@media (max-width:560px){.row-arrow{display:none}}
 .poster-row::-webkit-scrollbar{height:8px}
 .poster-row::-webkit-scrollbar-thumb{background:var(--line-dark);border-radius:8px}
 .poster-card{position:relative;scroll-snap-align:start}
@@ -814,15 +820,26 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <article class="poster-card top10" data-search="Home Alone 2: Lost in New York"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-home-alone-2.jpg" alt="Poster for Home Alone 2: Lost in New York" loading="lazy"><span class="p-title">Home Alone 2: Lost in New York</span><span class="p-meta">Disney+ · No. 2 film</span></article>
 <article class="poster-card top10" data-search="The Muppet Christmas Carol"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-the-muppet-christmas-carol.jpg" alt="Poster for The Muppet Christmas Carol" loading="lazy"><span class="p-title">The Muppet Christmas Carol</span><span class="p-meta">Disney+ · No. 3 film</span></article>
 <article class="poster-card top10" data-search="Dr. Seuss' The Grinch"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Disney+ · No. 4 film</span></article>
+<article class="poster-card top10" data-search="Diary of a Wimpy Kid Christmas: Cabin Fever"><span class="top10-num" aria-hidden="true">5</span><span class="rank-badge">#5</span><img src="https://upload.wikimedia.org/wikipedia/en/c/c0/Diary_of_a_Wimpy_Kid_Christmas_Cabin_Fever_poster.jpg" alt="Poster for Diary of a Wimpy Kid Christmas: Cabin Fever" loading="lazy"><span class="p-title">Diary of a Wimpy Kid Christmas: Cabin Fever</span><span class="p-meta">Disney+ · No. 5 film</span></article>
 <article class="poster-card top10" data-search="The Dog Stars"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="posters/poster-the-dog-stars.jpg" alt="Poster for The Dog Stars" loading="lazy"><span class="p-title">The Dog Stars</span><span class="p-meta">Disney+ · No. 6 film</span></article>
+<article class="poster-card top10" data-search="The Santa Clause"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="https://upload.wikimedia.org/wikipedia/en/8/86/The_Santa_Clause.jpg" alt="Poster for The Santa Clause" loading="lazy"><span class="p-title">The Santa Clause</span><span class="p-meta">Disney+ · No. 7 film</span></article>
+<article class="poster-card top10" data-search="How the Grinch Stole Christmas"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="https://upload.wikimedia.org/wikipedia/en/e/e7/How_the_Grinch_Stole_Christmas_film_poster.jpg" alt="Poster for How the Grinch Stole Christmas" loading="lazy"><span class="p-title">How the Grinch Stole Christmas</span><span class="p-meta">Disney+ · No. 8 film</span></article>
+<article class="poster-card top10" data-search="Dasher"><span class="top10-num" aria-hidden="true">9</span><span class="rank-badge">#9</span><img src="https://image.tmdb.org/t/p/w500/c2Pr9BIfRkzAbjeTJlkCMJvqhfK.jpg" alt="Poster for Dasher" loading="lazy"><span class="p-title">Dasher</span><span class="p-meta">Disney+ · No. 9 film</span></article>
+<article class="poster-card top10" data-search="Avengers: Endgame"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg" alt="Poster for Avengers: Endgame" loading="lazy"><span class="p-title">Avengers: Endgame</span><span class="p-meta">Disney+ · No. 10 film</span></article>
 </div>
-<p style="margin-top:14px;color:var(--muted-dark);font-size:15.5px">Rank 5 was not listed in the chart source we read, so we have not filled it in. The Dog Stars also reached No. 1 on Disney+ globally in early December.</p>
+<p style="margin-top:14px;color:var(--muted-dark);font-size:15.5px">The Dog Stars also reached No. 1 on Disney+ globally in early December.</p>
 <h3 style="margin-top:30px">Top shows</h3>
 <div class="poster-row">
 <article class="poster-card top10" data-search="Rivals"><span class="top10-num" aria-hidden="true">1</span><span class="rank-badge">#1</span><img src="posters/poster-rivals.jpg" alt="Poster for Rivals" loading="lazy"><span class="p-title">Rivals</span><span class="p-meta">Disney+ · No. 1 show</span></article>
 <article class="poster-card top10" data-search="Percy Jackson and the Olympians"><span class="top10-num" aria-hidden="true">2</span><span class="rank-badge">#2</span><img src="posters/poster-percy-jackson-and-the-olympians.jpg" alt="Poster for Percy Jackson and the Olympians" loading="lazy"><span class="p-title">Percy Jackson and the Olympians</span><span class="p-meta">Disney+ · No. 2 show</span></article>
 <article class="poster-card top10" data-search="The Kardashians"><span class="top10-num" aria-hidden="true">3</span><span class="rank-badge">#3</span><img src="posters/poster-the-kardashians.jpg" alt="Poster for The Kardashians" loading="lazy"><span class="p-title">The Kardashians</span><span class="p-meta">Disney+ · No. 3 show</span></article>
 <article class="poster-card top10" data-search="Scrubs"><span class="top10-num" aria-hidden="true">4</span><span class="rank-badge">#4</span><img src="posters/poster-scrubs.jpg" alt="Poster for Scrubs" loading="lazy"><span class="p-title">Scrubs</span><span class="p-meta">2026 revival · Disney+ · No. 4 show</span></article>
+<article class="poster-card top10" data-search="Tracker"><span class="top10-num" aria-hidden="true">5</span><span class="rank-badge">#5</span><img src="https://image.tmdb.org/t/p/w500/otula4h1ITZ0eV84eg7Lb8u614C.jpg" alt="Poster for Tracker" loading="lazy"><span class="p-title">Tracker</span><span class="p-meta">Disney+ · No. 5 show</span></article>
+<article class="poster-card top10" data-search="All's Fair"><span class="top10-num" aria-hidden="true">6</span><span class="rank-badge">#6</span><img src="https://image.tmdb.org/t/p/w500/igHpitLtbzBG7EyNZhF9vPYm6PK.jpg" alt="Poster for All's Fair" loading="lazy"><span class="p-title">All's Fair</span><span class="p-meta">Disney+ · No. 6 show</span></article>
+<article class="poster-card top10" data-search="VisionQuest"><span class="top10-num" aria-hidden="true">7</span><span class="rank-badge">#7</span><img src="https://image.tmdb.org/t/p/w500/9GYdl2JK4a8y3WfL3CA4sBPQuTq.jpg" alt="Poster for VisionQuest" loading="lazy"><span class="p-title">VisionQuest</span><span class="p-meta">Disney+ · No. 7 show</span></article>
+<article class="poster-card top10" data-search="9-1-1"><span class="top10-num" aria-hidden="true">8</span><span class="rank-badge">#8</span><img src="https://image.tmdb.org/t/p/w500/u6HuWWohheyzAj5PUn4rBd0eH92.jpg" alt="Poster for 9-1-1" loading="lazy"><span class="p-title">9-1-1</span><span class="p-meta">Disney+ · No. 8 show</span></article>
+<article class="poster-card top10" data-search="Grey's Anatomy"><span class="top10-num" aria-hidden="true">9</span><span class="rank-badge">#9</span><img src="https://image.tmdb.org/t/p/w500/gO8Fo47KV1opiutRDdBS5jclTQB.jpg" alt="Poster for Grey's Anatomy" loading="lazy"><span class="p-title">Grey's Anatomy</span><span class="p-meta">Disney+ · No. 9 show</span></article>
+<article class="poster-card top10" data-search="The Real Rooneys"><span class="top10-num" aria-hidden="true">10</span><span class="rank-badge">#10</span><img src="https://image.tmdb.org/t/p/w500/yIu8AuGmtUKQRdKGGCq6SgLYvl2.jpg" alt="Poster for The Real Rooneys" loading="lazy"><span class="p-title">The Real Rooneys</span><span class="p-meta">Disney+ · No. 10 show</span></article>
 </div>
 <p style="margin-top:14px;color:var(--muted-dark);font-size:15.5px">Note: Television Stats had VisionQuest as the No. 1 Disney+ show online on 7 Dec — daily online popularity and the platform&rsquo;s own Top 10 measure different things, so we do not mix the two rankings.</p>
     <div class="note-box"><b>UK charts, shared viewing:</b> these are UK charts. Viewers in Ireland and New Zealand watch the same titles on the same platforms — the lists above are the ones to go by until country-specific charts are published.</div>
@@ -1025,6 +1042,49 @@ card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.p
 });
 modal.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',closeTrailer);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeTrailer();});
+})();
+</script>
+<script>
+// Row arrows: scroll each poster row sideways, like the video's < > arrows.
+// Only rows that can actually scroll get arrows (the two No. 1s row does not).
+document.querySelectorAll('.poster-row').forEach(function(row){
+if(row.scrollWidth<=row.clientWidth+4)return;
+var shell=document.createElement('div');shell.className='row-shell';
+row.parentNode.insertBefore(shell,row);shell.appendChild(row);
+[['prev','\u2039',-1],['next','\u203a',1]].forEach(function(cfg){
+var b=document.createElement('button');b.type='button';b.className='row-arrow '+cfg[0];
+b.setAttribute('aria-label',cfg[0]==='prev'?'Scroll row left':'Scroll row right');b.textContent=cfg[1];
+b.addEventListener('click',function(){row.scrollBy({left:cfg[2]*Math.round(row.clientWidth*0.8),behavior:'smooth'});});
+shell.appendChild(b);});});
+</script>
+<script>
+// Auto-rotate poster rows: one card at a time, forward then back (ping-pong), forever. Pauses on hover, focus or touch.
+(function(){
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.poster-row').forEach(function(row){
+var card=row.querySelector('.poster-card');
+if(!card)return;
+var step=Math.round(card.getBoundingClientRect().width+6);
+if(!step)return;
+var dir=1,paused=false;
+function maxScroll(){return Math.max(0,row.scrollWidth-row.clientWidth);}
+function tick(){
+if(paused)return;
+var m=maxScroll();
+if(m<=0)return;
+var next=row.scrollLeft+dir*step;
+if(next>=m){next=m;dir=-1;}
+else if(next<=0){next=0;dir=1;}
+row.scrollTo({left:next,behavior:'smooth'});
+}
+setInterval(tick,3000);
+row.addEventListener('mouseenter',function(){paused=true;});
+row.addEventListener('mouseleave',function(){paused=false;});
+row.addEventListener('focusin',function(){paused=true;});
+row.addEventListener('focusout',function(){paused=false;});
+row.addEventListener('touchstart',function(){paused=true;},{passive:true});
+row.addEventListener('touchend',function(){paused=false;},{passive:true});
+});
 })();
 </script>
 </body>

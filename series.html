@@ -927,7 +927,13 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .live-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--blue-bright);flex:none;box-shadow:0 0 0 4px rgba(46,140,255,.25)}
 @media (max-width:900px){.split-hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}}
 /* --- poster carousels --- */
-.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,182px);gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:182px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.row-shell{position:relative}
+.row-arrow{position:absolute;top:38%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);background:rgba(5,10,20,.85);color:var(--white);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
+.row-arrow:hover{background:var(--blue);border-color:var(--blue)}
+.row-arrow.prev{left:6px}
+.row-arrow.next{right:6px}
+@media (max-width:560px){.row-arrow{display:none}}
 .poster-row::-webkit-scrollbar{height:8px}
 .poster-row::-webkit-scrollbar-thumb{background:var(--line-dark);border-radius:8px}
 .poster-card{position:relative;scroll-snap-align:start}
@@ -1136,6 +1142,16 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <article class="poster-card" data-search="The Kardashians"><img src="posters/poster-the-kardashians.jpg" alt="Poster for The Kardashians" loading="lazy"><span class="p-title">The Kardashians</span><span class="p-meta">Disney+ · No. 3 show</span></article>
 <article class="poster-card" data-search="Scrubs"><img src="posters/poster-scrubs.jpg" alt="Poster for Scrubs" loading="lazy"><span class="p-title">Scrubs</span><span class="p-meta">2026 revival · Disney+ · No. 4 show</span></article>
 <article class="poster-card" data-search="Rivals"><img src="posters/poster-rivals.jpg" alt="Poster for Rivals" loading="lazy"><span class="p-title">Rivals</span><span class="p-meta">Disney+ · No. 1 show</span></article>
+<article class="poster-card" data-search="The Bear"><img src="https://image.tmdb.org/t/p/w500/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg" alt="Poster for The Bear" loading="lazy"><span class="p-title">The Bear</span><span class="p-meta">Disney+ · Season 5</span></article>
+<article class="poster-card" data-search="The Mandalorian"><img src="https://image.tmdb.org/t/p/w500/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg" alt="Poster for The Mandalorian" loading="lazy"><span class="p-title">The Mandalorian</span><span class="p-meta">Disney+ · Season 3</span></article>
+<article class="poster-card" data-search="Loki"><img src="https://image.tmdb.org/t/p/w500/kEl2t3OhXc3Zb9FBh1AuYzRTgZp.jpg" alt="Poster for Loki" loading="lazy"><span class="p-title">Loki</span><span class="p-meta">Disney+ · Season 2</span></article>
+<article class="poster-card" data-search="Andor"><img src="https://image.tmdb.org/t/p/w500/khZqmwHQicTYoS7Flreb9EddFZC.jpg" alt="Poster for Andor" loading="lazy"><span class="p-title">Andor</span><span class="p-meta">Disney+ · Season 2</span></article>
+<article class="poster-card" data-search="Shōgun"><img src="https://image.tmdb.org/t/p/w500/7O4iVfOMQmdCSxhOg1WnzG1AgYT.jpg" alt="Poster for Shōgun" loading="lazy"><span class="p-title">Shōgun</span><span class="p-meta">Disney+ · Season 1</span></article>
+<article class="poster-card" data-search="Daredevil: Born Again"><img src="https://image.tmdb.org/t/p/w500/xDUoAsU8lQHOOoRkFiBuarmACDN.jpg" alt="Poster for Daredevil: Born Again" loading="lazy"><span class="p-title">Daredevil: Born Again</span><span class="p-meta">Disney+ · Season 2</span></article>
+<article class="poster-card" data-search="High Potential"><img src="https://image.tmdb.org/t/p/w500/xCtaUDBUP1iKqtoqpHfeH1T2pWF.jpg" alt="Poster for High Potential" loading="lazy"><span class="p-title">High Potential</span><span class="p-meta">Disney+ · Season 2</span></article>
+<article class="poster-card" data-search="Only Murders in the Building"><img src="https://image.tmdb.org/t/p/w500/tvdmO28R440JQVdThrNPrOl5vBm.jpg" alt="Poster for Only Murders in the Building" loading="lazy"><span class="p-title">Only Murders in the Building</span><span class="p-meta">Disney+ · Season 6</span></article>
+<article class="poster-card" data-search="Ahsoka"><img src="https://image.tmdb.org/t/p/w500/eiJeWeCAEZAmRppnXHiTWDcCd3Q.jpg" alt="Poster for Ahsoka" loading="lazy"><span class="p-title">Ahsoka</span><span class="p-meta">Disney+ · Season 1</span></article>
+<article class="poster-card" data-search="Abbott Elementary"><img src="https://image.tmdb.org/t/p/w500/zk2aNVIHoapdWKOcaYp7PhX9SxD.jpg" alt="Poster for Abbott Elementary" loading="lazy"><span class="p-title">Abbott Elementary</span><span class="p-meta">Disney+ · Season 6</span></article>
 </div>
     </div>
   </section>
@@ -1354,6 +1370,49 @@ card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.p
 });
 modal.querySelectorAll('[data-close]').forEach(function(el){el.addEventListener('click',closeTrailer);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeTrailer();});
+})();
+</script>
+<script>
+// Row arrows: scroll each poster row sideways, like the video's < > arrows.
+// Only rows that can actually scroll get arrows (the two No. 1s row does not).
+document.querySelectorAll('.poster-row').forEach(function(row){
+if(row.scrollWidth<=row.clientWidth+4)return;
+var shell=document.createElement('div');shell.className='row-shell';
+row.parentNode.insertBefore(shell,row);shell.appendChild(row);
+[['prev','\u2039',-1],['next','\u203a',1]].forEach(function(cfg){
+var b=document.createElement('button');b.type='button';b.className='row-arrow '+cfg[0];
+b.setAttribute('aria-label',cfg[0]==='prev'?'Scroll row left':'Scroll row right');b.textContent=cfg[1];
+b.addEventListener('click',function(){row.scrollBy({left:cfg[2]*Math.round(row.clientWidth*0.8),behavior:'smooth'});});
+shell.appendChild(b);});});
+</script>
+<script>
+// Auto-rotate poster rows: one card at a time, forward then back (ping-pong), forever. Pauses on hover, focus or touch.
+(function(){
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.querySelectorAll('.poster-row').forEach(function(row){
+var card=row.querySelector('.poster-card');
+if(!card)return;
+var step=Math.round(card.getBoundingClientRect().width+6);
+if(!step)return;
+var dir=1,paused=false;
+function maxScroll(){return Math.max(0,row.scrollWidth-row.clientWidth);}
+function tick(){
+if(paused)return;
+var m=maxScroll();
+if(m<=0)return;
+var next=row.scrollLeft+dir*step;
+if(next>=m){next=m;dir=-1;}
+else if(next<=0){next=0;dir=1;}
+row.scrollTo({left:next,behavior:'smooth'});
+}
+setInterval(tick,3000);
+row.addEventListener('mouseenter',function(){paused=true;});
+row.addEventListener('mouseleave',function(){paused=false;});
+row.addEventListener('focusin',function(){paused=true;});
+row.addEventListener('focusout',function(){paused=false;});
+row.addEventListener('touchstart',function(){paused=true;},{passive:true});
+row.addEventListener('touchend',function(){paused=false;},{passive:true});
+});
 })();
 </script>
 </body>
