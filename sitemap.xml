@@ -2,86 +2,104 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://streamhubuk-vercel-deploy.vercel.app/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/iptv-uk.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/iptv-uk</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/iptv-ireland.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/iptv-ireland</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/iptv-new-zealand.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/iptv-new-zealand</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/trending.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/trending</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/upcoming-sports.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/upcoming-sports</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/pricing.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/pricing</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/setup.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/setup</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/faq.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/faq</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/iptv-review.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/iptv-review</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/reviews.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/reviews</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/movies.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/movies</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/series.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/series</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://streamhubuk-vercel-deploy.vercel.app/sports.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/sports</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/privacy</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/terms</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://streamhubuk-vercel-deploy.vercel.app/refund</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>
