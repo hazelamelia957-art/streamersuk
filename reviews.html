@@ -26,22 +26,22 @@
 <style>
 :root{
 --black:#050A14;--black-2:#0A1220;--black-3:#101B30;--blue:#0066FF;--blue-deep:#0047B3;--navy:#0A2A6B;--navy-deep:#061C49;--navy-ink:#0A1F44;--wa:#25D366;--wa-deep:#1DA851;--blue-bright:#2E8CFF;--blue-pale:#EAF2FF;--white:#FFFFFF;--paper:#F5F7FB;--muted-dark:#B9C6DA;--muted-light:#4A5A74;--line-dark:#1E2E4A;--setup-blue:#1B4FA6;
---star:#F5A623;--star-empty:#C9D4E8;--error:#C0392B;
+--star:#F5A623;--star-empty:#33415C;--error:#F0665E;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--navy-ink);background:var(--paper);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.6;color:#E8ECF5;background:var(--black-2);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 h1,h2,h3,h4,.btn,.eyebrow{font-family:Archivo,sans-serif}
 h1{font-weight:900;text-transform:uppercase;font-size:clamp(40px,6.4vw,68px);line-height:1.02;letter-spacing:-.01em;margin:18px 0 20px;color:#fff}
 h2{font-weight:800;font-size:clamp(30px,4.2vw,44px);line-height:1.1;margin:14px 0 16px}
 h3{font-size:22px;font-weight:800;line-height:1.25;margin:0 0 10px}
 p{margin:0 0 16px}
-a{color:var(--blue)}
+a{color:var(--blue-bright)}
 .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
 section{padding:88px 0}
 @media(max-width:860px){section{padding:62px 0}}
 .eyebrow{display:inline-flex;align-items:center;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--blue-bright);background:var(--black-2);border:1px solid var(--line-dark);padding:8px 14px;border-radius:999px}
-.eyebrow.light{background:#fff;color:var(--blue-deep);border-color:#fff}
+.eyebrow.light{background:var(--black-3);color:var(--blue-bright);border-color:var(--line-dark)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:700;font-size:16px;min-height:52px;padding:14px 28px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:.2s;text-align:center}
 .btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-deep)}
 .btn-wa{background:var(--wa);color:var(--navy-ink)}.btn-wa:hover{background:var(--wa-deep);color:#fff}
@@ -50,12 +50,21 @@ section{padding:88px 0}
 header{position:sticky;top:0;z-index:50;background:rgba(5,10,20,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-dark)}
 .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;flex-shrink:0}
-.brand-icon{width:38px;height:38px;background:var(--blue);border-radius:10px;display:grid;place-items:center;flex-shrink:0}
-.brand-icon svg{width:16px;height:16px}
+@keyframes brandPulse{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,140,255,.55)}50%{transform:scale(1.12);box-shadow:0 0 0 12px rgba(46,140,255,0)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(46,140,255,0)}}
+@keyframes brandPlay{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.brand-icon,.brand-icon svg{animation:none}}
+.brand-icon{width:38px;height:38px;background:var(--blue);border-radius:10px;display:grid;place-items:center;flex-shrink:0;animation:brandPulse 2.4s ease-in-out infinite}
+.brand-icon svg{width:16px;height:16px;animation:brandPlay 2.4s ease-in-out infinite}
 .brand-name{font-family:Archivo;font-weight:800;font-size:21px;line-height:1;color:#fff}.brand-name span{color:var(--blue-bright)}
 .brand-sub{font-family:Archivo;font-size:9.5px;letter-spacing:.18em;color:var(--muted-dark);font-weight:700;margin-top:3px}
 nav.main-nav{display:flex;gap:4px}
-nav.main-nav a{color:#E6EDF7;text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+nav.main-nav a{color:#E6EDF7;text-decoration:none;font-weight:600;font-size:13px;padding:10px 7px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.main-nav .nav-drop{position:relative;display:inline-flex;align-items:center}
+.main-nav .nav-drop-btn::after{content:"▾";font-size:11px;margin-left:6px;color:var(--blue-bright)}
+.main-nav .nav-drop-menu{display:none;position:absolute;top:100%;left:0;background:var(--black-2);border:1px solid var(--line-dark);border-radius:14px;padding:8px;min-width:200px;box-shadow:0 18px 34px rgba(0,0,0,.55);z-index:70}
+.main-nav .nav-drop:hover .nav-drop-menu{display:block}
+.main-nav .nav-drop-menu a{display:flex;width:100%;padding:10px 14px;border-radius:10px;text-align:left;min-height:44px}
+.main-nav .nav-drop-menu a:hover{color:var(--white);background:var(--black-3)}
 nav.main-nav a:hover{color:#fff;background:var(--black-3)}
 .header-wa{white-space:nowrap;padding:12px 20px;min-height:48px;font-size:15px}
 .burger{display:none;background:var(--black-3);border:1px solid var(--line-dark);color:#fff;width:48px;height:48px;border-radius:10px;align-items:center;justify-content:center;cursor:pointer;font-size:22px}
@@ -71,32 +80,32 @@ nav.main-nav a:hover{color:#fff;background:var(--black-3)}
 .hero .lede{font-size:19px;line-height:1.65;color:var(--muted-dark);max-width:760px;margin:0 auto 28px}
 .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 /* sections */
-.white-sec{background:#fff}
-.light-sec{background:var(--paper)}
+.white-sec{background:var(--black-2)}
+.light-sec{background:var(--black-2)}
 .lead{font-size:18.5px;line-height:1.65}
 .section-head{max-width:760px}
 .section-head.center{margin:0 auto;text-align:center}
 /* empty state */
-.empty-state{border:2px dashed #C9D8F2;border-radius:18px;background:var(--blue-pale);padding:48px 28px;text-align:center;margin-top:28px}
-.empty-state .big-star{font-size:44px;line-height:1;color:var(--blue);display:block;margin-bottom:14px}
-.empty-state p{font-size:19px;font-weight:600;color:var(--navy-ink);margin:0 auto 8px;max-width:520px}
-.empty-state p.small{font-size:15.5px;font-weight:500;color:var(--muted-light)}
+.empty-state{border:2px dashed var(--line-dark);border-radius:18px;background:rgba(46,140,255,.12);padding:48px 28px;text-align:center;margin-top:28px}
+.empty-state .big-star{font-size:44px;line-height:1;color:var(--blue-bright);display:block;margin-bottom:14px}
+.empty-state p{font-size:19px;font-weight:600;color:#E8ECF5;margin:0 auto 8px;max-width:520px}
+.empty-state p.small{font-size:15.5px;font-weight:500;color:var(--muted-dark)}
 /* steps */
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
 @media(max-width:860px){.steps-grid{grid-template-columns:1fr}}
-.step-card{background:#fff;border:1px solid #DFE7F3;border-radius:14px;padding:24px}
+.step-card{background:var(--black-3);border:1px solid var(--line-dark);border-radius:14px;padding:24px}
 .step-num{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-family:Archivo;font-weight:800;display:grid;place-items:center;margin-bottom:14px;font-size:17px}
-.step-card p{font-size:15.5px;color:var(--muted-light);margin:0}
-.genuine-note{margin-top:24px;background:var(--blue-pale);border:1px solid #C9DEFF;border-radius:14px;padding:20px 24px}
+.step-card p{font-size:15.5px;color:var(--muted-dark);margin:0}
+.genuine-note{margin-top:24px;background:rgba(46,140,255,.12);border:1px solid var(--blue-bright);border-radius:14px;padding:20px 24px}
 .genuine-note p{margin:0;font-size:16px}
 /* form */
-.form-card{background:#fff;border:1px solid #DFE7F3;border-radius:18px;padding:34px;max-width:760px;margin:30px auto 0;box-shadow:0 12px 34px rgba(10,31,68,.07)}
+.form-card{background:var(--black-3);border:1px solid var(--line-dark);border-radius:18px;padding:34px;max-width:760px;margin:30px auto 0;box-shadow:0 12px 34px rgba(0,0,0,.35)}
 @media(max-width:560px){.form-card{padding:24px 18px}}
 .field{margin-bottom:24px}
-.field label,.field .field-label{display:block;font-family:Archivo;font-weight:700;font-size:15.5px;color:var(--navy-ink);margin-bottom:8px}
-.field input[type="text"],.field select,.field textarea{width:100%;font-family:Manrope,sans-serif;font-size:16.5px;color:var(--navy-ink);background:#fff;border:1.5px solid #C6D4EA;border-radius:12px;padding:13px 15px;min-height:52px}
+.field label,.field .field-label{display:block;font-family:Archivo;font-weight:700;font-size:15.5px;color:#E8ECF5;margin-bottom:8px}
+.field input[type="text"],.field select,.field textarea{width:100%;font-family:Manrope,sans-serif;font-size:16.5px;color:#E8ECF5;background:var(--black-3);border:1.5px solid var(--line-dark);border-radius:12px;padding:13px 15px;min-height:52px}
 .field textarea{min-height:150px;resize:vertical;line-height:1.55}
-.field input[type="text"]:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(0,102,255,.28);border-color:var(--blue)}
+.field input[type="text"]:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(0,102,255,.28);border-color:var(--blue-bright)}
 .field.invalid input[type="text"],.field.invalid select,.field.invalid textarea{border-color:var(--error)}
 .field-error{display:none;color:var(--error);font-size:14.5px;font-weight:600;margin-top:7px}
 .field.invalid .field-error{display:block}
@@ -106,11 +115,11 @@ nav.main-nav a:hover{color:#fff;background:var(--black-3)}
 .star-btn svg{width:38px;height:38px;fill:var(--star-empty);transition:fill .15s,transform .15s}
 .star-btn.filled svg{fill:var(--star)}
 .star-btn:hover svg{transform:scale(1.08)}
-.rating-text{font-size:15px;color:var(--muted-light);font-weight:600;margin-top:4px;min-height:24px}
+.rating-text{font-size:15px;color:var(--muted-dark);font-weight:600;margin-top:4px;min-height:24px}
 .form-submit{width:100%;font-size:17px}
-.success-box{display:none;margin-top:22px;background:#E9F9EF;border:1.5px solid var(--wa-deep);border-radius:14px;padding:20px 22px;color:#0B5130;font-weight:600;font-size:16.5px}
+.success-box{display:none;margin-top:22px;background:rgba(37,211,102,.12);border:1.5px solid var(--wa-deep);border-radius:14px;padding:20px 22px;color:#7DE8A8;font-weight:600;font-size:16.5px}
 .success-box.show{display:block}
-.form-note{font-size:14px;color:var(--muted-light);margin-top:14px;text-align:center}
+.form-note{font-size:14px;color:var(--muted-dark);margin-top:14px;text-align:center}
 /* footer */
 footer{background:#000;color:var(--muted-dark);padding:64px 0 0}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;padding-bottom:44px}
@@ -125,33 +134,78 @@ footer ul a:hover{color:#fff}
 .wa-pill:hover{background:var(--wa-deep);color:#fff}
 .footer-legal{border-top:1px solid var(--line-dark);padding:22px 0 calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:13.5px}
 /* float */
-.wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:var(--wa);color:var(--navy-ink);border:2px solid #fff;border-radius:999px;padding:14px 22px;font-family:Archivo;font-weight:800;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;box-shadow:0 10px 28px rgba(0,0,0,.35);min-height:54px}
+.wa-float{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:var(--wa);color:var(--navy-ink);border:2px solid #fff;border-radius:16px;padding:0;width:58px;justify-content:center;font-family:Archivo;font-weight:800;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;box-shadow:0 10px 28px rgba(0,0,0,.35);min-height:58px}
+.wa-float span{display:none}
 .wa-float:hover{background:var(--wa-deep);color:#fff}
-@media(max-width:560px){.wa-float{width:58px;height:58px;min-height:58px;padding:0;justify-content:center;border-radius:50%}.wa-float .wa-label{display:none}}
+@media(max-width:560px){.wa-float{width:58px;height:58px;min-height:58px;padding:0;justify-content:center;border-radius:16px}.wa-float .wa-label{display:none}}
+
+.float-ctas{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.float-ctas .wa-float{position:static}
+.float-row{display:flex;align-items:center;gap:12px}
+.help-float{width:58px;height:58px;flex:none;border-radius:16px;border:2px solid var(--white);background:var(--blue);color:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px rgba(0,60,180,.45);transition:background .15s ease}
+.help-float:hover{background:var(--blue-bright)}
+.help-float svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.help-panel{position:fixed;right:18px;bottom:calc(158px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));z-index:70;width:min(360px,calc(100vw - 36px));background:#0a1f44;border:1px solid var(--line-dark);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.55);color:var(--white);overflow:hidden}
+.help-panel[hidden]{display:none}
+.help-greet{margin:16px 54px 0 16px;padding:12px 14px;background:rgba(46,140,255,.16);border:1px solid var(--line-dark);border-radius:14px 14px 14px 4px;font-size:14.5px;line-height:1.5}
+.help-note{margin:10px 16px 0;font-size:12.5px;line-height:1.5;color:var(--muted-dark)}
+.help-close{position:absolute;top:10px;right:10px;z-index:1;width:34px;height:34px;border-radius:50%;border:1px solid var(--line-dark);background:transparent;color:var(--white);font-size:20px;line-height:1;cursor:pointer}
+.help-qs{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;padding:14px 16px 6px}
+.help-q{flex:none;background:rgba(46,140,255,.12);border:1px solid var(--line-dark);color:var(--white);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.help-q:hover,.help-q.active{background:var(--blue);border-color:var(--blue)}
+.help-a{padding:10px 16px 14px;font-size:14.5px;line-height:1.55;color:#dbe4f0}
+.help-a a{color:var(--blue-bright);font-weight:700}
+.help-wa{display:block;margin:0 16px 16px;padding:13px;border-radius:10px;background:var(--wa);color:#fff;font-weight:800;text-align:center;text-decoration:none;font-size:15px;text-transform:uppercase;letter-spacing:.04em}
+@media (max-width:760px){.help-panel{right:12px;bottom:calc(146px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))}}
+.buy-float{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-family:"Archivo",sans-serif;font-weight:700;font-size:15.5px;padding:0 22px;min-height:58px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px rgba(0,60,180,.45);border:2px solid var(--white);transition:background .15s ease}
+.buy-float:hover{background:var(--blue-bright)}
+.poster-row.fill{grid-auto-columns:200px}
+@media (max-width:760px){.float-ctas{right:12px;gap:8px}.buy-float{font-size:14px;padding:0 16px;min-height:52px}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap header-in">
-    <a class="brand" href="https://streamhubuk-vercel-deploy.vercel.app/" aria-label="StreamersUK home">
+    <a class="brand" href="index.html" aria-label="StreamersUK home">
       <span class="brand-icon"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
-      <span><span class="brand-name">Streamers<span>UK</span></span><span class="brand-sub" style="display:block">IPTV SUBSCRIPTION UK</span></span>
+      <span><span class="brand-name">Streamers<span>UK</span></span><span class="brand-sub" style="display:block">FIRE STICK SUBSCRIPTION UK</span></span>
     </a>
     <nav class="main-nav" aria-label="Main">
-      <a href="https://streamhubuk-vercel-deploy.vercel.app/">Home</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#write-review">Write a Review</a>
-      <a href="#how-it-works">How Reviews Work</a>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="setup.html">Setup</a>
+      <div class="nav-drop">
+        <a href="iptv-uk.html" class="nav-drop-btn" aria-haspopup="true">Countries</a>
+        <div class="nav-drop-menu">
+          <a href="iptv-uk.html">United Kingdom</a>
+          <a href="iptv-ireland.html">Ireland</a>
+          <a href="iptv-new-zealand.html">New Zealand</a>
+        </div>
+      </div>
+      <a href="movies.html">Movies</a>
+      <a href="series.html">TV Series</a>
+      <a href="trending.html">Trending</a>
+      <a href="sports.html">Sports</a>
+      <a href="reviews.html" class="active">Reviews</a>
+      <a href="faq.html">FAQ</a>
     </nav>
     <a class="btn btn-wa header-wa" href="https://wa.me/12244529501" target="_blank" rel="noopener">WhatsApp Us</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="https://streamhubuk-vercel-deploy.vercel.app/">Home</a>
-    <a href="#reviews">Reviews</a>
-    <a href="#write-review">Write a Review</a>
-    <a href="#how-it-works">How Reviews Work</a>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="setup.html">Setup</a>
+      <a href="iptv-uk.html">United Kingdom</a>
+      <a href="iptv-ireland.html">Ireland</a>
+      <a href="iptv-new-zealand.html">New Zealand</a>
+      <a href="movies.html">Movies</a>
+      <a href="series.html">TV Series</a>
+      <a href="trending.html">Trending</a>
+      <a href="sports.html">Sports</a>
+      <a href="reviews.html" class="active">Reviews</a>
+      <a href="faq.html">FAQ</a>
     <a href="https://wa.me/12244529501" target="_blank" rel="noopener" style="color:var(--wa);font-weight:800">Chat on WhatsApp — +1 (224) 452-9501</a>
   </div>
 </header>
@@ -177,7 +231,7 @@ footer ul a:hover{color:#fff}
     <div class="section-head">
       <span class="eyebrow light">What Customers Say</span>
       <h2>Reviews from our customers</h2>
-      <p class="lead" style="color:var(--muted-light)">Approved customer reviews will be published here, exactly as they were written.</p>
+      <p class="lead" style="color:var(--muted-dark)">Approved customer reviews will be published here, exactly as they were written.</p>
     </div>
     <div class="empty-state" role="status">
       <span class="big-star" aria-hidden="true">★</span>
@@ -211,7 +265,7 @@ footer ul a:hover{color:#fff}
     <div class="section-head center">
       <span class="eyebrow light">Share Your Experience</span>
       <h2>Write a review</h2>
-      <p class="lead" style="color:var(--muted-light)">Tell us how you have found StreamersUK. Your review is sent to us on WhatsApp for approval — it will not appear on this page straight away.</p>
+      <p class="lead" style="color:var(--muted-dark)">Tell us how you have found StreamersUK. Your review is sent to us on WhatsApp for approval — it will not appear on this page straight away.</p>
     </div>
 
     <form class="form-card" id="reviewForm" novalidate>
@@ -271,27 +325,65 @@ footer ul a:hover{color:#fff}
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="https://streamhubuk-vercel-deploy.vercel.app/" style="margin-bottom:16px"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><span class="brand-name">Streamers<span>UK</span></span><span class="brand-sub" style="display:block">IPTV SUBSCRIPTION UK</span></span></a>
-        <p style="font-size:15px;max-width:380px;margin-top:16px">IPTV subscriptions for UK homes — with no contract, no auto-renewal, and a person on WhatsApp when you need help.</p>
+        <a class="brand" href="index.html" style="margin-bottom:16px"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span><span><span class="brand-name">Streamers<span>UK</span></span><span class="brand-sub" style="display:block">FIRE STICK SUBSCRIPTION UK</span></span></a>
+        <p style="font-size:15px;max-width:380px;margin-top:16px">Fire Stick subscriptions for UK homes — with no contract, no auto-renewal, and a person on WhatsApp when you need help.</p>
       </div>
       <div><h4>Explore</h4><ul>
-        <li><a href="https://streamhubuk-vercel-deploy.vercel.app/">Home</a></li>
-        <li><a href="#reviews">Customer Reviews</a></li>
-        <li><a href="#write-review">Write a Review</a></li>
-        <li><a href="#how-it-works">How Reviews Work</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="setup.html">Setup Guide</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <h4 style="margin-top:22px">Countries</h4><ul>
+        <li><a href="iptv-uk.html">Fire Stick Subscription United Kingdom</a></li>
+        <li><a href="iptv-ireland.html">Fire Stick Subscription Ireland</a></li>
+        <li><a href="iptv-new-zealand.html">Fire Stick Subscription New Zealand</a></li>
       </ul></div>
-      <div><h4>Contact</h4>
+      <div><h4>Discover</h4><ul>
+        <li><a href="trending.html">Trending Movies &amp; Shows</a></li>
+        <li><a href="movies.html">Movies</a></li>
+        <li><a href="series.html">TV Series</a></li>
+        <li><a href="sports.html">Sports</a></li>
+        <li><a href="upcoming-sports.html">Upcoming Sports</a></li>
+          <li><a href="iptv-review.html">Fire Stick Subscription Review</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+      </ul>
+      <h4 style="margin-top:22px">Contact</h4>
         <p style="font-size:15px">Order or get support on WhatsApp — a person replies, not a bot.</p>
         <a class="wa-pill" href="https://wa.me/12244529501" target="_blank" rel="noopener">WhatsApp +1 (224) 452-9501</a>
+        <ul style="margin-top:14px">
+          <li><a href="pricing.html">Order a subscription</a></li>
+          <li><a href="faq.html">Refund policy</a></li>
+        </ul>
       </div>
     </div>
     <div class="footer-legal"><span>© 2026 StreamersUK</span><span>Customer Reviews</span></div>
   </div>
 </footer>
 
+<div class="float-ctas">
+<button type="button" class="help-float" id="helpBtn" aria-label="Quick help" aria-expanded="false" aria-controls="helpPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
+<div class="float-row">
+<a class="buy-float" href="pricing.html">Buy Subscription</a>
 <a class="wa-float" href="https://wa.me/12244529501" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
 <span class="wa-label">Chat on WhatsApp</span></a>
+</div>
+</div>
+<div class="help-panel" id="helpPanel" role="dialog" aria-label="Quick help" hidden>
+  <button type="button" class="help-close" id="helpClose" aria-label="Close help">&times;</button>
+  <div class="help-greet">Hi, I am the <b>StreamersUK</b> quick helper. Tap a question below for a quick answer.</div>
+  <p class="help-note">I am not a live agent. For a real person, use the WhatsApp button below.</p>
+  <div class="help-qs">
+    <button type="button" class="help-q" data-q="0">Pricing</button>
+    <button type="button" class="help-q" data-q="1">How to set up</button>
+    <button type="button" class="help-q" data-q="2">Channels &amp; films</button>
+    <button type="button" class="help-q" data-q="3">Which devices</button>
+    <button type="button" class="help-q" data-q="4">Order &amp; pay</button>
+    <button type="button" class="help-q" data-q="5">Not working?</button>
+  </div>
+  <div class="help-a" id="helpAnswer"><p>Tap a question above and the answer appears here.</p></div>
+  <a class="help-wa" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%20have%20a%20question" target="_blank" rel="noopener">Chat on WhatsApp</a>
+</div>
 
 <script>
 (function(){
@@ -362,6 +454,33 @@ footer ul a:hover{color:#fff}
     successBox.classList.add('show');
     successBox.scrollIntoView({behavior:'smooth',block:'center'});
   });
+})();
+</script>
+<script>
+// Quick-help mini chatbot: pre-set questions, instant answers on the page
+(function(){
+var btn=document.getElementById('helpBtn'),panel=document.getElementById('helpPanel'),close=document.getElementById('helpClose'),ans=document.getElementById('helpAnswer');
+if(!btn||!panel||!ans)return;
+var ANSWERS=[
+"Basic &pound;19 for 1 month (2 devices), Standard &pound;49 for 6 months (3 devices), Premium &pound;69 for 12 months (5 devices), Ultimate &pound;89 for 12 months (unlimited devices). Every plan includes the full catalogue. No contract &mdash; nothing rolls on without you. <a href=\"pricing.html\">See all plans &rarr;</a>",
+"Message us on WhatsApp and we send your login. On Firestick: Settings &rarr; My Fire TV &rarr; switch on \u201cApps from Unknown Sources\u201d, then install a player app with the free Downloader app. Sign in and press play &mdash; most people are watching within minutes, and we stay in the chat until you are. <a href=\"setup.html\">Full setup guide &rarr;</a>",
+"Every plan includes the full catalogue: 28,000+ live channels from the UK and around the world, plus 150,000+ movies and complete series on demand, in HD and 4K where available.",
+"Firestick and Fire TV, Samsung and LG Smart TVs, Apple TV, Android TV, Android and iPhone, Windows and Mac. Two honest exceptions: new Vega OS Firesticks can\u2019t sideload player apps, and Sky Glass, Sky Stream and Roku have no app &mdash; for those, plug a Firestick into the HDMI port. Unsure about your model? Message us on WhatsApp before you order.",
+"Everything happens on WhatsApp: tap any order button, tell us which plan you want, and we send the payment details and your login. It takes a couple of minutes from first message to first channel. There is no website checkout and no phone line.",
+"If the service does not work on your device and our support team cannot get it working, you can claim a refund within 7 days of purchase. Message us on WhatsApp and we will sort it out."
+];
+function open(){panel.hidden=false;btn.setAttribute('aria-expanded','true');}
+function shut(){panel.hidden=true;btn.setAttribute('aria-expanded','false');}
+btn.addEventListener('click',function(){if(panel.hidden){open();}else{shut();}});
+if(close){close.addEventListener('click',shut);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)shut();});
+panel.querySelectorAll('.help-q').forEach(function(q){
+q.addEventListener('click',function(){
+panel.querySelectorAll('.help-q').forEach(function(x){x.classList.remove('active');});
+q.classList.add('active');
+ans.innerHTML='<p>'+ANSWERS[Number(q.getAttribute('data-q'))]+'</p>';
+});
+});
 })();
 </script>
 </body>
