@@ -1039,7 +1039,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .live-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--blue-bright);flex:none;box-shadow:0 0 0 4px rgba(46,140,255,.25)}
 @media (max-width:900px){.split-hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}}
 /* --- poster carousels --- */
-.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,182px);gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:182px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .poster-row::-webkit-scrollbar{height:8px}
 .poster-row::-webkit-scrollbar-thumb{background:var(--line-dark);border-radius:8px}
 
@@ -1058,6 +1058,8 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .poster-card:hover img{transform:translateY(-6px) scale(1.04) rotate(-.5deg);box-shadow:0 16px 32px rgba(0,0,0,.55)}
 .poster-card .p-title{display:block;margin-top:10px;font-weight:700;font-size:15px;line-height:1.3;color:var(--white)}
 .poster-card .p-meta{display:block;margin-top:3px;font-size:13px;color:var(--muted-dark)}
+.coming{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--blue-bright)}
+.hero-slide .hero-buy{display:flex;justify-content:center;margin-top:12px}
 .rank-badge{position:absolute;top:10px;left:10px;z-index:2;background:rgba(5,10,20,.88);border:1px solid var(--line-dark);color:var(--white);font-family:"Archivo",sans-serif;font-weight:900;font-size:13px;padding:4px 9px;border-radius:999px}
 .top10-num{position:absolute;left:-10px;top:-24px;z-index:0;font-family:"Archivo",sans-serif;font-weight:900;font-size:116px;line-height:.8;color:rgba(46,140,255,.20);pointer-events:none}
 .poster-card.top10 img{position:relative;z-index:1}
@@ -1163,7 +1165,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .float-ctas .wa-float{position:static}
 .buy-float{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-family:"Archivo",sans-serif;font-weight:700;font-size:15.5px;padding:0 22px;min-height:58px;border-radius:999px;text-decoration:none;box-shadow:0 12px 30px rgba(0,60,180,.45);border:2px solid var(--white);transition:background .15s ease}
 .buy-float:hover{background:var(--blue-bright)}
-.poster-row.fill{grid-auto-columns:minmax(240px,1fr)}
+.poster-row.fill{grid-auto-columns:182px}
 @media (max-width:760px){.float-ctas{right:12px;gap:8px}.buy-float{font-size:14px;padding:0 16px;min-height:52px}}
 </style>
 </head>
@@ -1227,16 +1229,12 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
         </div>
         <div class="hero-media">
           <div class="hero-slide-wrap">
-            <div class="live-chip"><span class="dot"></span>Live now: 28,000+ channels in 4K</div>
+            <div class="live-chip"><span class="dot"></span>Coming soon to cinemas</div>
             <div class="hero-slide" id="heroSlide">
-<article class="poster-card hero-poster active" data-search="Avengers: Doomsday"><img src="https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg" alt="Poster for Avengers: Doomsday" fetchpriority="high"><span class="p-title">Avengers: Doomsday</span><span class="p-meta">In cinemas 18 December 2026 · Marvel Studios</span></article>
-<article class="poster-card hero-poster" data-search="From"><img src="posters/poster-from.jpg" alt="Poster for From" loading="lazy"><span class="p-title">From</span><span class="p-meta">MGM+ · Season 4</span></article>
-<article class="poster-card hero-poster" data-search="Black Doves"><img src="posters/poster-black-doves.jpg" alt="Poster for Black Doves" loading="lazy"><span class="p-title">Black Doves</span><span class="p-meta">Netflix · Season 2</span></article>
-<article class="poster-card hero-poster" data-search="The Hunting Wives"><img src="posters/poster-the-hunting-wives.jpg" alt="Poster for The Hunting Wives" loading="lazy"><span class="p-title">The Hunting Wives</span><span class="p-meta">Netflix · Season 2</span></article>
-<article class="poster-card hero-poster" data-search="Percy Jackson and the Olympians"><img src="posters/poster-percy-jackson-and-the-olympians.jpg" alt="Poster for Percy Jackson and the Olympians" loading="lazy"><span class="p-title">Percy Jackson and the Olympians</span><span class="p-meta">Disney+ · No. 2 show</span></article>
-<article class="poster-card hero-poster" data-search="Scrubs"><img src="posters/poster-scrubs.jpg" alt="Poster for Scrubs" loading="lazy"><span class="p-title">Scrubs</span><span class="p-meta">Disney+ · 2026 revival</span></article>
-<article class="poster-card hero-poster" data-search="The Kardashians"><img src="posters/poster-the-kardashians.jpg" alt="Poster for The Kardashians" loading="lazy"><span class="p-title">The Kardashians</span><span class="p-meta">Disney+ · No. 3 show</span></article>
-<article class="poster-card hero-poster" data-search="Rivals"><img src="posters/poster-rivals.jpg" alt="Poster for Rivals" loading="lazy"><span class="p-title">Rivals</span><span class="p-meta">Disney+ · No. 1 show</span></article>
+<article class="poster-card hero-poster active" data-search="Avengers: Doomsday"><img src="https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg" alt="Poster for Avengers: Doomsday" fetchpriority="high"><span class="p-title">Avengers: Doomsday</span><span class="p-meta">In cinemas 18 December 2026 · Marvel Studios</span><span class="coming" data-release="2026-12-18">Coming in 8 days</span><a class="btn btn-wa hero-buy" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%27d%20like%20to%20order%20a%20subscription" target="_blank" rel="noopener">Buy Subscription</a></article>
+<article class="poster-card hero-poster" data-search="Dune: Part Three"><img src="https://upload.wikimedia.org/wikipedia/en/7/7b/Dune_Part_Three_poster.jpg" alt="Poster for Dune: Part Three" loading="lazy"><span class="p-title">Dune: Part Three</span><span class="p-meta">In cinemas 18 December 2026 · Warner Bros.</span><span class="coming" data-release="2026-12-18">Coming in 8 days</span><a class="btn btn-wa hero-buy" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%27d%20like%20to%20order%20a%20subscription" target="_blank" rel="noopener">Buy Subscription</a></article>
+<article class="poster-card hero-poster" data-search="Ice Age: Boiling Point"><img src="https://upload.wikimedia.org/wikipedia/en/7/7c/Ice_Age_Boiling_Point_film_poster.png" alt="Poster for Ice Age: Boiling Point" loading="lazy"><span class="p-title">Ice Age: Boiling Point</span><span class="p-meta">In cinemas 5 February 2027 · 20th Century Studios</span><span class="coming" data-release="2027-02-05">Coming in 57 days</span><a class="btn btn-wa hero-buy" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%27d%20like%20to%20order%20a%20subscription" target="_blank" rel="noopener">Buy Subscription</a></article>
+<article class="poster-card hero-poster" data-search="Spider-Man: Beyond the Spider-Verse"><img src="https://upload.wikimedia.org/wikipedia/en/0/0f/Spider-Man_Beyond_the_Spider-Verse_poster.jpg" alt="Poster for Spider-Man: Beyond the Spider-Verse" loading="lazy"><span class="p-title">Spider-Man: Beyond the Spider-Verse</span><span class="p-meta">In cinemas 18 June 2027 · Sony Pictures</span><span class="coming" data-release="2027-06-18">Coming in 190 days</span><a class="btn btn-wa hero-buy" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%27d%20like%20to%20order%20a%20subscription" target="_blank" rel="noopener">Buy Subscription</a></article>
             </div>
           </div>
         </div>
@@ -1292,35 +1290,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
     </div>
   </section>
 
-  <section class="light-sec">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="label label-on-light">Trending now</span>
-        <h2>Trending Now</h2>
-        <p>The titles everyone is talking about this week.</p>
-      </div>
-<div id="trending"></div>
-<div class="poster-row">
-<article class="poster-card" data-search="Dr. Seuss' The Grinch"><img src="posters/poster-the-grinch.jpg" alt="Poster for Dr. Seuss' The Grinch" loading="lazy"><span class="p-title">Dr. Seuss' The Grinch</span><span class="p-meta">Netflix · Trending this week</span></article>
-<article class="poster-card" data-search="Home Alone"><img src="posters/poster-home-alone.jpg" alt="Poster for Home Alone" loading="lazy"><span class="p-title">Home Alone</span><span class="p-meta">Disney+ · Trending this week</span></article>
-<article class="poster-card" data-search="The Holiday"><img src="posters/poster-the-holiday.jpg" alt="Poster for The Holiday" loading="lazy"><span class="p-title">The Holiday</span><span class="p-meta">Netflix · Trending this week</span></article>
-<article class="poster-card" data-search="That Christmas"><img src="posters/poster-that-christmas.jpg" alt="Poster for That Christmas" loading="lazy"><span class="p-title">That Christmas</span><span class="p-meta">Netflix · Trending this week</span></article>
-<article class="poster-card" data-search="The Mosquito Bowl"><img src="posters/poster-the-mosquito-bowl.jpg" alt="Poster for The Mosquito Bowl" loading="lazy"><span class="p-title">The Mosquito Bowl</span><span class="p-meta">Netflix · Trending this week</span></article>
-<article class="poster-card" data-search="The Dog Stars"><img src="posters/poster-the-dog-stars.jpg" alt="Poster for The Dog Stars" loading="lazy"><span class="p-title">The Dog Stars</span><span class="p-meta">Disney+ · Trending this week</span></article>
-<article class="poster-card" data-search="Shelter"><img src="posters/poster-shelter.jpg" alt="Poster for Shelter" loading="lazy"><span class="p-title">Shelter</span><span class="p-meta">Prime Video · Trending this week</span></article>
-<article class="poster-card" data-search="Tyson Fury"><img src="posters/poster-tyson-fury.jpg" alt="Poster for Tyson Fury" loading="lazy"><span class="p-title">Tyson Fury</span><span class="p-meta">Netflix documentary · Trending this week</span></article>
-<article class="poster-card" data-search="In a Holidaze"><img src="posters/poster-in-a-holidaze.jpg" alt="Poster for In a Holidaze" loading="lazy"><span class="p-title">In a Holidaze</span><span class="p-meta">Netflix · Trending this week</span></article>
-<article class="poster-card" data-search="The Christmas Chronicles"><img src="posters/poster-the-christmas-chronicles.jpg" alt="Poster for The Christmas Chronicles" loading="lazy"><span class="p-title">The Christmas Chronicles</span><span class="p-meta">Netflix · Trending this week</span></article>
-
-<article class="poster-card" data-search="How the Grinch Stole Christmas"><img src="posters/poster-how-the-grinch-stole-christmas.jpg" alt="Poster for How the Grinch Stole Christmas" loading="lazy"><span class="p-title">How the Grinch Stole Christmas</span><span class="p-meta">Netflix · Christmas comedy</span></article>
-<article class="poster-card" data-search="Guarding Stars"><img src="posters/poster-guarding-stars.jpg" alt="Poster for Guarding Stars" loading="lazy"><span class="p-title">Guarding Stars</span><span class="p-meta">Netflix · Romance</span></article>
-<article class="poster-card" data-search="Nativity!"><img src="posters/poster-nativity.jpg" alt="Poster for Nativity!" loading="lazy"><span class="p-title">Nativity!</span><span class="p-meta">Netflix · Christmas comedy</span></article>
-<article class="poster-card" data-search="The Hunger Games: Sunrise on the Reaping"><img src="https://image.tmdb.org/t/p/w500/5ffVOGY3x3Sn3jovzvycJeizpks.jpg" alt="Poster for The Hunger Games: Sunrise on the Reaping" loading="lazy"><span class="p-title">The Hunger Games: Sunrise on the Reaping</span><span class="p-meta">In cinemas · Adventure</span></article>
-<article class="poster-card" data-search="Spider-Man: Brand New Day"><img src="https://image.tmdb.org/t/p/w500/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg" alt="Poster for Spider-Man: Brand New Day" loading="lazy"><span class="p-title">Spider-Man: Brand New Day</span><span class="p-meta">In cinemas · Superhero</span></article>
-</div>
-      <p class="row-note">See all films on the <a href="movies.html">Movies</a> page.</p>
-    </div>
-  </section>
+  
 
   <section class="light-sec">
     <div class="wrap">
@@ -1350,7 +1320,10 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 </div>
       <h3 class="row-sub">Upcoming movies</h3>
       <div class="poster-row">
-<article class="poster-card" data-search="Avengers: Doomsday"><img src="https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg" alt="Official poster for Avengers: Doomsday" loading="lazy"><span class="p-title">Avengers: Doomsday</span><span class="p-meta">In cinemas 18 December 2026 · Marvel Studios</span></article>
+<article class="poster-card" data-search="Avengers: Doomsday"><img src="https://upload.wikimedia.org/wikipedia/en/e/ee/Avengers_Doomsday_poster.jpg" alt="Poster for Avengers: Doomsday" loading="lazy"><span class="p-title">Avengers: Doomsday</span><span class="p-meta">In cinemas 18 December 2026 · Marvel Studios</span><span class="coming" data-release="2026-12-18">Coming in 8 days</span></article>
+<article class="poster-card" data-search="Dune: Part Three"><img src="https://upload.wikimedia.org/wikipedia/en/7/7b/Dune_Part_Three_poster.jpg" alt="Poster for Dune: Part Three" loading="lazy"><span class="p-title">Dune: Part Three</span><span class="p-meta">In cinemas 18 December 2026 · Warner Bros.</span><span class="coming" data-release="2026-12-18">Coming in 8 days</span></article>
+<article class="poster-card" data-search="Ice Age: Boiling Point"><img src="https://upload.wikimedia.org/wikipedia/en/7/7c/Ice_Age_Boiling_Point_film_poster.png" alt="Poster for Ice Age: Boiling Point" loading="lazy"><span class="p-title">Ice Age: Boiling Point</span><span class="p-meta">In cinemas 5 February 2027 · 20th Century Studios</span><span class="coming" data-release="2027-02-05">Coming in 57 days</span></article>
+<article class="poster-card" data-search="Spider-Man: Beyond the Spider-Verse"><img src="https://upload.wikimedia.org/wikipedia/en/0/0f/Spider-Man_Beyond_the_Spider-Verse_poster.jpg" alt="Poster for Spider-Man: Beyond the Spider-Verse" loading="lazy"><span class="p-title">Spider-Man: Beyond the Spider-Verse</span><span class="p-meta">In cinemas 18 June 2027 · Sony Pictures</span><span class="coming" data-release="2027-06-18">Coming in 190 days</span></article>
 </div>
       <h3 class="row-sub">TV series</h3>
 <div class="poster-row">
@@ -1382,15 +1355,15 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
         <h2>Live sports, all in one place</h2>
         <p>Every competition your subscription covers — fixtures, kick-off times and TV details live on the Sports page.</p>
       </div>
-      <div class="chip-row">
-        <a class="chip" href="sports.html#premier-league">Premier League</a>
-        <a class="chip" href="sports.html#champions-league">Champions League</a>
-        <a class="chip" href="sports.html#fa-cup">FA Cup</a>
-        <a class="chip" href="sports.html#six-nations">Six Nations</a>
-        <a class="chip" href="sports.html#super-rugby">Super Rugby Pacific</a>
-        <a class="chip" href="sports.html#darts">World Darts</a>
-        <a class="chip" href="sports.html#formula-1">Formula 1</a>
-        <a class="chip" href="sports.html#boxing">Boxing</a>
+      <div class="sport-grid">
+<a class="sport-card" href="sports.html#premier-league"><img src="sports/sport-premier-league.jpg" alt="Premier League" loading="lazy"><div class="s-body"><b>Premier League</b><span>England's top flight</span></div></a>
+<a class="sport-card" href="sports.html#champions-league"><img src="sports/sport-champions-league.jpg" alt="Champions League" loading="lazy"><div class="s-body"><b>Champions League</b><span>Europe's elite club nights</span></div></a>
+<a class="sport-card" href="sports.html#fa-cup"><img src="sports/sport-fa-cup.jpg" alt="FA Cup" loading="lazy"><div class="s-body"><b>FA Cup</b><span>The world’s oldest cup competition</span></div></a>
+<a class="sport-card" href="sports.html#six-nations"><img src="sports/sport-six-nations.jpg" alt="Six Nations" loading="lazy"><div class="s-body"><b>Six Nations</b><span>Six nations, one champion</span></div></a>
+<a class="sport-card" href="sports.html#super-rugby"><img src="sports/sport-super-rugby.jpg" alt="Super Rugby Pacific" loading="lazy"><div class="s-body"><b>Super Rugby Pacific</b><span>Southern-hemisphere club rugby</span></div></a>
+<a class="sport-card" href="sports.html#darts"><img src="sports/sport-darts.jpg" alt="World Darts" loading="lazy"><div class="s-body"><b>World Darts</b><span>The PDC World Championship</span></div></a>
+<a class="sport-card" href="sports.html#formula-1"><img src="sports/sport-formula-1.jpg" alt="Formula 1" loading="lazy"><div class="s-body"><b>Formula 1</b><span>Every Grand Prix weekend</span></div></a>
+<a class="sport-card" href="sports.html#boxing"><img src="sports/sport-boxing.jpg" alt="Boxing" loading="lazy"><div class="s-body"><b>Boxing</b><span>The big fight nights</span></div></a>
       </div>
       <p class="row-note">Full fixtures, kick-off times and TV details on the <a href="sports.html">Sports</a> page.</p>
     </div>
@@ -1886,6 +1859,13 @@ if(d<=0){el.innerHTML='<div class="cd"><b>—</b><span>Kick-off</span></div>';re
 var days=Math.floor(d/864e5),hrs=Math.floor(d%864e5/36e5),min=Math.floor(d%36e5/6e4),sec=Math.floor(d%6e4/1e3);
 el.innerHTML='<div class="cd"><b>'+days+'</b><span>Days</span></div><div class="cd"><b>'+hrs+'</b><span>Hours</span></div><div class="cd"><b>'+min+'</b><span>Mins</span></div><div class="cd"><b>'+sec+'</b><span>Secs</span></div>';});}
 tick();setInterval(tick,1000);})();
+</script>
+
+<script>
+// Release countdowns (elements carry data-release="YYYY-MM-DD")
+(function(){var els=document.querySelectorAll('[data-release]');if(!els.length)return;
+function fmt(n){if(n>1)return 'Coming in '+n+' days';if(n===1)return 'Coming tomorrow';if(n===0)return 'Coming today';return 'Out now';}
+els.forEach(function(el){var d=new Date(el.getAttribute('data-release')+'T00:00:00');var now=new Date();now.setHours(0,0,0,0);var n=Math.round((d-now)/864e5);el.textContent=fmt(n);});})();
 </script>
 
 <script>
