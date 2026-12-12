@@ -659,6 +659,11 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .article-body li{margin-bottom:9px}
 .article-body a{color:var(--blue-bright);font-weight:700;text-decoration:none}
 .article-body a:hover{text-decoration:underline}
+.blog-cat{margin:64px 0 26px}
+.blog-cat:first-child{margin-top:0}
+.blog-cat .upd{margin-bottom:10px}
+.blog-cat h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 10px}
+.blog-cat p{color:var(--muted-dark);font-size:16.5px;line-height:1.65;max-width:760px;margin:0}
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
 .blog-card{background:var(--black-2);border:1px solid var(--line-dark);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:12px}
 .blog-card h2{font-size:22px;line-height:1.25}
@@ -711,23 +716,28 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <p class="breadcrumb"><a href="/">Home</a> / Blog</p>
 <p class="upd">Blog</p>
 <h1>Guides, fixes and honest answers</h1>
-<p class="lede">Plain-English UK guides from the StreamersUK team: Firestick setup, buffering fixes, Sky Glass, player apps, costs, broadband speed and the questions customers ask us most.</p>
+<p class="lede">Twenty plain-English UK guides from the StreamersUK team: getting started, setup for every device, fixes that work, and honest answers on costs, legality and match-day watching.</p>
 <div class="hero-ctas"><a class="btn btn-wa" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%20have%20a%20question" target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Ask on WhatsApp</a> <a class="btn btn-blue" href="/pricing">See the plans</a></div>
 </div></section>
 
 <section style="padding-top:56px"><div class="wrap">
+<div class="blog-cat">
+<p class="upd">Category 1 of 4</p>
+<h2>Getting started</h2>
+<p>New to IPTV? Start here: what it is, which stick to buy, how to install it and the broadband speed you actually need.</p>
+</div>
 <div class="blog-grid">
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/what-is-iptv">What is IPTV? A simple guide for UK households</a></h2>
+          <p>New to IPTV? This plain-English guide explains television over broadband, the player app and login you need, suitable devices, typical costs, and the honest limits to check first.</p>
+          <a class="read-more" href="/what-is-iptv">Read the guide →</a>
+        </article>
         <article class="blog-card">
           <p class="card-meta">Blog · 12 December 2026</p>
           <h2><a href="/how-to-install-iptv-on-firestick">How to install IPTV on Firestick, step by step</a></h2>
           <p>The full walkthrough: check your Firestick model, allow unknown sources, install Downloader and a player app, sign in, and run the first checks before kick-off.</p>
           <a class="read-more" href="/how-to-install-iptv-on-firestick">Read the guide →</a>
-        </article>
-        <article class="blog-card">
-          <p class="card-meta">Blog · 12 December 2026</p>
-          <h2><a href="/how-to-stop-iptv-buffering-on-firestick">How to stop IPTV buffering on Firestick</a></h2>
-          <p>Why the spinning wheel appears, and the fixes in the order that solves them: restart, cache, Wi-Fi position, Ethernet, honest speed tests and the mobile-data diagnostic.</p>
-          <a class="read-more" href="/how-to-stop-iptv-buffering-on-firestick">Read the guide →</a>
         </article>
         <article class="blog-card">
           <p class="card-meta">Blog · 12 December 2026</p>
@@ -737,9 +747,102 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
         </article>
         <article class="blog-card">
           <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/what-internet-speed-do-i-need-for-iptv">What internet speed do you need for IPTV?</a></h2>
+          <p>Per-screen speed numbers, headline speed vs what the TV gets, multi-screen maths, proper testing at viewing time, and options if your line is on the low side.</p>
+          <a class="read-more" href="/what-internet-speed-do-i-need-for-iptv">Read the guide →</a>
+        </article>
+</div>
+<div class="blog-cat">
+<p class="upd">Category 2 of 4</p>
+<h2>Devices &amp; setup</h2>
+<p>Step-by-step setup for every screen in the house — Firestick, Sky Glass, Samsung and LG TVs, Android TV, iPhone and the two player apps.</p>
+</div>
+<div class="blog-grid">
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
           <h2><a href="/iptv-on-sky-glass">Can you get IPTV on Sky Glass? The honest answer</a></h2>
           <p>Why no IPTV app will ever install on Sky Glass itself, the HDMI stick setup that works, AirPlay as a fallback, and what it should cost you.</p>
           <a class="read-more" href="/iptv-on-sky-glass">Read the guide →</a>
+        </article>
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/iptv-on-samsung-and-lg-smart-tv">IPTV on smart TV: Samsung and LG setup explained</a></h2>
+          <p>Watching on a Samsung or LG television? Learn how Tizen and webOS player apps work, how to enter your login, the limits of older sets, and when a Firestick helps.</p>
+          <a class="read-more" href="/iptv-on-samsung-and-lg-smart-tv">Read the guide →</a>
+        </article>
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/iptv-on-android-tv">IPTV on Android TV: the simple setup guide</a></h2>
+          <p>Sony, TCL, Philips, Shield or Chromecast with Google TV? Install TiviMate or IPTV Smarters Pro from the Play Store, sign in with Xtream Codes, and avoid storage and connection pitfalls.</p>
+          <a class="read-more" href="/iptv-on-android-tv">Read the guide →</a>
+        </article>
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/iptv-on-iphone-and-ipad">IPTV on iPhone and iPad: apps, setup and data use</a></h2>
+          <p>Watching on an iPhone or iPad is simple with the right App Store player and your Xtream login. This guide covers setup, mobile data use, downloads for travel, AirPlay limits and device allowances.</p>
+          <a class="read-more" href="/iptv-on-iphone-and-ipad">Read the guide →</a>
+        </article>
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/how-to-set-up-tivimate">How to set up TiviMate on Firestick and Android TV</a></h2>
+          <p>A complete TiviMate walkthrough for Firestick and Android TV: installing the app, adding your Xtream Codes login, loading the TV guide, free versus Premium features, useful settings and backups.</p>
+          <a class="read-more" href="/how-to-set-up-tivimate">Read the guide →</a>
+        </article>
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/how-to-set-up-iptv-smarters-pro">How to set up IPTV Smarters Pro on any device</a></h2>
+          <p>Step-by-step IPTV Smarters Pro setup for Firestick, Android, iPhone, iPad and Smart TV: logging in with Xtream Codes, using the guide and favourites, downloads, and fixing common first-run problems.</p>
+          <a class="read-more" href="/how-to-set-up-iptv-smarters-pro">Read the guide →</a>
+        </article>
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/xtream-codes-vs-m3u">Xtream Codes vs M3U: which login should you use?</a></h2>
+          <p>Xtream Codes or an M3U link? We explain how each login looks, which players prefer which, how the TV guide and catch-up differ, and why keeping both private matters.</p>
+          <a class="read-more" href="/xtream-codes-vs-m3u">Read the guide →</a>
+        </article>
+</div>
+<div class="blog-cat">
+<p class="upd">Category 3 of 4</p>
+<h2>Fixes &amp; troubleshooting</h2>
+<p>Buffering, blank guides, missing channels and slow sticks — the fixes in the order that actually solves them.</p>
+</div>
+<div class="blog-grid">
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/how-to-stop-iptv-buffering-on-firestick">How to stop IPTV buffering on Firestick</a></h2>
+          <p>Why the spinning wheel appears, and the fixes in the order that solves them: restart, cache, Wi-Fi position, Ethernet, honest speed tests and the mobile-data diagnostic.</p>
+          <a class="read-more" href="/how-to-stop-iptv-buffering-on-firestick">Read the guide →</a>
+        </article>
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/how-to-clear-cache-on-firestick">How to clear cache on a Firestick without losing your logins</a></h2>
+          <p>Menus lagging and apps crawling? Clear your Firestick cache safely without wiping your logins, force stop stubborn apps, restart properly and free up storage in minutes.</p>
+          <a class="read-more" href="/how-to-clear-cache-on-firestick">Read the guide →</a>
+        </article>
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/iptv-tv-guide-not-loading">IPTV EPG not loading? How to fix a blank TV guide</a></h2>
+          <p>A blank TV guide does not mean broken channels. Refresh the EPG, check your clock and timezone, clear cache safely and fix wrong programme times step by step.</p>
+          <a class="read-more" href="/iptv-tv-guide-not-loading">Read the guide →</a>
+        </article>
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/iptv-channels-not-loading">IPTV channels not loading? Work through these fixes in order</a></h2>
+          <p>Empty channel list, black screen or “failed to load”? This step-by-step guide shows the checks to run in order, from Wi-Fi and restarts to login details, cache and device limits.</p>
+          <a class="read-more" href="/iptv-channels-not-loading">Read the guide →</a>
+        </article>
+</div>
+<div class="blog-cat">
+<p class="upd">Category 4 of 4</p>
+<h2>Costs, legality &amp; watching</h2>
+<p>What it should cost, where the law stands, which player to pick, match-day football and the VPN question answered honestly.</p>
+</div>
+<div class="blog-grid">
+        <article class="blog-card">
+          <p class="card-meta">Blog · 12 December 2026</p>
+          <h2><a href="/how-much-does-iptv-cost-in-the-uk">How much does IPTV cost in the UK?</a></h2>
+          <p>Market price ranges, what term length and device counts do to the price, the Sky and Virgin comparison, forgotten costs like the TV licence, and cheap-service traps.</p>
+          <a class="read-more" href="/how-much-does-iptv-cost-in-the-uk">Read the guide →</a>
         </article>
         <article class="blog-card">
           <p class="card-meta">Blog · 12 December 2026</p>
@@ -755,15 +858,15 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
         </article>
         <article class="blog-card">
           <p class="card-meta">Blog · 12 December 2026</p>
-          <h2><a href="/how-much-does-iptv-cost-in-the-uk">How much does IPTV cost in the UK?</a></h2>
-          <p>Market price ranges, what term length and device counts do to the price, the Sky and Virgin comparison, forgotten costs like the TV licence, and cheap-service traps.</p>
-          <a class="read-more" href="/how-much-does-iptv-cost-in-the-uk">Read the guide →</a>
+          <h2><a href="/watch-premier-league-on-firestick">How to watch Premier League on Firestick in the UK</a></h2>
+          <p>Who holds the UK Premier League rights, why Saturday 3pm games are blacked out, and how to get your Firestick, Wi-Fi and picture settings ready before kick-off.</p>
+          <a class="read-more" href="/watch-premier-league-on-firestick">Read the guide →</a>
         </article>
         <article class="blog-card">
           <p class="card-meta">Blog · 12 December 2026</p>
-          <h2><a href="/what-internet-speed-do-i-need-for-iptv">What internet speed do you need for IPTV?</a></h2>
-          <p>Per-screen speed numbers, headline speed vs what the TV gets, multi-screen maths, proper testing at viewing time, and options if your line is on the low side.</p>
-          <a class="read-more" href="/what-internet-speed-do-i-need-for-iptv">Read the guide →</a>
+          <h2><a href="/do-i-need-a-vpn-for-iptv">Do I need a VPN for IPTV? The honest UK answer</a></h2>
+          <p>A VPN is legal in the UK, but it does not make unlicensed content legal or remove the TV licence. Here is when one helps, when it hurts, and our honest verdict.</p>
+          <a class="read-more" href="/do-i-need-a-vpn-for-iptv">Read the guide →</a>
         </article>
 </div>
 <div class="cta-band rv" style="margin-top:56px">
