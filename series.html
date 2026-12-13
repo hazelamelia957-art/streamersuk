@@ -1616,6 +1616,11 @@ body.poster-modal-open{overflow:hidden}
 .poster-modal-eyebrow{display:inline-block;font-family:"Archivo",sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-bright,#2E8CFF);margin-bottom:8px}
 .poster-modal-title{font-size:clamp(24px,4vw,34px);line-height:1.12;margin:0 0 8px}
 .poster-modal-meta{color:var(--muted-dark,#B9C6DA);font-weight:600;margin:0 0 10px}
+.poster-modal-status{display:inline-block;font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-bright,#2E8CFF);border:1px solid var(--line-dark,#1E2E4A);border-radius:999px;padding:4px 11px;margin:0 0 6px}
+.poster-modal-date{color:var(--white,#fff);font-weight:700;margin:0 0 12px}
+.poster-modal-number{text-align:center;color:var(--muted-dark,#B9C6DA);font-size:14.5px;font-weight:600;margin:10px 0 0}
+.poster-modal-number a{color:var(--white,#fff);font-weight:800;text-decoration:none;white-space:nowrap}
+.poster-modal-number a:hover{text-decoration:underline}
 .poster-modal-line{color:var(--muted-dark,#B9C6DA);margin:0 0 20px}
 .poster-modal-actions{display:flex;flex-direction:column;gap:11px}
 .poster-modal-actions .btn{width:100%}
@@ -1641,12 +1646,15 @@ body.poster-modal-open{overflow:hidden}
       <span class="poster-modal-eyebrow">Watch on StreamersUK</span>
       <h2 class="poster-modal-title" id="posterModalTitle" data-poster-modal-title></h2>
       <p class="poster-modal-meta" data-poster-modal-meta></p>
+      <p class="poster-modal-status" data-poster-modal-status></p>
+      <p class="poster-modal-date" data-poster-modal-date></p>
       <p class="poster-modal-line">Get instant access to live TV, movies and complete series in HD and 4K — start with a free 24-hour trial, no card needed.</p>
       <div class="poster-modal-actions">
         <a class="btn btn-blue" href="/pricing">Buy Subscription</a>
         <a class="btn btn-wa" data-poster-modal-wa href="https://wa.me/12244529501" target="_blank" rel="noopener">Chat on WhatsApp</a>
       </div>
       <p class="poster-modal-trial">Free 24-hour trial · no card needed</p>
+      <p class="poster-modal-number">WhatsApp us: <a data-poster-modal-number href="https://wa.me/12244529501" target="_blank" rel="noopener">+1 (224) 452-9501</a></p>
     </div>
   </div>
 </div>
@@ -1661,6 +1669,9 @@ var titleEl=modal.querySelector('[data-poster-modal-title]');
 var metaEl=modal.querySelector('[data-poster-modal-meta]');
 var imgEl=modal.querySelector('[data-poster-modal-img]');
 var waEl=modal.querySelector('[data-poster-modal-wa]');
+var statusEl=modal.querySelector('[data-poster-modal-status]');
+var dateEl=modal.querySelector('[data-poster-modal-date]');
+var numberEl=modal.querySelector('[data-poster-modal-number]');
 var closeBtn=modal.querySelector('.poster-modal-close');
 var lastFocus=null;
 function cardFrom(node){
@@ -1695,7 +1706,27 @@ function open(card){
     imgEl.alt='';
     imgEl.hidden=true;
   }
-  waEl.href='https://wa.me/12244529501?text='+encodeURIComponent('Hi, I want to watch '+title+'. Please send me the subscription details and free trial.');
+  // Status + date come only from the card itself: Upcoming cards carry
+  // a .coming span with data-release="YYYY-MM-DD". No date on the card
+  // means no date is shown — never invent one.
+  var relNode=card.querySelector('.coming[data-release]');
+  var rel=relNode?relNode.getAttribute('data-release'):'';
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(rel||'');
+  if(m){
+    var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var relDate=new Date(+m[1],+m[2]-1,+m[3]);
+    var today=new Date();today.setHours(0,0,0,0);
+    statusEl.textContent=relDate>today?'Coming soon':'Out now';
+    dateEl.textContent=(+m[3])+' '+months[+m[2]-1]+' '+m[1];
+    dateEl.hidden=false;
+  }else{
+    statusEl.textContent='Available to watch';
+    dateEl.textContent='';
+    dateEl.hidden=true;
+  }
+  var waUrl='https://wa.me/12244529501?text='+encodeURIComponent('Hi, I want to watch '+title+'. Please send me the subscription details and free trial.');
+  waEl.href=waUrl;
+  if(numberEl)numberEl.href=waUrl;
   lastFocus=document.activeElement;
   modal.hidden=false;
   document.body.classList.add('poster-modal-open');
