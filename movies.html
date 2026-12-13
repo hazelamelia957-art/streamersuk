@@ -1782,28 +1782,57 @@ function close(){
   document.body.classList.remove('poster-modal-open');
   if(lastFocus&&lastFocus.focus)lastFocus.focus();
 }
-// Drag-vs-click: remember where the pointer went down on a card; if it
-// travelled more than 8px, the click that follows is a drag, not a tap.
+// Click vs drag: open on pointerup, not click. The marquee drag handler
+// calls row.setPointerCapture() on pointerdown, which retargets the
+// following mouseup/click to the ROW, so a click handler looking for the
+// card in e.target never finds it on gliding rows (chart rows have no
+// capture, which is why clicks worked there). Remember the card pressed
+// and open it on release if the pointer stayed within 8px in viewport
+// coordinates: glide pauses on hover/touch, and the pressed card is the
+// right title even if the row moved under the pointer. A drag travels
+// further (tracked at its furthest point, so out-and-back still counts)
+// and never opens. The trailing click is swallowed so it cannot reopen
+// the popup or hit anything behind it; clicks inside the popup itself
+// are never swallowed. The click handler remains as a fallback for
+// clicks with no pointer press (e.g. assistive tech).
 var down=null;
 var suppressClickUntil=0;
 document.addEventListener('pointerdown',function(e){
+  if(!modal.hidden)return;
+  if(down&&Date.now()-down.t<10000)return;
+  if(e.isPrimary===false)return;
+  if(e.button!==undefined&&e.button!==0)return;
   var card=cardFrom(e.target);
-  down=card?{x:e.clientX,y:e.clientY}:null;
+  if(card)down={card:card,x:e.clientX,y:e.clientY,id:e.pointerId,max:0,t:Date.now()};
+},true);
+document.addEventListener('pointermove',function(e){
+  if(!down||e.pointerId!==down.id)return;
+  var dx=e.clientX-down.x,dy=e.clientY-down.y;
+  var d=Math.sqrt(dx*dx+dy*dy);
+  if(d>down.max)down.max=d;
 },true);
 document.addEventListener('pointerup',function(e){
-  if(!down)return;
-  var dx=e.clientX-down.x,dy=e.clientY-down.y;
-  if(Math.sqrt(dx*dx+dy*dy)>8)suppressClickUntil=Date.now()+500;
-  down=null;
+  if(!down||e.pointerId!==down.id)return;
+  var press=down;down=null;
+  var dx=e.clientX-press.x,dy=e.clientY-press.y;
+  var dist=Math.max(press.max,Math.sqrt(dx*dx+dy*dy));
+  suppressClickUntil=Date.now()+400;
+  if(dist<=8&&modal.hidden)open(press.card);
 },true);
-document.addEventListener('pointercancel',function(){down=null;},true);
+document.addEventListener('pointercancel',function(e){
+  if(down&&e.pointerId===down.id)down=null;
+},true);
+document.addEventListener('contextmenu',function(){down=null;},true);
 document.addEventListener('click',function(e){
+  if(e.target&&e.target.closest&&e.target.closest('[data-poster-modal]'))return;
   var card=cardFrom(e.target);
-  if(!card)return;
-  if(Date.now()<suppressClickUntil)return;
+  if(Date.now()<suppressClickUntil&&(card||(e.target.closest&&e.target.closest('.poster-row')))){
+    e.preventDefault();e.stopPropagation();return;
+  }
+  if(!card||!modal.hidden)return;
   e.preventDefault();
   open(card);
-});
+},true);
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){close();return;}
   if((e.key==='Enter'||e.key===' ')&&modal.hidden){
