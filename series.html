@@ -1454,7 +1454,7 @@ if(!step)return;
 var dir=1,paused=false;
 function maxScroll(){return Math.max(0,row.scrollWidth-row.clientWidth);}
 function tick(){
-if(paused)return;
+if(paused||document.body.classList.contains('poster-modal-open'))return;
 var m=maxScroll();
 if(m<=0)return;
 var next=row.scrollLeft+dir*step;
@@ -1553,10 +1553,11 @@ function frame(now){
 var dt=Math.min(0.05,(now-last)/1000);last=now;
 marquees.forEach(function(st){
 var row=st.row;
+if(document.body.classList.contains('poster-modal-open')){st.vel=0;return;}
 if(st.drag)return;
 var hold=row._glideHoldUntil||0;
 if(now<hold){st.vel=0;return;}
-var paused=!st.visible||st.hover||st.focus||st.touch;
+var paused=!st.visible||st.hover||st.focus||st.touch||document.body.classList.contains('poster-modal-open');
 var adv=0;
 if(Math.abs(st.vel)>2){adv+=st.vel*dt;st.vel*=0.92;if(Math.abs(st.vel)<2)st.vel=0;}
 else{st.vel=0;}
@@ -1596,6 +1597,147 @@ panel.querySelectorAll('.help-q').forEach(function(x){x.classList.remove('active
 q.classList.add('active');
 ans.innerHTML='<p>'+ANSWERS[Number(q.getAttribute('data-q'))]+'</p>';
 });
+});
+})();
+</script>
+
+<!-- Poster click popup: Buy Subscription / WhatsApp -->
+<style>
+.poster-row .poster-card{cursor:pointer}
+body.poster-modal-open{overflow:hidden}
+.poster-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px}
+.poster-modal[hidden]{display:none}
+.poster-modal-backdrop{position:absolute;inset:0;background:rgba(3,7,17,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.poster-modal-card{position:relative;width:min(92vw,580px);max-height:calc(100vh - 36px);overflow:auto;display:grid;grid-template-columns:168px 1fr;gap:22px;background:var(--black-3,#101B30);border:1px solid var(--line-dark,#1E2E4A);border-radius:22px;padding:22px;box-shadow:0 28px 80px rgba(0,0,0,.55);color:var(--white,#fff);animation:posterModalIn .18s ease-out}
+@keyframes posterModalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.poster-modal-card{animation:none}}
+.poster-modal-img{width:168px;aspect-ratio:2/3;object-fit:cover;border-radius:14px;background:var(--black-2,#0A1220)}
+.poster-modal-body{min-width:0;padding-right:28px}
+.poster-modal-eyebrow{display:inline-block;font-family:"Archivo",sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-bright,#2E8CFF);margin-bottom:8px}
+.poster-modal-title{font-size:clamp(24px,4vw,34px);line-height:1.12;margin:0 0 8px}
+.poster-modal-meta{color:var(--muted-dark,#B9C6DA);font-weight:600;margin:0 0 10px}
+.poster-modal-line{color:var(--muted-dark,#B9C6DA);margin:0 0 20px}
+.poster-modal-actions{display:flex;flex-direction:column;gap:11px}
+.poster-modal-actions .btn{width:100%}
+.poster-modal-trial{text-align:center;color:var(--muted-dark,#B9C6DA);font-size:14px;font-weight:700;margin:14px 0 0}
+.poster-modal-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line-dark,#1E2E4A);background:rgba(5,10,20,.72);color:var(--white,#fff);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.poster-modal-close:hover{border-color:var(--blue-bright,#2E8CFF)}
+.poster-modal-close:focus-visible,.poster-row .poster-card:focus-visible{outline:3px solid var(--blue-bright,#2E8CFF);outline-offset:3px}
+@media (max-width:560px){
+  .poster-modal{padding:12px;align-items:flex-end}
+  .poster-modal-card{grid-template-columns:104px 1fr;gap:16px;padding:16px;border-radius:20px;max-height:calc(100vh - 24px)}
+  .poster-modal-img{width:104px;border-radius:11px}
+  .poster-modal-body{padding-right:24px}
+  .poster-modal-title{font-size:24px}
+  .poster-modal-line{font-size:15px;margin-bottom:16px}
+}
+</style>
+<div class="poster-modal" data-poster-modal hidden>
+  <div class="poster-modal-backdrop" data-poster-close></div>
+  <div class="poster-modal-card" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+    <button class="poster-modal-close" type="button" data-poster-close aria-label="Close">&times;</button>
+    <img class="poster-modal-img" data-poster-modal-img alt="">
+    <div class="poster-modal-body">
+      <span class="poster-modal-eyebrow">Watch on StreamersUK</span>
+      <h2 class="poster-modal-title" id="posterModalTitle" data-poster-modal-title></h2>
+      <p class="poster-modal-meta" data-poster-modal-meta></p>
+      <p class="poster-modal-line">Get instant access to live TV, movies and complete series in HD and 4K — start with a free 24-hour trial, no card needed.</p>
+      <div class="poster-modal-actions">
+        <a class="btn btn-blue" href="/pricing">Buy Subscription</a>
+        <a class="btn btn-wa" data-poster-modal-wa href="https://wa.me/12244529501" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+      <p class="poster-modal-trial">Free 24-hour trial · no card needed</p>
+    </div>
+  </div>
+</div>
+<script>
+// Poster popup: a genuine click/tap on a poster card opens Buy/WhatsApp
+// options. Dragging a row (pointer moves >8px) never opens it, and the
+// marquee glide pauses while the popup is open (see marquee script).
+(function(){
+var modal=document.querySelector('[data-poster-modal]');
+if(!modal)return;
+var titleEl=modal.querySelector('[data-poster-modal-title]');
+var metaEl=modal.querySelector('[data-poster-modal-meta]');
+var imgEl=modal.querySelector('[data-poster-modal-img]');
+var waEl=modal.querySelector('[data-poster-modal-wa]');
+var closeBtn=modal.querySelector('.poster-modal-close');
+var lastFocus=null;
+function cardFrom(node){
+  if(!node||!node.closest)return null;
+  var card=node.closest('.poster-row .poster-card');
+  if(!card||card.classList.contains('hero-poster'))return null;
+  return card;
+}
+// Make real (non-clone) poster cards keyboard reachable.
+document.querySelectorAll('.poster-row .poster-card').forEach(function(card){
+  if(card.classList.contains('hero-poster'))return;
+  if(card.getAttribute('aria-hidden')==='true')return;
+  var t=card.querySelector('.p-title');
+  card.setAttribute('tabindex','0');
+  card.setAttribute('role','button');
+  card.setAttribute('aria-label','Watch '+(t?t.textContent.trim():'this title')+' — subscription options');
+});
+function open(card){
+  var titleNode=card.querySelector('.p-title');
+  var metaNode=card.querySelector('.p-meta');
+  var imgNode=card.querySelector('img');
+  var title=(titleNode?titleNode.textContent.trim():'')||card.getAttribute('data-search')||'this title';
+  titleEl.textContent=title;
+  metaEl.textContent=metaNode?metaNode.textContent.trim():'';
+  metaEl.hidden=!metaEl.textContent;
+  if(imgNode&&(imgNode.currentSrc||imgNode.src)){
+    imgEl.src=imgNode.currentSrc||imgNode.src;
+    imgEl.alt=imgNode.alt||('Poster for '+title);
+    imgEl.hidden=false;
+  }else{
+    imgEl.removeAttribute('src');
+    imgEl.alt='';
+    imgEl.hidden=true;
+  }
+  waEl.href='https://wa.me/12244529501?text='+encodeURIComponent('Hi, I want to watch '+title+'. Please send me the subscription details and free trial.');
+  lastFocus=document.activeElement;
+  modal.hidden=false;
+  document.body.classList.add('poster-modal-open');
+  if(closeBtn)closeBtn.focus();
+}
+function close(){
+  if(modal.hidden)return;
+  modal.hidden=true;
+  document.body.classList.remove('poster-modal-open');
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+// Drag-vs-click: remember where the pointer went down on a card; if it
+// travelled more than 8px, the click that follows is a drag, not a tap.
+var down=null;
+var suppressClickUntil=0;
+document.addEventListener('pointerdown',function(e){
+  var card=cardFrom(e.target);
+  down=card?{x:e.clientX,y:e.clientY}:null;
+},true);
+document.addEventListener('pointerup',function(e){
+  if(!down)return;
+  var dx=e.clientX-down.x,dy=e.clientY-down.y;
+  if(Math.sqrt(dx*dx+dy*dy)>8)suppressClickUntil=Date.now()+500;
+  down=null;
+},true);
+document.addEventListener('pointercancel',function(){down=null;},true);
+document.addEventListener('click',function(e){
+  var card=cardFrom(e.target);
+  if(!card)return;
+  if(Date.now()<suppressClickUntil)return;
+  e.preventDefault();
+  open(card);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){close();return;}
+  if((e.key==='Enter'||e.key===' ')&&modal.hidden){
+    var card=cardFrom(e.target);
+    if(card){e.preventDefault();open(card);}
+  }
+});
+modal.querySelectorAll('[data-poster-close]').forEach(function(el){
+  el.addEventListener('click',close);
 });
 })();
 </script>
