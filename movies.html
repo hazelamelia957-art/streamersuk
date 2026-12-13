@@ -932,7 +932,10 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 @media (max-width:900px){.split-hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}}
 /* --- poster carousels --- */
 .poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-.poster-row.marquee{scrollbar-width:none}
+.poster-row{overscroll-behavior-x:contain}
+.poster-row.marquee{display:block;overflow:hidden;padding-left:0;padding-right:0;scroll-snap-type:none;scrollbar-width:none;touch-action:pan-y}
+.marquee-track{display:flex;width:max-content;will-change:transform}
+.marquee-track>.poster-card{flex:0 0 200px}
 .poster-row.marquee::-webkit-scrollbar{display:none;height:0}
 .poster-row::-webkit-scrollbar{height:8px}
 .poster-row::-webkit-scrollbar-thumb{background:var(--line-dark);border-radius:8px}
@@ -1414,13 +1417,12 @@ row.parentNode.insertBefore(shell,row);shell.appendChild(row);
 var b=document.createElement('button');b.type='button';b.className='row-arrow '+cfg[0];
 b.setAttribute('aria-label',cfg[0]==='prev'?'Scroll row left':'Scroll row right');b.textContent=cfg[1];
 b.addEventListener('click',function(){
-row._glideHoldUntil=performance.now()+700;
 var cs=row.querySelectorAll('.poster-card');
 var isChart=cs.length>0&&row.querySelectorAll('.poster-card.top10').length===cs.length;
-var amt;
-if(isChart){amt=Math.round(row.clientWidth*0.8);}
-else{var c0=row.querySelector('.poster-card');var g=parseFloat(getComputedStyle(row).columnGap)||6;amt=Math.round((c0?c0.offsetWidth:200)+g);}
-row.scrollBy({left:cfg[2]*amt,behavior:'smooth'});
+if(isChart){row.scrollBy({left:cfg[2]*Math.round(row.clientWidth*0.8),behavior:'smooth'});return;}
+if(row._marqueeNudge){row._marqueeNudge(cfg[2]*(row._marqueeStep||206));return;}
+var c0=row.querySelector('.poster-card');var g=parseFloat(getComputedStyle(row).columnGap)||6;
+row.scrollBy({left:cfg[2]*Math.round((c0?c0.offsetWidth:200)+g),behavior:'smooth'});
 });
 shell.appendChild(b);});});
 // Marquee poster rows: continuous one-direction glide, seamless loop.
@@ -1428,6 +1430,10 @@ shell.appendChild(b);});});
 // row glides like a marquee — constant gentle speed, alternating direction
 // down the page. Pauses on hover, focus, touch, or when off-screen.
 // Row arrows nudge one poster (see arrow script); drag scrolls by hand.
+// Motion is transform-based with a fractional position: animating scrollLeft
+// quantizes to whole pixels (0.5px/frame at 30px/s judders 0,1,0,1) and
+// forces layout work every frame, so the track is moved with translate3d
+// on the compositor instead. No layout reads inside the frame loop.
 (function(){
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var marquees=[];
@@ -1455,13 +1461,21 @@ row.addEventListener('focusout',function(){paused=false;});
 row.addEventListener('touchstart',function(){paused=true;},{passive:true});
 row.addEventListener('touchend',function(){paused=false;},{passive:true});
 }
+function render(st){
+var p=st.period;
+var rp=((st.pos%p)+p)%p;
+st.track.style.transform='translate3d('+(-rp)+'px,0,0)';
+}
 document.querySelectorAll('.poster-row').forEach(function(row){
 var cards=row.querySelectorAll('.poster-card');
 if(!cards.length)return;
 var ranked=row.querySelectorAll('.poster-card.top10').length;
 if(ranked===cards.length){startChartRow(row);return;}
-if(row.scrollWidth<=row.clientWidth+4)return; // too short to scroll: leave static
-// Clone the track once for a seamless loop (clones are aria-hidden, unfocusable, id-free).
+var gap=parseFloat(getComputedStyle(row).columnGap)||0;
+var cardW=cards[0].offsetWidth;
+var period=cards.length*(cardW+gap);
+if(!period||period<=row.clientWidth)return; // too short to loop: leave static
+// Clone the cards once for a seamless loop (clones are aria-hidden, unfocusable, id-free).
 var frag=document.createDocumentFragment();
 cards.forEach(function(c){
 var cl=c.cloneNode(true);
@@ -1472,18 +1486,25 @@ cl.querySelectorAll('a,button,[tabindex]').forEach(function(n){n.setAttribute('t
 frag.appendChild(cl);
 });
 row.appendChild(frag);
-var gap=parseFloat(getComputedStyle(row).columnGap)||0;
-var period=cards.length*(cards[0].offsetWidth+gap);
-if(!period||period<=0)return;
+// Wrap originals + clones in a track moved by transform; the row itself
+// becomes a plain clipped viewport (no native scrolling to fight).
+var track=document.createElement('div');
+track.className='marquee-track';
+track.style.gap=gap+'px';
+while(row.firstChild)track.appendChild(row.firstChild);
+row.appendChild(track);
 row.classList.add('marquee');
-row.style.scrollSnapType='none';
-row.style.scrollbarWidth='none';
-row.style.touchAction='pan-y';
 var n=marquees.length;
 var dir=(n%2===0)?-1:1; // alternate down the page: right, left, right...
-var speed=(dir<0)?30:45; // px/s: gliding right 30, gliding left 45
-var st={row:row,dir:dir,speed:speed,period:period,hover:false,focus:false,touch:false,drag:false,visible:true,vel:0};
+var st={row:row,track:track,dir:dir,speed:26,period:period,pos:-16,
+hover:false,focus:false,touch:false,drag:false,visible:true,vel:0,tween:null};
 marquees.push(st);
+row._marqueeStep=cardW+gap;
+row._marqueeNudge=function(delta){
+st.vel=0;
+st.tween={from:st.pos,to:st.pos+delta,start:performance.now(),dur:480};
+};
+render(st);
 var shell=row.closest('.row-shell')||row;
 shell.addEventListener('mouseenter',function(){st.hover=true;});
 shell.addEventListener('mouseleave',function(){st.hover=false;});
@@ -1492,11 +1513,11 @@ row.addEventListener('focusout',function(){st.focus=false;});
 row.addEventListener('touchstart',function(){st.touch=true;},{passive:true});
 row.addEventListener('touchend',function(){st.touch=false;},{passive:true});
 // Drag-to-scroll (pointer events; a real drag suppresses the click that follows).
-var startX=0,startL=0,moved=0,lastX=0,lastT=0,suppressUntil=0;
+var startX=0,startPos=0,moved=0,lastX=0,lastT=0,suppressUntil=0;
 row.addEventListener('pointerdown',function(e){
 if(e.pointerType==='mouse'&&e.button!==0)return;
-st.drag=true;st.vel=0;moved=0;suppressUntil=0;
-startX=e.clientX;lastX=e.clientX;lastT=performance.now();startL=row.scrollLeft;
+st.drag=true;st.vel=0;st.tween=null;moved=0;suppressUntil=0;
+startX=e.clientX;lastX=e.clientX;lastT=performance.now();startPos=st.pos;
 try{row.setPointerCapture(e.pointerId);}catch(err){}
 });
 row.addEventListener('pointermove',function(e){
@@ -1504,12 +1525,13 @@ if(!st.drag)return;
 var now=performance.now();
 var dt=Math.max(1,now-lastT);
 var dx=e.clientX-lastX;
-st.vel=-dx/dt*1000; // scroll velocity, px/s
+st.vel=-dx/dt*1000; // track velocity, px/s
 if(st.vel>1200)st.vel=1200;
 if(st.vel<-1200)st.vel=-1200;
 lastX=e.clientX;lastT=now;
 var d=Math.abs(e.clientX-startX);if(d>moved)moved=d;
-row.scrollLeft=startL-(e.clientX-startX);
+st.pos=startPos-(e.clientX-startX);
+render(st);
 });
 function endDrag(){
 if(!st.drag)return;
@@ -1532,26 +1554,49 @@ for(var i=0;i<marquees.length;i++){if(marquees[i].row===en.target){marquees[i].v
 },{rootMargin:'80px'});
 marquees.forEach(function(st){io.observe(st.row);});
 }
-// One shared rAF loop drives every marquee row.
+// Card width is fixed by CSS, but recompute the loop period on resize
+// (debounced) so the wrap stays exact if layout ever changes. This is the
+// only place layout is read after setup — never inside the frame loop.
+var resizeT=0;
+window.addEventListener('resize',function(){
+clearTimeout(resizeT);
+resizeT=setTimeout(function(){
+marquees.forEach(function(st){
+var c=st.track.querySelector('.poster-card');
+if(!c)return;
+var gap=parseFloat(st.track.style.gap)||0;
+var count=st.track.querySelectorAll('.poster-card').length/2;
+var period=count*(c.offsetWidth+gap);
+if(period>0&&period!==st.period){st.period=period;st.row._marqueeStep=c.offsetWidth+gap;render(st);}
+});
+},150);
+});
+// One shared rAF loop drives every marquee row. Delta-time motion keeps the
+// speed identical at 60Hz, 120Hz and everything between.
 var last=performance.now();
 function frame(now){
 var dt=Math.min(0.05,(now-last)/1000);last=now;
+var modalOpen=document.body.classList.contains('poster-modal-open');
 marquees.forEach(function(st){
-var row=st.row;
-if(document.body.classList.contains('poster-modal-open')){st.vel=0;return;}
 if(st.drag)return;
-var hold=row._glideHoldUntil||0;
-if(now<hold){st.vel=0;return;}
-var paused=!st.visible||st.hover||st.focus||st.touch||document.body.classList.contains('poster-modal-open');
+if(modalOpen){st.vel=0;return;}
+if(st.tween){
+var t=(now-st.tween.start)/st.tween.dur;
+if(t>=1){st.pos=st.tween.to;st.tween=null;}
+else{var e=1-Math.pow(1-t,3);st.pos=st.tween.from+(st.tween.to-st.tween.from)*e;}
+render(st);
+return;
+}
+var paused=!st.visible||st.hover||st.focus||st.touch;
 var adv=0;
-if(Math.abs(st.vel)>2){adv+=st.vel*dt;st.vel*=0.92;if(Math.abs(st.vel)<2)st.vel=0;}
+if(Math.abs(st.vel)>2){adv+=st.vel*dt;st.vel*=Math.pow(0.92,dt*60);if(Math.abs(st.vel)<2)st.vel=0;}
 else{st.vel=0;}
 if(!paused)adv+=st.dir*st.speed*dt;
 if(!adv)return;
-var nl=row.scrollLeft+adv;
+st.pos+=adv;
 var p=st.period;
-nl=((nl%p)+p)%p;
-row.scrollLeft=nl;
+st.pos=((st.pos%p)+p)%p;
+render(st);
 });
 requestAnimationFrame(frame);
 }
