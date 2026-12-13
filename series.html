@@ -6,21 +6,21 @@
 <meta name="google-site-verification" content="i9YKM5JJR3dhrankiqmpFuJ21sacz72Tg6rRlGaowZc" />
 
 <!-- ===== Primary SEO ===== -->
-<title>TV Series | StreamersUK — Series in HD &amp; 4K</title>
+<title>TV Series UK | StreamersUK – 150,000+ Series in HD &amp; 4K</title>
 <meta name="description" content="TV series on StreamersUK: the Netflix UK Top 10 series, plus the shows leading on Disney+ and Prime Video — in HD and 4K, on one subscription.">
 <meta name="keywords" content="best Fire Stick Subscription UK, Fire Stick Subscription UK, Fire Stick subscription UK, Fire Stick subscription, best Fire Stick subscription UK, Fire Stick Subscription UK 4K, buy Fire Stick Subscription UK, cheap Fire Stick Subscription UK, Fire Stick subscription Sky Glass, Sky Sports Fire Stick subscription, Premier League Fire Stick subscription, Fire Stick subscription channels UK, Fire Stick subscription service UK, Fire Stick subscription with EPG, anti-freeze Fire Stick subscription, Fire Stick subscription no contract UK">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="StreamersUK">
 <meta name="geo.region" content="GB">
-<link rel="canonical" href="https://streamhubuk-vercel-deploy.vercel.app/series.html">
+<link rel="canonical" href="https://streamhubuk-vercel-deploy.vercel.app/series">
 <meta name="theme-color" content="#050A14">
 
 <!-- ===== Open Graph ===== -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StreamersUK">
 <meta property="og:locale" content="en_GB">
-<meta property="og:url" content="https://streamhubuk-vercel-deploy.vercel.app/series.html">
-<meta property="og:title" content="TV Series | StreamersUK — Series in HD &amp; 4K">
+<meta property="og:url" content="https://streamhubuk-vercel-deploy.vercel.app/series">
+<meta property="og:title" content="TV Series UK | StreamersUK – 150,000+ Series in HD &amp; 4K">
 <meta property="og:description" content="TV series on StreamersUK: the Netflix UK Top 10 series, plus the shows leading on Disney+ and Prime Video — in HD and 4K, on one subscription.">
 <meta property="og:image" content="https://streamhubuk-vercel-deploy.vercel.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 
 <!-- ===== Twitter Card ===== -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="TV Series | StreamersUK — Series in HD &amp; 4K">
+<meta name="twitter:title" content="TV Series UK | StreamersUK – 150,000+ Series in HD &amp; 4K">
 <meta name="twitter:description" content="TV series on StreamersUK: the Netflix UK Top 10 series, plus the shows leading on Disney+ and Prime Video — in HD and 4K, on one subscription.">
 <meta name="twitter:image" content="https://streamhubuk-vercel-deploy.vercel.app/og-image.jpg">
 <meta name="twitter:image:alt" content="StreamersUK – best Fire Stick Subscription UK subscription with 28,000+ channels in 4K">
@@ -75,7 +75,7 @@ h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.05;letter-spacing:-.02em
 h2{font-size:clamp(30px,4.2vw,44px);font-weight:800}
 h3{font-size:20px;font-weight:700}
 section{padding:44px 0}
-section[id]{scroll-margin-top:82px}
+section[id]{scroll-margin-top:90px}
 .sec-head{max-width:740px;margin-bottom:44px}
 .sec-head p{margin-top:14px;font-size:18px}
 .label{display:inline-flex;align-items:center;gap:8px;font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px;margin-bottom:18px}
@@ -580,7 +580,7 @@ h1,h2,h3{font-family:"Archivo",sans-serif;line-height:1.05;letter-spacing:-.02em
 h2{font-size:clamp(30px,4.2vw,44px);font-weight:800}
 h3{font-size:20px;font-weight:700}
 section{padding:44px 0}
-section[id]{scroll-margin-top:82px}
+section[id]{scroll-margin-top:90px}
 .sec-head{max-width:740px;margin-bottom:44px}
 .sec-head p{margin-top:14px;font-size:18px}
 .label{display:inline-flex;align-items:center;gap:8px;font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px;margin-bottom:18px}
@@ -932,7 +932,9 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .live-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--blue-bright);flex:none;box-shadow:0 0 0 4px rgba(46,140,255,.25)}
 @media (max-width:900px){.split-hero{grid-template-columns:1fr;gap:36px;padding:56px 0 48px}}
 /* --- poster carousels --- */
-.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.poster-row{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:6px;overflow-x:auto;padding:24px 16px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.poster-row.marquee{scrollbar-width:none}
+.poster-row.marquee::-webkit-scrollbar{display:none;height:0}
 .row-shell{position:relative}
 .row-arrow{position:absolute;top:38%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-dark);background:rgba(5,10,20,.85);color:var(--white);font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
 .row-arrow:hover{background:var(--blue);border-color:var(--blue)}
@@ -943,8 +945,8 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 .poster-card{position:relative;scroll-snap-align:start}
 .poster-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:12px;border:1px solid var(--line-dark);display:block;transition:transform .25s,box-shadow .25s}
 .poster-card:hover img{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 32px rgba(0,0,0,.55)}
-.poster-card .p-title{display:block;margin-top:10px;font-weight:700;font-size:15px;line-height:1.3;color:var(--white)}
-.poster-card .p-meta{display:block;margin-top:3px;font-size:13px;color:var(--muted-dark)}
+.poster-card .p-title{display:block;margin-top:10px;font-weight:700;font-size:15px;line-height:1.3;color:var(--white);min-height:39px}
+.poster-card .p-meta{display:block;margin-top:3px;font-size:13px;color:var(--muted-dark);min-height:42px}
 .rank-badge{position:absolute;top:10px;left:10px;z-index:2;background:rgba(5,10,20,.88);border:1px solid var(--line-dark);color:var(--white);font-family:"Archivo",sans-serif;font-weight:900;font-size:13px;padding:4px 9px;border-radius:999px}
 .top10-num{position:absolute;left:-10px;top:-24px;z-index:0;font-family:"Archivo",sans-serif;font-weight:900;font-size:116px;line-height:.8;color:rgba(46,140,255,.20);pointer-events:none}
 .poster-card.top10 img{position:relative;z-index:1}
@@ -1078,28 +1080,29 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <body>
 <header class="site">
   <div class="wrap nav">
-    <a class="brand" href="index.html" aria-label="StreamersUK Fire Stick Subscription UK">
+    <a class="brand" href="/" aria-label="StreamersUK Fire Stick Subscription UK">
       <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span>
       <span class="brand-name">Streamers<em>UK</em><small>Fire Stick Subscription UK</small></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="setup.html">Setup</a>
+      <a href="/">Home</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/setup">Setup</a>
       <div class="nav-drop">
-        <a href="iptv-uk.html" class="nav-drop-btn" aria-haspopup="true">Countries</a>
+        <a href="/iptv-uk" class="nav-drop-btn" aria-haspopup="true">Countries</a>
         <div class="nav-drop-menu">
-          <a href="iptv-uk.html">United Kingdom</a>
-          <a href="iptv-ireland.html">Ireland</a>
-          <a href="iptv-new-zealand.html">New Zealand</a>
+          <a href="/iptv-uk">United Kingdom</a>
+          <a href="/iptv-ireland">Ireland</a>
+          <a href="/iptv-new-zealand">New Zealand</a>
         </div>
       </div>
-      <a href="movies.html">Movies</a>
-      <a href="series.html">TV Series</a>
-      <a href="trending.html">Trending</a>
-      <a href="sports.html">Sports</a>
-      <a href="reviews.html">Reviews</a>
-      <a href="faq.html">FAQ</a>
+      <a href="/movies">Movies</a>
+      <a href="/series">TV Series</a>
+      <a href="/trending">Trending</a>
+      <a href="/sports">Sports</a>
+      <a href="/reviews">Reviews</a>
+      <a href="/faq">FAQ</a>
+      <a href="/blog">Blog</a>
     </nav>
     <a class="btn btn-wa btn-sm" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%27d%20like%20to%20order%20a%20Fire%20Stick%20subscription" target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>Order on WhatsApp</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
@@ -1113,12 +1116,12 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
   <div class="wrap">
     <p class="upd">TV Series · Updated 10 December 2026</p>
     <h1>TV series in HD &amp; 4K</h1>
-    <p class="lede">The series everyone is watching — the Netflix UK Top 10, plus the shows leading on Disney+ and Prime Video. All in HD and 4K, on one subscription.</p>
+    <p class="lede">The series everyone is watching — the Netflix UK Top 10, plus the shows leading on Disney+ and Prime Video. All in HD and 4K, on one subscription — watch on Fire TV, Firestick, Smart TV or phone.</p>
     <div class="hero-ctas">
-<a class="btn btn-blue" href="pricing.html">See Plans &amp; Pricing</a>
-<a class="btn btn-outline-w" href="trending.html">Trending This Week</a>
+<a class="btn btn-blue" href="/pricing">See Plans &amp; Pricing</a>
+<a class="btn btn-outline-w" href="/trending">Trending This Week</a>
     </div>
-    <div class="page-hero-img"><img src="og-image.jpg" alt="StreamersUK — watch in 4K at home"></div>
+    
   </div>
 </div>
 
@@ -1157,11 +1160,11 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
         <p>The shows leading on the other platforms — Rivals is No. 1 on Disney+ UK, and Blade Runner 2099 was No. 1 on Prime Video on 7–8 December 2026.</p>
       </div>
 <div class="poster-row">
-<article class="poster-card" data-search="Blade Runner 2099"><img src="posters/poster-blade-runner-2099.jpg" alt="Poster for Blade Runner 2099" loading="lazy"><span class="p-title">Blade Runner 2099</span><span class="p-meta">Prime Video · No. 1 show on 7–8 Dec 2026</span></article>
+<article class="poster-card" data-search="Blade Runner 2099"><img src="posters/poster-blade-runner-2099.jpg" alt="Poster for Blade Runner 2099" loading="lazy"><span class="p-title">Blade Runner 2099</span><span class="p-meta">Prime Video · No. 1 on Prime Video · 7–8 Dec 2026</span></article>
 <article class="poster-card" data-search="Percy Jackson and the Olympians"><img src="posters/poster-percy-jackson-and-the-olympians.jpg" alt="Poster for Percy Jackson and the Olympians" loading="lazy"><span class="p-title">Percy Jackson and the Olympians</span><span class="p-meta">Disney+ · No. 2 show</span></article>
 <article class="poster-card" data-search="The Kardashians"><img src="posters/poster-the-kardashians.jpg" alt="Poster for The Kardashians" loading="lazy"><span class="p-title">The Kardashians</span><span class="p-meta">Disney+ · No. 3 show</span></article>
 <article class="poster-card" data-search="Scrubs"><img src="posters/poster-scrubs.jpg" alt="Poster for Scrubs" loading="lazy"><span class="p-title">Scrubs</span><span class="p-meta">2026 revival · Disney+ · No. 4 show</span></article>
-<article class="poster-card" data-search="Rivals"><img src="posters/poster-rivals.jpg" alt="Poster for Rivals" loading="lazy"><span class="p-title">Rivals</span><span class="p-meta">Disney+ · No. 1 show</span></article>
+<article class="poster-card" data-search="Rivals"><img src="posters/poster-rivals.jpg" alt="Poster for Rivals" loading="lazy"><span class="p-title">Rivals</span><span class="p-meta">Disney+ · No. 1 on Disney+</span></article>
 <article class="poster-card" data-search="The Bear"><img src="https://image.tmdb.org/t/p/w500/eKfVzzEazSIjJMrw9ADa2x8ksLz.jpg" alt="Poster for The Bear" loading="lazy"><span class="p-title">The Bear</span><span class="p-meta">Disney+ · Season 5</span></article>
 <article class="poster-card" data-search="The Mandalorian"><img src="https://image.tmdb.org/t/p/w500/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg" alt="Poster for The Mandalorian" loading="lazy"><span class="p-title">The Mandalorian</span><span class="p-meta">Disney+ · Season 3</span></article>
 <article class="poster-card" data-search="Loki"><img src="https://image.tmdb.org/t/p/w500/kEl2t3OhXc3Zb9FBh1AuYzRTgZp.jpg" alt="Poster for Loki" loading="lazy"><span class="p-title">Loki</span><span class="p-meta">Disney+ · Season 2</span></article>
@@ -1212,7 +1215,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="brand" href="index.html" aria-label="StreamersUK Fire Stick Subscription UK">
+        <a class="brand" href="/" aria-label="StreamersUK Fire Stick Subscription UK">
           <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span>
           <span class="brand-name">Streamers<em>UK</em><small>Fire Stick Subscription UK</small></span>
         </a>
@@ -1221,35 +1224,38 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
       <div>
         <h4>Explore</h4>
         <ul>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="setup.html">Setup Guide</a></li>
-          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/setup">Setup Guide</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/blog">Blog</a></li>
         </ul>
       </div>
       <div>
         <h4>Countries</h4>
         <ul>
-          <li><a href="iptv-uk.html">Fire Stick Subscription United Kingdom</a></li>
-          <li><a href="iptv-ireland.html">Fire Stick Subscription Ireland</a></li>
-          <li><a href="iptv-new-zealand.html">Fire Stick Subscription New Zealand</a></li>
+          <li><a href="/iptv-uk">Fire Stick Subscription United Kingdom</a></li>
+          <li><a href="/iptv-ireland">Fire Stick Subscription Ireland</a></li>
+          <li><a href="/iptv-new-zealand">Fire Stick Subscription New Zealand</a></li>
         </ul>
         <h4 style="margin-top:22px">Discover</h4>
         <ul>
-          <li><a href="trending.html">Trending Movies &amp; Shows</a></li>
-          <li><a href="movies.html">Movies</a></li>
-          <li><a href="series.html">TV Series</a></li>
-          <li><a href="sports.html">Sports</a></li>
-          <li><a href="upcoming-sports.html">Upcoming Sports</a></li>
-          <li><a href="iptv-review.html">Fire Stick Subscription Review</a></li>
-          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="/trending">Trending Movies &amp; Shows</a></li>
+          <li><a href="/movies">Movies</a></li>
+          <li><a href="/series">TV Series</a></li>
+          <li><a href="/sports">Sports</a></li>
+          <li><a href="/upcoming-sports">Upcoming Sports</a></li>
+          <li><a href="/iptv-review">Fire Stick Subscription Review</a></li>
+          <li><a href="/reviews">Reviews</a></li>
         </ul>
       </div>
       <div>
         <h4>Contact</h4>
         <ul>
           <li><a class="wa-link" href="https://wa.me/12244529501" target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>WhatsApp: +1 (224) 452-9501</a></li>
-          <li><a href="pricing.html">Order a subscription</a></li>
-          <li><a href="faq.html">Refund policy</a></li>
+          <li><a href="/pricing">Order a subscription</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms &amp; Conditions</a></li>
         </ul>
       </div>
     </div>
@@ -1263,7 +1269,7 @@ footer.site ul a.wa-link:hover{background:var(--wa-deep);color:var(--navy-ink)}
 <div class="float-ctas">
 <button type="button" class="help-float" id="helpBtn" aria-label="Quick help" aria-expanded="false" aria-controls="helpPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
 <div class="float-row">
-<a class="buy-float" href="pricing.html">Buy Subscription</a>
+<a class="buy-float" href="/pricing">Buy Subscription</a>
 <a class="wa-float" href="https://wa.me/12244529501?text=Hi%20StreamersUK%2C%20I%20have%20a%20question" target="_blank" rel="noopener" aria-label="Chat with StreamersUK on WhatsApp">
   <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
   <span>Chat on WhatsApp</span>
@@ -1420,14 +1426,27 @@ row.parentNode.insertBefore(shell,row);shell.appendChild(row);
 [['prev','\u2039',-1],['next','\u203a',1]].forEach(function(cfg){
 var b=document.createElement('button');b.type='button';b.className='row-arrow '+cfg[0];
 b.setAttribute('aria-label',cfg[0]==='prev'?'Scroll row left':'Scroll row right');b.textContent=cfg[1];
-b.addEventListener('click',function(){row.scrollBy({left:cfg[2]*Math.round(row.clientWidth*0.8),behavior:'smooth'});});
+b.addEventListener('click',function(){
+row._glideHoldUntil=performance.now()+700;
+var cs=row.querySelectorAll('.poster-card');
+var isChart=cs.length>0&&row.querySelectorAll('.poster-card.top10').length===cs.length;
+var amt;
+if(isChart){amt=Math.round(row.clientWidth*0.8);}
+else{var c0=row.querySelector('.poster-card');var g=parseFloat(getComputedStyle(row).columnGap)||6;amt=Math.round((c0?c0.offsetWidth:200)+g);}
+row.scrollBy({left:cfg[2]*amt,behavior:'smooth'});
+});
 shell.appendChild(b);});});
 </script>
 <script>
-// Auto-rotate poster rows: one card at a time, forward then back (ping-pong), forever. Pauses on hover, focus or touch.
+// Marquee poster rows: continuous one-direction glide, seamless loop.
+// Chart rows (every card ranked) keep the old step rotate below; every other
+// row glides like a marquee — constant gentle speed, alternating direction
+// down the page. Pauses on hover, focus, touch, or when off-screen.
+// Row arrows nudge one poster (see arrow script); drag scrolls by hand.
 (function(){
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-document.querySelectorAll('.poster-row').forEach(function(row){
+var marquees=[];
+function startChartRow(row){
 var card=row.querySelector('.poster-card');
 if(!card)return;
 var step=Math.round(card.getBoundingClientRect().width+6);
@@ -1450,7 +1469,107 @@ row.addEventListener('focusin',function(){paused=true;});
 row.addEventListener('focusout',function(){paused=false;});
 row.addEventListener('touchstart',function(){paused=true;},{passive:true});
 row.addEventListener('touchend',function(){paused=false;},{passive:true});
+}
+document.querySelectorAll('.poster-row').forEach(function(row){
+var cards=row.querySelectorAll('.poster-card');
+if(!cards.length)return;
+var ranked=row.querySelectorAll('.poster-card.top10').length;
+if(ranked===cards.length){startChartRow(row);return;}
+if(row.scrollWidth<=row.clientWidth+4)return; // too short to scroll: leave static
+// Clone the track once for a seamless loop (clones are aria-hidden, unfocusable, id-free).
+var frag=document.createDocumentFragment();
+cards.forEach(function(c){
+var cl=c.cloneNode(true);
+cl.removeAttribute('id');
+cl.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});
+cl.setAttribute('aria-hidden','true');
+cl.querySelectorAll('a,button,[tabindex]').forEach(function(n){n.setAttribute('tabindex','-1');});
+frag.appendChild(cl);
 });
+row.appendChild(frag);
+var gap=parseFloat(getComputedStyle(row).columnGap)||0;
+var period=cards.length*(cards[0].offsetWidth+gap);
+if(!period||period<=0)return;
+row.classList.add('marquee');
+row.style.scrollSnapType='none';
+row.style.scrollbarWidth='none';
+row.style.touchAction='pan-y';
+var n=marquees.length;
+var dir=(n%2===0)?-1:1; // alternate down the page: right, left, right...
+var speed=(dir<0)?30:45; // px/s: gliding right 30, gliding left 45
+var st={row:row,dir:dir,speed:speed,period:period,hover:false,focus:false,touch:false,drag:false,visible:true,vel:0};
+marquees.push(st);
+var shell=row.closest('.row-shell')||row;
+shell.addEventListener('mouseenter',function(){st.hover=true;});
+shell.addEventListener('mouseleave',function(){st.hover=false;});
+row.addEventListener('focusin',function(){st.focus=true;});
+row.addEventListener('focusout',function(){st.focus=false;});
+row.addEventListener('touchstart',function(){st.touch=true;},{passive:true});
+row.addEventListener('touchend',function(){st.touch=false;},{passive:true});
+// Drag-to-scroll (pointer events; a real drag suppresses the click that follows).
+var startX=0,startL=0,moved=0,lastX=0,lastT=0,suppressUntil=0;
+row.addEventListener('pointerdown',function(e){
+if(e.pointerType==='mouse'&&e.button!==0)return;
+st.drag=true;st.vel=0;moved=0;suppressUntil=0;
+startX=e.clientX;lastX=e.clientX;lastT=performance.now();startL=row.scrollLeft;
+try{row.setPointerCapture(e.pointerId);}catch(err){}
+});
+row.addEventListener('pointermove',function(e){
+if(!st.drag)return;
+var now=performance.now();
+var dt=Math.max(1,now-lastT);
+var dx=e.clientX-lastX;
+st.vel=-dx/dt*1000; // scroll velocity, px/s
+if(st.vel>1200)st.vel=1200;
+if(st.vel<-1200)st.vel=-1200;
+lastX=e.clientX;lastT=now;
+var d=Math.abs(e.clientX-startX);if(d>moved)moved=d;
+row.scrollLeft=startL-(e.clientX-startX);
+});
+function endDrag(){
+if(!st.drag)return;
+st.drag=false;
+if(moved>6)suppressUntil=performance.now()+400;
+if(Math.abs(st.vel)<=60)st.vel=0;
+}
+row.addEventListener('pointerup',endDrag);
+row.addEventListener('pointercancel',function(){st.drag=false;st.vel=0;});
+row.addEventListener('click',function(e){
+if(performance.now()<suppressUntil){e.preventDefault();e.stopPropagation();}
+},true);
+});
+if(!marquees.length)return;
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(entries){
+entries.forEach(function(en){
+for(var i=0;i<marquees.length;i++){if(marquees[i].row===en.target){marquees[i].visible=en.isIntersecting;break;}}
+});
+},{rootMargin:'80px'});
+marquees.forEach(function(st){io.observe(st.row);});
+}
+// One shared rAF loop drives every marquee row.
+var last=performance.now();
+function frame(now){
+var dt=Math.min(0.05,(now-last)/1000);last=now;
+marquees.forEach(function(st){
+var row=st.row;
+if(st.drag)return;
+var hold=row._glideHoldUntil||0;
+if(now<hold){st.vel=0;return;}
+var paused=!st.visible||st.hover||st.focus||st.touch;
+var adv=0;
+if(Math.abs(st.vel)>2){adv+=st.vel*dt;st.vel*=0.92;if(Math.abs(st.vel)<2)st.vel=0;}
+else{st.vel=0;}
+if(!paused)adv+=st.dir*st.speed*dt;
+if(!adv)return;
+var nl=row.scrollLeft+adv;
+var p=st.period;
+nl=((nl%p)+p)%p;
+row.scrollLeft=nl;
+});
+requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 })();
 </script>
 <script>
@@ -1459,8 +1578,8 @@ row.addEventListener('touchend',function(){paused=false;},{passive:true});
 var btn=document.getElementById('helpBtn'),panel=document.getElementById('helpPanel'),close=document.getElementById('helpClose'),ans=document.getElementById('helpAnswer');
 if(!btn||!panel||!ans)return;
 var ANSWERS=[
-"Basic &pound;19 for 1 month (2 devices), Standard &pound;49 for 6 months (3 devices), Premium &pound;69 for 12 months (5 devices), Ultimate &pound;89 for 12 months (unlimited devices). Every plan includes the full catalogue. No contract &mdash; nothing rolls on without you. <a href=\"pricing.html\">See all plans &rarr;</a>",
-"Message us on WhatsApp and we send your login. On Firestick: Settings &rarr; My Fire TV &rarr; switch on \u201cApps from Unknown Sources\u201d, then install a player app with the free Downloader app. Sign in and press play &mdash; most people are watching within minutes, and we stay in the chat until you are. <a href=\"setup.html\">Full setup guide &rarr;</a>",
+"Basic &pound;19 for 1 month (2 devices), Standard &pound;49 for 6 months (3 devices), Premium &pound;69 for 12 months (5 devices), Ultimate &pound;89 for 12 months (unlimited devices). Every plan includes the full catalogue. No contract &mdash; nothing rolls on without you. <a href=\"/pricing\">See all plans &rarr;</a>",
+"Message us on WhatsApp and we send your login. On Firestick: Settings &rarr; My Fire TV &rarr; switch on \u201cApps from Unknown Sources\u201d, then install a player app with the free Downloader app. Sign in and press play &mdash; most people are watching within minutes, and we stay in the chat until you are. <a href=\"/setup\">Full setup guide &rarr;</a>",
 "Every plan includes the full catalogue: 28,000+ live channels from the UK and around the world, plus 150,000+ movies and complete series on demand, in HD and 4K where available.",
 "Firestick and Fire TV, Samsung and LG Smart TVs, Apple TV, Android TV, Android and iPhone, Windows and Mac. Two honest exceptions: new Vega OS Firesticks can\u2019t sideload player apps, and Sky Glass, Sky Stream and Roku have no app &mdash; for those, plug a Firestick into the HDMI port. Unsure about your model? Message us on WhatsApp before you order.",
 "Everything happens on WhatsApp: tap any order button, tell us which plan you want, and we send the payment details and your login. It takes a couple of minutes from first message to first channel. There is no website checkout and no phone line.",
