@@ -2105,7 +2105,7 @@ row.appendChild(track);
 row.classList.add('marquee');
 var n=marquees.length;
 var dir=(n%2===0)?-1:1; // alternate down the page: right, left, right...
-var st={row:row,track:track,dir:dir,speed:26,period:period,pos:-16,
+var st={row:row,track:track,dir:dir,speed:16,period:period,pos:-16,
 hover:false,focus:false,touch:false,drag:false,visible:true,vel:0,tween:null};
 marquees.push(st);
 row._marqueeStep=cardW+gap;
