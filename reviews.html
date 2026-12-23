@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>Customer Reviews | StreamersUK – Share Yours on WhatsApp</title>
-<meta name="description" content="Reviews from real StreamersUK customers across the UK. Read what customers say, or share your own experience — every review is checked before it appears here.">
+<title>Customer Reviews | StreamersUK – Post Your Review Online</title>
+<meta name="description" content="Reviews from real StreamersUK customers across the UK. Read what customers say, or post your own review right here — it appears on this page for everyone now.">
 <meta name="keywords" content="streamersuk reviews, iptv customer reviews uk">
 <meta name="publisher" content="StreamersUK">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -13,15 +13,15 @@
 <link rel="canonical" href="https://streamhubuk-vercel-deploy.vercel.app/reviews">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://streamhubuk-vercel-deploy.vercel.app/reviews">
-<meta property="og:title" content="Customer Reviews | StreamersUK – Share Yours on WhatsApp">
-<meta property="og:description" content="Reviews from real StreamersUK customers across the UK. Read what customers say, or share your own experience — every review is checked before it appears here.">
+<meta property="og:title" content="Customer Reviews | StreamersUK – Post Your Review Online">
+<meta property="og:description" content="Reviews from real StreamersUK customers across the UK. Read what customers say, or post your own review right here — it appears on this page for everyone now.">
 <meta property="og:image" content="https://streamhubuk-vercel-deploy.vercel.app/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Customer Reviews | StreamersUK – Share Yours on WhatsApp">
-<meta name="twitter:description" content="Reviews from real StreamersUK customers across the UK. Read what customers say, or share your own experience — every review is checked before it appears here.">
+<meta name="twitter:title" content="Customer Reviews | StreamersUK – Post Your Review Online">
+<meta name="twitter:description" content="Reviews from real StreamersUK customers across the UK. Read what customers say, or post your own review right here — it appears on this page for everyone now.">
 <meta name="twitter:image" content="https://streamhubuk-vercel-deploy.vercel.app/og-image.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","url":"https://streamhubuk-vercel-deploy.vercel.app/reviews","name":"Customer Reviews — StreamersUK","description":"Reviews from real StreamersUK customers. Read what customers say, or share your own experience — every review is checked before it appears here."}
+{"@context":"https://schema.org","@type":"WebPage","url":"https://streamhubuk-vercel-deploy.vercel.app/reviews","name":"Customer Reviews — StreamersUK","description":"Reviews from real StreamersUK customers. Read what customers say, or post your own review right here — it appears on this page for everyone to read."}
 </script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,6 +124,12 @@ nav.main-nav a:hover{color:#fff;background:var(--black-3)}
 .form-submit{width:100%;font-size:17px}
 .success-box{display:none;margin-top:22px;background:rgba(37,211,102,.12);border:1.5px solid var(--wa-deep);border-radius:14px;padding:20px 22px;color:#7DE8A8;font-weight:600;font-size:16.5px}
 .success-box.show{display:block}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:28px}
+.review-card{background:var(--black-3);border:1px solid var(--line-dark);border-radius:16px;padding:24px}
+.review-card .rc-stars{color:var(--star);font-size:19px;letter-spacing:2px}
+.review-card .rc-text{margin:12px 0;font-size:16.5px;color:#E8ECF5;white-space:pre-wrap;word-break:break-word}
+.review-card .rc-meta{font-size:14.5px;color:var(--muted-dark)}
+.review-card .rc-name{font-weight:800;color:#fff}
 .form-note{font-size:14px;color:var(--muted-dark);margin-top:14px;text-align:center}
 /* footer */
 footer{background:#000;color:var(--muted-dark);padding:64px 0 116px}
@@ -233,7 +239,7 @@ footer.site ul a.wa-link{background:var(--wa,#25d366);color:#06281a;font-weight:
   <div class="wrap">
     <span class="eyebrow">StreamersUK</span>
     <h1>Customer Reviews</h1>
-    <p class="lede">Reviews on this page come from real StreamersUK customers — people who bought a plan and used the service. Every review is sent to us first and checked before it appears here.</p>
+    <p class="lede">Reviews on this page come from real StreamersUK customers — people who bought a plan and used the service. Post yours below and it appears on this page straight away for everyone to read.</p>
     <div class="hero-ctas">
       <a class="btn btn-blue" href="#write-review">Write a Review</a>
       <a class="btn btn-outline" href="#reviews">Read Reviews</a>
@@ -247,12 +253,13 @@ footer.site ul a.wa-link{background:var(--wa,#25d366);color:#06281a;font-weight:
     <div class="section-head">
       <span class="eyebrow light">What Customers Say</span>
       <h2>Reviews from our customers</h2>
-      <p class="lead" style="color:var(--muted-dark)">Approved customer reviews will be published here, exactly as they were written.</p>
+      <p class="lead" style="color:var(--muted-dark)">Customer reviews are published here exactly as they were written.</p>
     </div>
-    <div class="empty-state" role="status">
+    <div class="reviews-grid" id="reviewsGrid"></div>
+    <div class="empty-state" id="reviewsEmpty" role="status">
       <span class="big-star" aria-hidden="true">★</span>
-      <p>No reviews yet — be the first to share yours on WhatsApp.</p>
-      <p class="small">Bought a StreamersUK plan? Use the form below — it comes straight to us on WhatsApp — to send us your review.</p>
+      <p>No reviews yet — be the first to post yours.</p>
+      <p class="small">Bought a StreamersUK plan? Use the form below and your review will appear here on this page.</p>
     </div>
   </div>
 </section>
@@ -265,12 +272,12 @@ footer.site ul a.wa-link{background:var(--wa,#25d366);color:#06281a;font-weight:
       <h2>How reviews work</h2>
     </div>
     <div class="steps-grid">
-      <div class="step-card"><div class="step-num">1</div><h3 style="font-size:18px">You send your review</h3><p>Fill in the form below with your name, your star rating, the plan you bought and what you thought of the service. It comes straight to us on WhatsApp.</p></div>
-      <div class="step-card"><div class="step-num">2</div><h3 style="font-size:18px">We check it</h3><p>We read every review before it goes live, to make sure it comes from a genuine customer and is fair to publish.</p></div>
-      <div class="step-card"><div class="step-num">3</div><h3 style="font-size:18px">Approved reviews appear here</h3><p>Once approved, your review is published on this page for other customers to read.</p></div>
+      <div class="step-card"><div class="step-num">1</div><h3 style="font-size:18px">You send your review</h3><p>Fill in the form below with your name, your star rating, the plan you bought and what you thought of the service.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3 style="font-size:18px">It publishes here</h3><p>Press Post Review and your review is published on this page straight away — no WhatsApp, no waiting.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h3 style="font-size:18px">Everyone can read it</h3><p>Your review stays on this page for other customers to read before they choose a plan.</p></div>
     </div>
     <div class="genuine-note">
-      <p><strong>Only genuine reviews from real customers are published.</strong> We do not write reviews ourselves, and we do not pay for them — if a review is on this page, a real StreamersUK customer sent it in.</p>
+      <p><strong>Only genuine reviews from real customers are published.</strong> We do not write reviews ourselves, and we do not pay for them — if a review is on this page, a real StreamersUK customer posted it here.</p>
     </div>
   </div>
 </section>
@@ -281,13 +288,13 @@ footer.site ul a.wa-link{background:var(--wa,#25d366);color:#06281a;font-weight:
     <div class="section-head center">
       <span class="eyebrow light">Share Your Experience</span>
       <h2>Write a review</h2>
-      <p class="lead" style="color:var(--muted-dark)">Tell us how you have found StreamersUK. Your review is sent to us on WhatsApp for approval — it will not appear on this page straight away.</p>
+      <p class="lead" style="color:var(--muted-dark)">Tell us how you have found StreamersUK. Press Post Review and it will be published on this page straight away, visible to everyone.</p>
     </div>
 
     <form class="form-card" id="reviewForm" novalidate>
       <div class="field" id="fieldName">
         <label for="reviewerName">Your name</label>
-        <input type="text" id="reviewerName" name="name" autocomplete="name" placeholder="e.g. Sarah M.">
+        <input type="text" id="reviewerName" name="name" autocomplete="name" maxlength="60" placeholder="e.g. Sarah M.">
         <p class="field-error">Please enter your name.</p>
       </div>
 
@@ -318,18 +325,19 @@ footer.site ul a.wa-link{background:var(--wa,#25d366);color:#06281a;font-weight:
 
       <div class="field" id="fieldReview">
         <label for="reviewText">Your review</label>
-        <textarea id="reviewText" name="review" placeholder="How have you found the service? Setup, channels, picture quality, support — anything that would help another customer decide."></textarea>
+        <textarea id="reviewText" name="review" maxlength="1000" placeholder="How have you found the service? Setup, channels, picture quality, support — anything that would help another customer decide."></textarea>
         <p class="field-error">Please write your review.</p>
       </div>
 
-      <button type="submit" class="btn btn-wa form-submit">
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Website<input type="text" id="reviewWebsite" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn btn-wa form-submit" id="postReviewBtn">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
         Post Review
       </button>
-      <p class="form-note">Submitting opens WhatsApp with your review ready to send to StreamersUK.</p>
+      <p class="form-note">Your review is published on this page straight away, visible to everyone.</p>
 
       <div class="success-box" id="successBox" role="status">
-        Thanks! Your review has been sent for approval and will appear here once approved.
+        Thanks! Your review is now published on this page.
       </div>
     </form>
   </div>
@@ -474,18 +482,64 @@ footer.site ul a.wa-link{background:var(--wa,#25d366);color:#06281a;font-weight:
       if(firstBad){firstBad.scrollIntoView({behavior:'smooth',block:'center'});}
       return;
     }
-    var stars='';
-    for(var i=0;i<5;i++){stars += i<rating ? '★' : '☆';}
-    var message='New StreamersUK Review\n\n'
-      +'Name: '+name+'\n'
-      +'Rating: '+stars+' ('+rating+'/5)\n'
-      +'Plan: '+plan+'\n\n'
-      +'Review:\n'+review;
-    var url='https://wa.me/12244529501?text='+encodeURIComponent(message);
-    window.open(url,'_blank','noopener');
-    successBox.classList.add('show');
-    successBox.scrollIntoView({behavior:'smooth',block:'center'});
+    var btn=document.getElementById('postReviewBtn');
+    btn.disabled=true;
+    fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      name:name,rating:rating,plan:plan,review:review,
+      website:document.getElementById('reviewWebsite').value
+    })}).then(function(r){return r.json().then(function(d){return{status:r.status,data:d};});})
+    .then(function(out){
+      btn.disabled=false;
+      if(out.status===201&&out.data.review){
+        renderReviews([out.data.review],true);
+        successBox.textContent='Thanks! Your review is now published on this page.';
+        successBox.classList.add('show');
+        form.reset();rating=0;paintStars(0);
+        ratingText.textContent='Tap a star to choose your rating.';
+        document.getElementById('reviews').scrollIntoView({behavior:'smooth'});
+      }else{
+        successBox.textContent=(out.data&&out.data.error)||'Your review could not be posted. Please try again.';
+        successBox.classList.add('show');
+        successBox.scrollIntoView({behavior:'smooth',block:'center'});
+      }
+    }).catch(function(){
+      btn.disabled=false;
+      successBox.textContent='Your review could not be posted. Please check your connection and try again.';
+      successBox.classList.add('show');
+    });
   });
+
+  // published reviews
+  var grid=document.getElementById('reviewsGrid');
+  var empty=document.getElementById('reviewsEmpty');
+  function reviewCard(r){
+    var card=document.createElement('article');card.className='review-card';
+    var stars=document.createElement('div');stars.className='rc-stars';
+    var n=Math.max(1,Math.min(5,parseInt(r.rating,10)||0));
+    stars.textContent='★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
+    stars.setAttribute('aria-label',n+' out of 5 stars');
+    var text=document.createElement('p');text.className='rc-text';text.textContent=r.text||'';
+    var meta=document.createElement('p');meta.className='rc-meta';
+    var nm=document.createElement('span');nm.className='rc-name';nm.textContent=r.name||'';
+    meta.appendChild(nm);
+    var when=r.date?new Date(r.date):null;
+    var dateStr=(when&&!isNaN(when))?when.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
+    meta.appendChild(document.createTextNode((r.plan?' · '+r.plan:'')+(dateStr?' · '+dateStr:'')));
+    card.appendChild(stars);card.appendChild(text);card.appendChild(meta);
+    return card;
+  }
+  function renderReviews(list,prepend){
+    if(!list||!list.length)return;
+    empty.style.display='none';
+    list.forEach(function(r){
+      var card=reviewCard(r);
+      if(prepend&&grid.firstChild){grid.insertBefore(card,grid.firstChild);}
+      else{grid.appendChild(card);}
+    });
+  }
+  fetch('/api/reviews').then(function(r){return r.json();}).then(function(d){
+    renderReviews(d.reviews||[],false);
+  }).catch(function(){});
 })();
 </script>
 <script>
